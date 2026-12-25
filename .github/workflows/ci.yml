@@ -121,7 +121,7 @@ jobs:
           path: build/addons/dist/unreal-bentopack-plugin-*.zip
 
   windows:
-    name: Windows (MinGW 64-bit)
+    name: Windows (UCRT64 64-bit)
     runs-on: windows-latest
     steps:
       - name: Checkout Repository
@@ -129,22 +129,22 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Setup MSYS2 & MinGW Toolchain
+      - name: Setup MSYS2 & UCRT64 Toolchain
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
             git
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-qt6-base
-            mingw-w64-x86_64-qt6-tools
-            mingw-w64-x86_64-qt6-translations
-            mingw-w64-x86_64-qt6-imageformats
-            mingw-w64-x86_64-libgit2
-            mingw-w64-x86_64-nsis
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-tools
+            mingw-w64-ucrt-x86_64-qt6-translations
+            mingw-w64-ucrt-x86_64-qt6-imageformats
+            mingw-w64-ucrt-x86_64-libgit2
+            mingw-w64-ucrt-x86_64-nsis
 
       - name: Configure CMake
         shell: msys2 {0}
@@ -170,9 +170,9 @@ jobs:
           set +o pipefail
 
           # 1. Locate and copy required Qt6 plugins
-          QT_PLUGINS_DIR="/mingw64/share/qt6/plugins"
+          QT_PLUGINS_DIR="/ucrt64/share/qt6/plugins"
           if [ ! -d "$QT_PLUGINS_DIR" ]; then
-            QT_PLUGINS_DIR="/mingw64/lib/qt6/plugins"
+            QT_PLUGINS_DIR="/ucrt64/lib/qt6/plugins"
           fi
           if [ ! -d "$QT_PLUGINS_DIR" ]; then
             QT_PLUGINS_DIR="$(qmake6 -query QT_INSTALL_PLUGINS 2>/dev/null || true)"
@@ -192,21 +192,21 @@ jobs:
           printf '[Paths]\nPrefix = .\nPlugins = .\n' > build/bin/qt.conf
 
           # 2. Directly copy core Qt6 and MinGW runtime libraries
-          cp -u /mingw64/bin/Qt6Core*.dll build/bin/ 2>/dev/null || true
-          cp -u /mingw64/bin/Qt6Gui*.dll build/bin/ 2>/dev/null || true
-          cp -u /mingw64/bin/Qt6Widgets*.dll build/bin/ 2>/dev/null || true
-          cp -u /mingw64/bin/Qt6Network*.dll build/bin/ 2>/dev/null || true
-          cp -u /mingw64/bin/Qt6Concurrent*.dll build/bin/ 2>/dev/null || true
-          cp -u /mingw64/bin/libgit2*.dll build/bin/ 2>/dev/null || true
-          cp -u /mingw64/bin/libstdc++-6.dll build/bin/ 2>/dev/null || true
-          cp -u /mingw64/bin/libgcc_s_seh-1.dll build/bin/ 2>/dev/null || true
-          cp -u /mingw64/bin/libwinpthread-1.dll build/bin/ 2>/dev/null || true
+          cp -u /ucrt64/bin/Qt6Core*.dll build/bin/ 2>/dev/null || true
+          cp -u /ucrt64/bin/Qt6Gui*.dll build/bin/ 2>/dev/null || true
+          cp -u /ucrt64/bin/Qt6Widgets*.dll build/bin/ 2>/dev/null || true
+          cp -u /ucrt64/bin/Qt6Network*.dll build/bin/ 2>/dev/null || true
+          cp -u /ucrt64/bin/Qt6Concurrent*.dll build/bin/ 2>/dev/null || true
+          cp -u /ucrt64/bin/libgit2*.dll build/bin/ 2>/dev/null || true
+          cp -u /ucrt64/bin/libstdc++-6.dll build/bin/ 2>/dev/null || true
+          cp -u /ucrt64/bin/libgcc_s_seh-1.dll build/bin/ 2>/dev/null || true
+          cp -u /ucrt64/bin/libwinpthread-1.dll build/bin/ 2>/dev/null || true
 
-          # 3. Collect all recursive MSYS2 / MinGW runtime dependencies via ldd (3 passes for transitive deps)
+          # 3. Collect all recursive MSYS2 / UCRT64 runtime dependencies via ldd (3 passes for transitive deps)
           for pass in 1 2 3; do
             for bin in build/bin/*.exe build/bin/*.dll build/bin/*/*.dll; do
               if [ -f "$bin" ]; then
-                for token in $(ldd "$bin" 2>/dev/null | grep -i 'mingw' || true); do
+                for token in $(ldd "$bin" 2>/dev/null | grep -i 'ucrt64' || true); do
                   t="${token#(}"
                   t="${t%)}"
                   if [ ! -f "$t" ] && command -v cygpath >/dev/null 2>&1; then
