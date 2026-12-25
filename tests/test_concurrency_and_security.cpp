@@ -7,6 +7,13 @@
 #include "model/spritedocument.h"
 #include "controller/projectcontroller.h"
 #include "extractor/extractorregistry.h"
+#include "project/sessionmanager.h"
+#include "project/projectmanager.h"
+#include "zip/miniz.h"
+#include <QFile>
+#include <QDir>
+#include <QJsonDocument>
+#include <QJsonObject>
 
 class TestConcurrencyAndSecurity : public QObject
 {
@@ -20,6 +27,10 @@ private slots:
     void testAsyncBackgroundRemovalSafety();
     void testAsyncOpenSafety();
     void testInterleavedAsyncOperations();
+
+    // Security: Path Traversal & Zip-Slip
+    void testUnpackZipRejectsTraversalAndAbsolutePaths();
+    void testDeserializeRejectsUnsafeAtlasPaths();
 };
 
 void TestConcurrencyAndSecurity::initTestCase()
@@ -113,6 +124,119 @@ void TestConcurrencyAndSecurity::testInterleavedAsyncOperations()
 
     // Worker completes gracefully
     QVERIFY(spyFinished.wait(5000));
+}
+
+static bool writeMaliciousZip(const QString &zipPath, const char *entryName, const QByteArray &payload)
+{
+    const QByteArray targetName(entryName);
+    const QByteArray placeholder(targetName.size(), 'x');
+
+    mz_zip_archive zip;
+    memset(&zip, 0, sizeof(zip));
+    QByteArray nativePath = zipPath.toUtf8();
+    if (!mz_zip_writer_init_file(&zip, nativePath.constData(), 0)) {
+        return false;
+    }
+    bool ok = mz_zip_writer_add_mem(&zip, placeholder.constData(), payload.constData(),
+                                    static_cast<size_t>(payload.size()), MZ_DEFAULT_COMPRESSION);
+    ok = ok && mz_zip_writer_finalize_archive(&zip);
+    mz_zip_writer_end(&zip);
+    if (!ok) {
+        return false;
+    }
+
+    // Patch placeholder entry name in both local header and central directory
+    // (ZIP filename bytes are outside content CRC-32).
+    if (placeholder != targetName) {
+        QFile f(zipPath);
+        if (!f.open(QIODevice::ReadWrite)) {
+            return false;
+        }
+        QByteArray raw = f.readAll();
+        const int replacements = raw.count(placeholder);
+        if (replacements < 2) {
+            return false;
+        }
+        raw.replace(placeholder, targetName);
+        f.seek(0);
+        f.write(raw);
+        f.close();
+    }
+    return true;
+}
+
+void TestConcurrencyAndSecurity::testUnpackZipRejectsTraversalAndAbsolutePaths()
+{
+    QTemporaryDir tempDir;
+    QVERIFY(tempDir.isValid());
+
+    const QString destDir = tempDir.filePath(QStringLiteral("extract"));
+    const QString escapedFile = tempDir.filePath(QStringLiteral("escaped.txt"));
+    const QByteArray payload("evil");
+
+    const QStringList badEntries = {
+        QStringLiteral("../escaped.txt"),
+        QStringLiteral("bento/../escaped.txt"),
+        QStringLiteral("bento/sub/../../escaped.txt"),
+        QStringLiteral("..\\escaped.txt"),
+        QStringLiteral("/tmp/bentopack_zip_slip_test.txt"),
+        QStringLiteral("C:/evil.txt")
+    };
+
+    for (int i = 0; i < badEntries.size(); ++i) {
+        const QString zipPath = tempDir.filePath(QStringLiteral("bad_%1.zip").arg(i));
+        QVERIFY(writeMaliciousZip(zipPath, badEntries[i].toUtf8().constData(), payload));
+
+        QString err;
+        QVERIFY2(!SessionManager::unpackZip(zipPath, destDir, &err), qPrintable(badEntries[i]));
+        QVERIFY(!err.isEmpty());
+        QVERIFY(!QFile::exists(escapedFile));
+        QVERIFY(!QFile::exists(QStringLiteral("/tmp/bentopack_zip_slip_test.txt")));
+    }
+
+    // Valid archive still unpacks cleanly
+    const QString goodZip = tempDir.filePath(QStringLiteral("good.zip"));
+    QVERIFY(writeMaliciousZip(goodZip, "bento/assets/ok.txt", QByteArray("hello")));
+    QString err;
+    QVERIFY2(SessionManager::unpackZip(goodZip, destDir, &err), qPrintable(err));
+    QVERIFY(QFile::exists(destDir + QStringLiteral("/assets/ok.txt")));
+}
+
+void TestConcurrencyAndSecurity::testDeserializeRejectsUnsafeAtlasPaths()
+{
+    QTemporaryDir tempDir;
+    QVERIFY(tempDir.isValid());
+
+    const QString sessionDir = tempDir.filePath(QStringLiteral("session"));
+    QDir().mkpath(sessionDir + QStringLiteral("/assets"));
+
+    const QString outsideImgPath = tempDir.filePath(QStringLiteral("secret.png"));
+    QImage secret(8, 8, QImage::Format_ARGB32);
+    secret.fill(Qt::red);
+    QVERIFY(secret.save(outsideImgPath, "PNG"));
+
+    const QStringList badPaths = {
+        QStringLiteral("../secret.png"),
+        QStringLiteral("assets/../../secret.png"),
+        QStringLiteral("..\\secret.png"),
+        outsideImgPath,
+        QStringLiteral("C:/secret.png")
+    };
+
+    for (const QString &badPath : badPaths) {
+        QJsonObject atlas;
+        atlas[QStringLiteral("file")] = badPath;
+        QJsonObject root;
+        root[QStringLiteral("format")] = QStringLiteral("BentoPackProject");
+        root[QStringLiteral("atlas")] = atlas;
+
+        SpriteDocument doc;
+        QString err;
+        QVERIFY2(!ProjectManager::deserializeJsonToDocument(QJsonDocument(root).toJson(), doc, sessionDir, nullptr, nullptr, &err),
+                 qPrintable(badPath));
+        QVERIFY(!err.isEmpty());
+        QVERIFY(doc.atlas().isNull());
+    }
 }
 
 QTEST_MAIN(TestConcurrencyAndSecurity)

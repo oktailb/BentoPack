@@ -225,6 +225,58 @@ QByteArray ProjectManager::serializeDocumentToJson(const SpriteDocument &doc,
     return jsonDoc.toJson(QJsonDocument::Indented);
 }
 
+static bool resolveSafeSessionAssetPath(const QString &sessionDir,
+                                        const QString &rawRelativePath,
+                                        QString &outFullPath)
+{
+    if (sessionDir.isEmpty() || rawRelativePath.isEmpty()) {
+        return false;
+    }
+    if (rawRelativePath.contains(QLatin1Char('\0'))) {
+        return false;
+    }
+
+    QString rel = rawRelativePath;
+    rel.replace(QLatin1Char('\\'), QLatin1Char('/'));
+
+    if (rel.startsWith(QLatin1Char('/')) || QDir::isAbsolutePath(rel)) {
+        return false;
+    }
+    if (rel.size() >= 2 && rel[0].isLetter() && rel[1] == QLatin1Char(':')) {
+        return false;
+    }
+
+    const QStringList parts = rel.split(QLatin1Char('/'), Qt::SkipEmptyParts);
+    if (parts.isEmpty()) {
+        return false;
+    }
+    for (const QString &part : parts) {
+        if (part == QLatin1String("..")) {
+            return false;
+        }
+    }
+
+    const QString cleanRel = parts.join(QLatin1Char('/'));
+    const QString baseAbs = QDir::cleanPath(QDir(sessionDir).absolutePath());
+    const QString candidate = QDir::cleanPath(QDir(baseAbs).filePath(cleanRel));
+    const QString basePrefix = baseAbs.endsWith(QLatin1Char('/')) ? baseAbs : (baseAbs + QLatin1Char('/'));
+    if (!candidate.startsWith(basePrefix)) {
+        return false;
+    }
+
+    const QString baseCanonical = QDir(sessionDir).canonicalPath();
+    if (!baseCanonical.isEmpty() && QFileInfo::exists(candidate)) {
+        const QString candCanonical = QFileInfo(candidate).canonicalFilePath();
+        const QString canonPrefix = baseCanonical.endsWith(QLatin1Char('/')) ? baseCanonical : (baseCanonical + QLatin1Char('/'));
+        if (candCanonical.isEmpty() || !candCanonical.startsWith(canonPrefix)) {
+            return false;
+        }
+    }
+
+    outFullPath = candidate;
+    return true;
+}
+
 bool ProjectManager::deserializeJsonToDocument(const QByteArray &jsonData,
                                               SpriteDocument &outDoc,
                                               const QString &sessionDir,
@@ -243,7 +295,7 @@ bool ProjectManager::deserializeJsonToDocument(const QByteArray &jsonData,
 
     // Verify format signature
     QString format = root.value(QStringLiteral("format")).toString();
-    if (format != QStringLiteral("BentoPackProject") && format != QStringLiteral("BentoPackProject")) {
+    if (format != QStringLiteral("BentoPackProject")) {
         // Fallback: accept if it contains "boxes" and "atlas"
         if (!root.contains(QStringLiteral("boxes")) && !root.contains(QStringLiteral("atlas"))) {
             if (errorMsg) *errorMsg = QStringLiteral("Invalid project format signature.");
@@ -272,7 +324,14 @@ bool ProjectManager::deserializeJsonToDocument(const QByteArray &jsonData,
     QImage atlasImage;
 
     if (!relativeAtlasFile.isEmpty()) {
-        QString fullAtlasPath = QDir(sessionDir).filePath(relativeAtlasFile);
+        QString fullAtlasPath;
+        if (!resolveSafeSessionAssetPath(sessionDir, relativeAtlasFile, fullAtlasPath)) {
+            qWarning() << "[BentoPack] Rejected unsafe atlas path in project.json:" << relativeAtlasFile;
+            if (errorMsg) {
+                *errorMsg = QObject::tr("Unsafe atlas path in project file: %1").arg(relativeAtlasFile);
+            }
+            return false;
+        }
         if (QFile::exists(fullAtlasPath)) {
             QString loadErr;
             atlasImage = VramTextureCompressor::loadAtlasImage(fullAtlasPath, &loadErr);

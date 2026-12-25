@@ -379,8 +379,70 @@ bool SessionManager::packZip(const QString &sourceDir, const QString &zipFilePat
     return true;
 }
 
+static bool resolveSafeSubPath(const QString &baseDir, const QString &rawRelativePath, QString &outTargetPath)
+{
+    if (baseDir.isEmpty() || rawRelativePath.isEmpty()) {
+        return false;
+    }
+    if (rawRelativePath.contains(QLatin1Char('\0'))) {
+        return false;
+    }
+
+    QString rel = rawRelativePath;
+    rel.replace(QLatin1Char('\\'), QLatin1Char('/'));
+
+    // Reject absolute POSIX paths, UNC paths, and Windows drive prefixes (e.g. "C:/foo")
+    if (rel.startsWith(QLatin1Char('/')) || QDir::isAbsolutePath(rel)) {
+        return false;
+    }
+    if (rel.size() >= 2 && rel[0].isLetter() && rel[1] == QLatin1Char(':')) {
+        return false;
+    }
+
+    const QStringList parts = rel.split(QLatin1Char('/'), Qt::SkipEmptyParts);
+    if (parts.isEmpty()) {
+        return false;
+    }
+    for (const QString &part : parts) {
+        if (part == QLatin1String("..")) {
+            return false;
+        }
+    }
+
+    const QString cleanRel = parts.join(QLatin1Char('/'));
+    const QString baseAbs = QDir::cleanPath(QDir(baseDir).absolutePath());
+    const QString candidate = QDir::cleanPath(QDir(baseAbs).filePath(cleanRel));
+
+    const QString basePrefix = baseAbs.endsWith(QLatin1Char('/')) ? baseAbs : (baseAbs + QLatin1Char('/'));
+    if (candidate != baseAbs && !candidate.startsWith(basePrefix)) {
+        return false;
+    }
+
+    // If baseDir exists on disk, ensure canonical path cannot escape via symlink
+    const QString baseCanonical = QDir(baseDir).canonicalPath();
+    if (!baseCanonical.isEmpty() && QFileInfo::exists(candidate)) {
+        const QString candCanonical = QFileInfo(candidate).canonicalFilePath();
+        const QString canonPrefix = baseCanonical.endsWith(QLatin1Char('/')) ? baseCanonical : (baseCanonical + QLatin1Char('/'));
+        if (!candCanonical.isEmpty() && candCanonical != baseCanonical && !candCanonical.startsWith(canonPrefix)) {
+            return false;
+        }
+    }
+
+    outTargetPath = candidate;
+    return true;
+}
+
 bool SessionManager::unpackZip(const QString &zipFilePath, const QString &destDir, QString *errorMsg)
 {
+    constexpr mz_uint kMaxZipEntries = 50000;
+    constexpr quint64 kMaxEntryBytes = 512ULL * 1024ULL * 1024ULL;       // 512 MiB per file
+    constexpr quint64 kMaxTotalBytes = 1024ULL * 1024ULL * 1024ULL;      // 1 GiB per archive
+
+    if (!QDir().mkpath(destDir)) {
+        if (errorMsg) *errorMsg = tr("Failed to create extraction directory: %1").arg(destDir);
+        return false;
+    }
+
     mz_zip_archive zip;
     memset(&zip, 0, sizeof(zip));
 
@@ -391,6 +453,13 @@ bool SessionManager::unpackZip(const QString &zipFilePath, const QString &destDi
     }
 
     const mz_uint numFiles = mz_zip_reader_get_num_files(&zip);
+    if (numFiles > kMaxZipEntries) {
+        mz_zip_reader_end(&zip);
+        if (errorMsg) *errorMsg = tr("ZIP archive contains too many entries (%1).").arg(numFiles);
+        return false;
+    }
+
+    quint64 totalExtracted = 0;
     for (mz_uint i = 0; i < numFiles; ++i) {
         mz_zip_archive_file_stat fileStat;
         if (!mz_zip_reader_file_stat(&zip, i, &fileStat)) {
@@ -399,6 +468,15 @@ bool SessionManager::unpackZip(const QString &zipFilePath, const QString &destDi
 
         QString normalizedPath = QString::fromUtf8(fileStat.m_filename);
         normalizedPath.replace(QLatin1Char('\\'), QLatin1Char('/'));
+
+        // Reject raw entries containing traversal or drive prefixes before stripping prefixes
+        if (normalizedPath.contains(QLatin1Char('\0'))
+            || normalizedPath.startsWith(QLatin1Char('/'))
+            || (normalizedPath.size() >= 2 && normalizedPath[0].isLetter() && normalizedPath[1] == QLatin1Char(':'))) {
+            mz_zip_reader_end(&zip);
+            if (errorMsg) *errorMsg = tr("Unsafe path detected in ZIP archive: %1").arg(normalizedPath);
+            return false;
+        }
 
         // If the archive was created with the "bento/" or legacy "ssp/" prefix, strip it
         if (normalizedPath.startsWith(QStringLiteral("bento/"))) {
@@ -411,27 +489,76 @@ bool SessionManager::unpackZip(const QString &zipFilePath, const QString &destDi
             continue;
         }
 
-        if (normalizedPath.isEmpty()) {
+        if (normalizedPath.isEmpty() || normalizedPath == QLatin1String(".") || normalizedPath == QLatin1String("./")) {
             continue;
         }
 
-        QString targetPath = QDir(destDir).filePath(normalizedPath);
-        if (mz_zip_reader_is_file_a_directory(&zip, i) || normalizedPath.endsWith(QLatin1Char('/'))) {
-            QDir().mkpath(targetPath);
-        } else {
-            QFileInfo targetInfo(targetPath);
-            QDir().mkpath(targetInfo.absolutePath());
+        QString targetPath;
+        if (!resolveSafeSubPath(destDir, normalizedPath, targetPath)) {
+            mz_zip_reader_end(&zip);
+            if (errorMsg) *errorMsg = tr("Unsafe path detected in ZIP archive: %1").arg(normalizedPath);
+            return false;
+        }
 
-            size_t uncompSize = 0;
-            void *pData = mz_zip_reader_extract_to_heap(&zip, i, &uncompSize, 0);
-            if (pData) {
-                QFile file(targetPath);
-                if (file.open(QIODevice::WriteOnly)) {
-                    file.write(reinterpret_cast<const char*>(pData), static_cast<qint64>(uncompSize));
-                    file.close();
-                }
-                mz_free(pData);
+        if (mz_zip_reader_is_file_a_directory(&zip, i) || normalizedPath.endsWith(QLatin1Char('/'))) {
+            if (!QDir().mkpath(targetPath)) {
+                mz_zip_reader_end(&zip);
+                if (errorMsg) *errorMsg = tr("Failed to create directory: %1").arg(targetPath);
+                return false;
             }
+        } else {
+            const quint64 declaredSize = static_cast<quint64>(fileStat.m_uncomp_size);
+            if (declaredSize > kMaxEntryBytes || declaredSize > (kMaxTotalBytes - totalExtracted)) {
+                mz_zip_reader_end(&zip);
+                if (errorMsg) *errorMsg = tr("ZIP archive entry exceeds extraction size limit: %1").arg(normalizedPath);
+                return false;
+            }
+
+            QFileInfo targetInfo(targetPath);
+            if (!QDir().mkpath(targetInfo.absolutePath())) {
+                mz_zip_reader_end(&zip);
+                if (errorMsg) *errorMsg = tr("Failed to create parent directory for: %1").arg(normalizedPath);
+                return false;
+            }
+
+            QFile file(targetPath);
+            if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+                mz_zip_reader_end(&zip);
+                if (errorMsg) *errorMsg = tr("Failed to write extracted file: %1").arg(targetPath);
+                return false;
+            }
+
+            if (declaredSize > 0) {
+                size_t uncompSize = 0;
+                void *pData = mz_zip_reader_extract_to_heap(&zip, i, &uncompSize, 0);
+                if (!pData) {
+                    file.close();
+                    QFile::remove(targetPath);
+                    mz_zip_reader_end(&zip);
+                    if (errorMsg) *errorMsg = tr("Failed to extract entry from ZIP archive: %1").arg(normalizedPath);
+                    return false;
+                }
+                const quint64 actualSize = static_cast<quint64>(uncompSize);
+                if (actualSize > kMaxEntryBytes || actualSize > (kMaxTotalBytes - totalExtracted)) {
+                    mz_free(pData);
+                    file.close();
+                    QFile::remove(targetPath);
+                    mz_zip_reader_end(&zip);
+                    if (errorMsg) *errorMsg = tr("ZIP archive entry exceeds extraction size limit: %1").arg(normalizedPath);
+                    return false;
+                }
+                const qint64 written = file.write(reinterpret_cast<const char*>(pData), static_cast<qint64>(actualSize));
+                mz_free(pData);
+                if (written != static_cast<qint64>(actualSize)) {
+                    file.close();
+                    QFile::remove(targetPath);
+                    mz_zip_reader_end(&zip);
+                    if (errorMsg) *errorMsg = tr("Incomplete write while extracting file: %1").arg(targetPath);
+                    return false;
+                }
+                totalExtracted += actualSize;
+            }
+            file.close();
         }
     }
 
