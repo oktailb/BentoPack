@@ -27,6 +27,7 @@
 #include <QImageWriter>
 #include <QBuffer>
 #include <QDebug>
+#include <algorithm>
 #include "packer/vramtexturecompressor.h"
 
 static QString materialMapKey(MaterialMapType type)
@@ -49,7 +50,8 @@ static const MaterialMapType kAuxiliaryMapTypes[] = {
 QByteArray ProjectManager::serializeDocumentToJson(const SpriteDocument &doc,
                                                     const QString &relativeAtlasPath,
                                                     double zoomFactor,
-                                                    const QPointF &panOffset)
+                                                    const QPointF &panOffset,
+                                                    bool externalizeCels)
 {
     QJsonObject root;
     root[QStringLiteral("format")] = QStringLiteral("BentoPackProject");
@@ -202,7 +204,8 @@ QByteArray ProjectManager::serializeDocumentToJson(const SpriteDocument &doc,
             QJsonObject frameCelObj;
             frameCelObj[QStringLiteral("frame")] = f;
             QJsonArray celsArr;
-            for (const SpriteCel &cel : cels) {
+            for (int cIdx = 0; cIdx < cels.size(); ++cIdx) {
+                const SpriteCel &cel = cels.at(cIdx);
                 QJsonObject cObj;
                 cObj[QStringLiteral("layer_index")] = cel.layerIndex;
                 cObj[QStringLiteral("layer_id")] = cel.layerId;
@@ -210,10 +213,14 @@ QByteArray ProjectManager::serializeDocumentToJson(const SpriteDocument &doc,
                 cObj[QStringLiteral("y")] = cel.y;
                 cObj[QStringLiteral("opacity")] = cel.opacity;
                 if (!cel.image.isNull()) {
-                    QBuffer buf;
-                    buf.open(QIODevice::WriteOnly);
-                    cel.image.save(&buf, "PNG");
-                    cObj[QStringLiteral("image_data")] = QString::fromLatin1(buf.data().toBase64());
+                    if (externalizeCels) {
+                        cObj[QStringLiteral("image_file")] = QStringLiteral("assets/cels/f%1_c%2.png").arg(f).arg(cIdx);
+                    } else {
+                        QBuffer buf;
+                        buf.open(QIODevice::WriteOnly);
+                        cel.image.save(&buf, "PNG");
+                        cObj[QStringLiteral("image_data")] = QString::fromLatin1(buf.data().toBase64());
+                    }
                 }
                 celsArr.append(cObj);
             }
@@ -559,10 +566,26 @@ bool ProjectManager::deserializeJsonToDocument(const QByteArray &jsonData,
                 cel.x = cObj.value(QStringLiteral("x")).toInt(0);
                 cel.y = cObj.value(QStringLiteral("y")).toInt(0);
                 cel.opacity = cObj.value(QStringLiteral("opacity")).toInt(255);
-                QString imgData = cObj.value(QStringLiteral("image_data")).toString();
-                if (!imgData.isEmpty()) {
-                    QByteArray raw = QByteArray::fromBase64(imgData.toLatin1());
-                    cel.image.loadFromData(raw, "PNG");
+                const QString imgFile = cObj.value(QStringLiteral("image_file")).toString();
+                if (!imgFile.isEmpty()) {
+                    QString fullCelPath;
+                    if (!resolveSafeSessionAssetPath(sessionDir, imgFile, fullCelPath)) {
+                        qWarning() << "[BentoPack] Rejected unsafe cel image path in project.json:" << imgFile;
+                        if (errorMsg) {
+                            *errorMsg = QObject::tr("Unsafe atlas path in project file: %1").arg(imgFile);
+                        }
+                        return false;
+                    }
+                    if (QFile::exists(fullCelPath)) {
+                        cel.image.load(fullCelPath, "PNG");
+                    }
+                } else {
+                    // Legacy fallback: Base64 PNG embedded directly in project.json
+                    QString imgData = cObj.value(QStringLiteral("image_data")).toString();
+                    if (!imgData.isEmpty()) {
+                        QByteArray raw = QByteArray::fromBase64(imgData.toLatin1());
+                        cel.image.loadFromData(raw, "PNG");
+                    }
                 }
                 cels.append(cel);
             }
@@ -662,15 +685,33 @@ bool ProjectManager::saveProjectToSessionDir(const SpriteDocument &doc,
 
         // Safety check: if project uses tight polygon packing with overlapping boxes,
         // recomposite atlasToSave from clean frames so no historical hole from previous clobbers gets written to disk!
+        // Use X-axis sweep-line (O(N log N) typical) instead of quadratic all-pairs scanning.
         bool hasOverlappingBoxes = false;
-        for (int i = 0; i < doc.boxes().size(); ++i) {
-            for (int j = i + 1; j < doc.boxes().size(); ++j) {
-                if (doc.box(i).rect.intersects(doc.box(j).rect)) {
-                    hasOverlappingBoxes = true;
-                    break;
+        const auto &boxes = doc.boxes();
+        if (boxes.size() > 1) {
+            QList<QRect> sortedRects;
+            sortedRects.reserve(boxes.size());
+            for (const SpriteBox &b : boxes) {
+                if (b.rect.isValid() && !b.rect.isEmpty()) {
+                    sortedRects.append(b.rect);
                 }
             }
-            if (hasOverlappingBoxes) break;
+            std::sort(sortedRects.begin(), sortedRects.end(), [](const QRect &a, const QRect &b) {
+                return a.left() < b.left();
+            });
+            for (int i = 0; i < sortedRects.size() && !hasOverlappingBoxes; ++i) {
+                const QRect &ri = sortedRects.at(i);
+                for (int j = i + 1; j < sortedRects.size(); ++j) {
+                    const QRect &rj = sortedRects.at(j);
+                    if (rj.left() > ri.right()) {
+                        break;
+                    }
+                    if (ri.intersects(rj)) {
+                        hasOverlappingBoxes = true;
+                        break;
+                    }
+                }
+            }
         }
 
         if (hasOverlappingBoxes && !doc.frames().isEmpty() && !atlasToSave.isNull()) {
@@ -750,8 +791,33 @@ bool ProjectManager::saveProjectToSessionDir(const SpriteDocument &doc,
         QDir(matMapsRoot).removeRecursively();
     }
 
-    // Serialize JSON
-    QByteArray jsonData = serializeDocumentToJson(doc, relativeAtlasPath, zoomFactor, panOffset);
+    // Save frame cel images as external binary PNGs under assets/cels/ to keep project.json compact
+    const QString celsDirPath = sDir.filePath(QStringLiteral("assets/cels"));
+    if (QDir(celsDirPath).exists()) {
+        QDir(celsDirPath).removeRecursively();
+    }
+    bool hasAnyCelImage = false;
+    for (int f = 0; f < doc.frameCount(); ++f) {
+        const auto &cels = doc.frameCels(f);
+        for (int cIdx = 0; cIdx < cels.size(); ++cIdx) {
+            const SpriteCel &cel = cels.at(cIdx);
+            if (cel.image.isNull()) {
+                continue;
+            }
+            if (!hasAnyCelImage) {
+                QDir().mkpath(celsDirPath);
+                hasAnyCelImage = true;
+            }
+            const QString celPath = QDir(celsDirPath).filePath(QStringLiteral("f%1_c%2.png").arg(f).arg(cIdx));
+            if (!cel.image.save(celPath, "PNG")) {
+                if (errorMsg) *errorMsg = QStringLiteral("Failed to save cel image to ") + celPath;
+                return false;
+            }
+        }
+    }
+
+    // Serialize JSON (referencing external cel files)
+    QByteArray jsonData = serializeDocumentToJson(doc, relativeAtlasPath, zoomFactor, panOffset, true);
     QString projectJsonPath = sDir.filePath(QStringLiteral("project.json"));
     QFile file(projectJsonPath);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {

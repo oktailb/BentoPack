@@ -35,6 +35,7 @@ private slots:
     void testProjectSerializationFidelity();
     void testProjectManagerSessionDir();
     void testAuxiliaryMapsRoundtrip();
+    void testExternalizedCelsAndLegacyBase64();
     void testProjectControllerWorkflow();
     void testRecentProjects();
     void testGitIntegration();
@@ -375,6 +376,56 @@ void TestProject::testAuxiliaryMapsRoundtrip()
     doc.setAuxiliaryFrames(MaterialMapType::Normal, {});
     QVERIFY2(ProjectManager::saveProjectToSessionDir(doc, sessionDir, 1.0, QPointF(), &err), qPrintable(err));
     QVERIFY(!QDir(sessionDir + "/assets/material_maps/normal").exists());
+}
+
+void TestProject::testExternalizedCelsAndLegacyBase64()
+{
+    SpriteDocument doc;
+    QImage atlas(16, 16, QImage::Format_ARGB32);
+    atlas.fill(Qt::transparent);
+    doc.setAtlas(atlas);
+    doc.addSlice(QRect(0, 0, 16, 16));
+
+    SpriteLayer layer;
+    layer.id = QStringLiteral("layer_0");
+    layer.name = QStringLiteral("Body");
+    doc.setLayers({layer});
+
+    SpriteCel cel;
+    cel.layerIndex = 0;
+    cel.layerId = layer.id;
+    cel.image = QImage(16, 16, QImage::Format_ARGB32);
+    cel.image.fill(qRgba(200, 50, 100, 255));
+    doc.setFrameCels(0, {cel});
+
+    // Externalized binary storage via saveProjectToSessionDir
+    QString sessionDir = m_tempDir.filePath("externalized_cels_session");
+    QString err;
+    QVERIFY2(ProjectManager::saveProjectToSessionDir(doc, sessionDir, 1.0, QPointF(), &err), qPrintable(err));
+    QVERIFY(QFile::exists(sessionDir + "/assets/cels/f0_c0.png"));
+
+    QFile pj(sessionDir + "/project.json");
+    QVERIFY(pj.open(QIODevice::ReadOnly));
+    const QByteArray savedJson = pj.readAll();
+    pj.close();
+    QVERIFY(savedJson.contains("\"image_file\""));
+    QVERIFY(!savedJson.contains("\"image_data\""));
+
+    SpriteDocument loadedExt;
+    QVERIFY2(ProjectManager::loadProjectFromSessionDir(sessionDir, loadedExt, nullptr, nullptr, &err), qPrintable(err));
+    QCOMPARE(loadedExt.frameCels(0).size(), 1);
+    QCOMPARE(loadedExt.frameCels(0).first().image.pixelColor(0, 0), QColor(200, 50, 100, 255));
+
+    // Legacy Base64 JSON compatibility
+    const QString atlasRel = QFile::exists(sessionDir + "/assets/atlas.webp")
+        ? QStringLiteral("assets/atlas.webp")
+        : QStringLiteral("assets/atlas.png");
+    const QByteArray legacyJson = ProjectManager::serializeDocumentToJson(doc, atlasRel, 1.0, QPointF(), false);
+    QVERIFY(legacyJson.contains("\"image_data\""));
+    SpriteDocument loadedLegacy;
+    QVERIFY2(ProjectManager::deserializeJsonToDocument(legacyJson, loadedLegacy, sessionDir, nullptr, nullptr, &err), qPrintable(err));
+    QCOMPARE(loadedLegacy.frameCels(0).size(), 1);
+    QCOMPARE(loadedLegacy.frameCels(0).first().image.pixelColor(0, 0), QColor(200, 50, 100, 255));
 }
 
 void TestProject::testProjectControllerWorkflow()

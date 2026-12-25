@@ -36,7 +36,8 @@ public:
     static QByteArray serializeDocumentToJson(const SpriteDocument &doc,
                                               const QString &relativeAtlasPath = QStringLiteral("assets/atlas.png"),
                                               double zoomFactor = 1.0,
-                                              const QPointF &panOffset = QPointF(0, 0));
+                                              const QPointF &panOffset = QPointF(0, 0),
+                                              bool externalizeCels = false);
 
     /**
      * @brief Deserializes project.json content and loads atlas image into the document.
