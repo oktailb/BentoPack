@@ -797,15 +797,17 @@ void MainWindow::setupShortcuts()
     ui->actionExportAs->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_E));
     ui->actionExit->setShortcut(QKeySequence::Quit);
 
-    ui->menuFile->addSeparator();
     if (m_actionToggleLiveWatch) {
-        ui->menuFile->addAction(m_actionToggleLiveWatch);
+        ui->menuFile->insertAction(ui->actionExit, m_actionToggleLiveWatch);
     }
-    m_actionConfigureLiveWatch = ui->menuFile->addAction(tr("KEY_ACTION_CONFIGURE_LIVE_WATCH"));
+    m_actionConfigureLiveWatch = new QAction(tr("KEY_ACTION_CONFIGURE_LIVE_WATCH"), this);
     connect(m_actionConfigureLiveWatch, &QAction::triggered, this, &MainWindow::onConfigureLiveWatchTriggered);
+    ui->menuFile->insertAction(ui->actionExit, m_actionConfigureLiveWatch);
 
-    m_actionRetroRipper = ui->menuFile->addAction(tr("KEY_ACTION_RETRO_RIPPER"));
+    m_actionRetroRipper = new QAction(tr("KEY_ACTION_RETRO_RIPPER"), this);
     connect(m_actionRetroRipper, &QAction::triggered, this, &MainWindow::onRetroRipperTriggered);
+    ui->menuFile->insertAction(ui->actionExit, m_actionRetroRipper);
+    ui->menuFile->insertSeparator(ui->actionExit);
 
     // Recent Projects Submenu
     m_recentProjectsMenu = new QMenu(tr("KEY_MENU_RECENT_PROJECTS"), this);
