@@ -1,6 +1,6 @@
 # 🗺️ ROADMAP Stratégique & Spécifications Métier — BentoPack
 
-> **Version de référence :** BentoPack Studio 0.11.x  
+> **Version de référence :** BentoPack Studio 1.0.0  
 > **Statut global :** Socle logiciel complet (M0 à M11, M15, M17, M18, M19, M20 validés avec 100% de tests unitaires réussis). Addons moteurs Godot 4, Unity 6 et Unreal Engine 5 packagés et prêts à la distribution.  
 > **Ligne directrice :** Focalisation sur la valeur ajoutée concrète pour les studios indépendants et pixel-artists, préservation de performances extrêmes, et refus catégorique des usines à gaz hors-scope.
 
@@ -290,10 +290,10 @@ Pour garantir la fluidité sur des atlas de très haute résolution (8K, 16K) :
    - Calcul de bounding box différentielle accélérée par `std::memcmp` via [`PixelHash::computeDirtyRect`](file:///home/oktail/Documents/GitHub/BentoPack/BentoPack/include/image/pixelhash.h).
    - Intégration de [`patchAtlasDirect`](file:///home/oktail/Documents/GitHub/BentoPack/BentoPack/include/model/spritedocument.h) et mise à jour de [`ApplyFilterCommand`](file:///home/oktail/Documents/GitHub/BentoPack/BentoPack/include/commands/filtercommands.h) et [`EditSpritePixelsCommand`](file:///home/oktail/Documents/GitHub/BentoPack/BentoPack/src/commands/commands.cpp) pour ne stocker que les sous-rectangles modifiés au lieu de cloner l'image entière de l'atlas (division par 100 à 1000 de la RAM Undo sur 4K/8K/16K).
    - Remplacement des appels lents `QImage::pixel(x,y)` / `setPixel(x,y)` par des accès directs par pointeurs `constScanLine` / `scanLine` et arithmétique binaire dans les filtres (`ColorSwap`, `Despill`, `Outline`, `ColorAdjust`).
-2. **Vectorisation SIMD Dédiée (AVX2 / NEON) (Palier 2 - Complété) :**
+2. **Vectorisation SIMD Dédiée (AVX2 complété / NEON en fallback scalaire) (Palier 2) :**
    - Détection dynamique et sécurisée du CPU sans risque de `SIGILL` via [`CpuFeatures::hasAvx2()`](file:///home/oktail/Documents/GitHub/BentoPack/BentoPack/include/simd/cpu_features.h) et [`CpuFeatures::hasNeon()`](file:///home/oktail/Documents/GitHub/BentoPack/BentoPack/include/simd/cpu_features.h).
-   - Noyaux vectorisés [`SimdKernels::colorSwapRow`](file:///home/oktail/Documents/GitHub/BentoPack/BentoPack/include/simd/simd_kernels.h) et [`SimdKernels::despillChromaRow`](file:///home/oktail/Documents/GitHub/BentoPack/BentoPack/include/simd/simd_kernels.h) : calcul simultané sur 8/4 pixels par cycle (`_mm256_cvtepu8_epi16`, `_mm256_madd_epi16`, `_mm_hadd_epi32`, `_mm256_max_epi32`, `_mm256_blendv_epi8`) avec fallback scalaire garanti au bit près.
-   - Compilation ciblée par unité de compilation avec isolation du drapeau `-mavx2` / `/arch:AVX2`.
+   - Noyaux vectorisés AVX2 [`SimdKernels::colorSwapRow`](file:///home/oktail/Documents/GitHub/BentoPack/BentoPack/include/simd/simd_kernels.h) et [`SimdKernels::despillChromaRow`](file:///home/oktail/Documents/GitHub/BentoPack/BentoPack/include/simd/simd_kernels.h) avec attribut `__attribute__((target("avx2")))` scopé aux fonctions (zéro fuite AVX2 hors kernels), contrat `src != dst` garanti et fallback scalaire bit-exact.
+   - `simd_kernels_neon.cpp` délègue actuellement au fallback scalaire (implémentation des intrinsèques ARM64 NEON à finaliser et valider sur matériel/CI ARM64).
 
 ---
 

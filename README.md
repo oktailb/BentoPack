@@ -17,7 +17,7 @@ The entire project (UI, CLI, core engine, plugins, filters, and engine exporters
 
 ## Key Features
 
-### Intelligent Extraction & Codec Plugins
+* **Intelligent Extraction & Codec Plugins (15 extractors):** In addition to the formats below, BentoPack includes plugins for **LibGDX / Spine**, **Cocos2d `.plist`**, **Amiga IFF / ILBM**, **ZSoft PCX**, **PICO-8 (`.p8`)**, **Universal Retro Tile / ROM Ripper**, **SNES Ripper & Savestate Loader**, and **C / ASM Homebrew Exporter**.
 * **Native Aseprite (`.ase` / `.aseprite`) File Extraction:** Direct extraction of multi-layer, cel, frame, and animation tag definitions without requiring Aseprite installed. Automatically preserves blend modes and opacity.
 * **Animated GIF Decompilation:** Instant extraction of multi-frame animated GIFs into ordered frame sequences.
 * **Smart Sprite Sheet Slicing:** Automatic sprite detection and extraction with configurable alpha and color tolerance ($O(N)$ spatial grid).
@@ -61,7 +61,7 @@ The entire project (UI, CLI, core engine, plugins, filters, and engine exporters
 
 ### Non-Destructive Filter & Cleanup Suite
 * **Frame Context Menu & Targeted Scope:** Right-click directly on any sprite in the atlas or timeline to apply filters to the current selection, the whole frame, or batch-apply to all frames in the animation.
-* **Live Debounced Preview & Universal Undo:** Real-time feedback with non-destructive rollback via `QUndoStack` (`ApplyFilterCommand`) across 9 specialized filters:
+* **Live Debounced Preview & Universal Undo:** Real-time feedback with non-destructive rollback via `QUndoStack` (`ApplyFilterCommand`) across 12 specialized filter plugins (including the 9 core cleanup/packing filters below, plus **Sprite Detection**, **Normal Map Generator (M21)**, and **Emissive Map Generator (M21)**):
   * **Chroma Background Removal (`Ctrl+Shift+B`):** Dominant color auto-detection, alpha thresholding, and smart crop.
   * **Despill / Anti-Halo:** Clean up 1-pixel colored fringes left by antialiased edges using *Color Clamping* or strict removal.
   * **Outline & Silhouette Generator:** 1-4px customizable stroke (4-connected or 8-connected) and solid hit-flash silhouette masks.
@@ -113,7 +113,7 @@ The entire project (UI, CLI, core engine, plugins, filters, and engine exporters
 
 ### Comprehensive Settings & Preferences Center
 * **Modular 6-Category Configuration:** Clean searchable preferences interface with responsive filtering.
-* **Multilingual UI (i18n):** Complete localization in English, French (Français), and Japanese (日本語) with hot-switch in Preferences.
+* **Multilingual UI (i18n):** Complete localization across **16 languages** (`de_DE`, `en_US`, `es_ES`, `fr_FR`, `id_ID`, `it_IT`, `ja_JP`, `ko_KR`, `pl_PL`, `pt_BR`, `ru_RU`, `th_TH`, `uk_UA`, `vi_VN`, `zh_CN`, `zh_TW`) with hot-switch in Preferences.
 * **Startup & Automation:** Auto-reopen last active `.bento` project and optional background check for newer GitHub releases.
 * **Export & VRAM Defaults:** Pre-configure favorite target engines, texture format, packing algorithm, and Zstd level.
 * **Plugin Management:** Real-time inspection of loaded filter and extractor plugins with metadata, supported extensions, and hot-reload.
@@ -129,7 +129,7 @@ The entire project (UI, CLI, core engine, plugins, filters, and engine exporters
 * **Dynamic Plugin System:** Hot-loadable Qt 6 plugins (`QPluginLoader`) for both **Filters** (`plugins/filters/`) and **Codecs / Extractors** (`plugins/extractors/`)
 * **Plugin Developer SDK:** Installed public headers, CMake package configuration (`BentoPackConfig.cmake`), and reference examples (`examples/sample_filter_plugin`, `examples/sample_extractor_plugin`)
 * **Hardware Texture Compression:** Khronos `basis_universal` (v2.50) integration for direct GPU memory upload (KTX2, UASTC, ETC1S, Zstd)
-* **Build System:** CMake 3.20+ with modular architecture (`BentoPackCore` + `BentoPack` GUI + `bentopack-cli` + 15 automated CTest suites)
+* **Build System:** CMake 3.20+ with modular architecture (`BentoPackCore` + `BentoPack` GUI + `bentopack-cli` + 21 automated CTest suites)
 * **Versioning Engine:** LibGit2 (optional, enabled when detected)
 
 ---
@@ -193,7 +193,7 @@ ctest --test-dir build --output-on-failure -C Release
 
 ## Automated Testing
 
-BentoPack includes an exhaustive test suite powered by `QtTest` and `CTest`, validating core models, codecs, controllers, plugins, filters, and multithreaded pipelines across 15 dedicated suites (**100% CTest pass rate**):
+BentoPack includes an exhaustive test suite powered by `QtTest` and `CTest`, validating core models, codecs, controllers, plugins, filters, and multithreaded pipelines across 21 dedicated suites (**100% CTest pass rate**):
 
 ```bash
 ctest --test-dir build --output-on-failure --verbose
@@ -215,7 +215,13 @@ ctest --test-dir build --output-on-failure --verbose
 | `test_app_config` | Settings manager, persistence, preferences serialization, and theme/i18n options |
 | `test_robustness` | Corrupted inputs, zero-size images, memory limit guards, and stress resilience |
 | `test_gui_integration` | Dialog workflows, UI state synchronization, and widget interaction validation |
-| `test_concurrency_and_security` | Thread safety, race-condition mitigation, and safe path traversal checks |
+| `test_concurrency_and_security` | Thread safety, async job resilience, Zip-Slip rejection, and atlas path traversal checks |
+| `test_multipage_packer` | M16 multi-page atlas partitioning, animation cohesion, and synchronized M21 pages |
+| `test_vram_dedup` | M22 XXH3 linked cel deduplication and delta-patch slicing |
+| `test_live_watch` | Hot-reload watcher debouncing, stability checks, and async re-export |
+| `test_casm_extractor` | C/ASM homebrew header and assembly byte-array export |
+| `test_retro_linter` | Hardware/PPU scanline sprite limits and VRAM tile budget linters |
+| `test_snes_extractor` | SNES ROM header detection, bank/palette scanning, and savestate loading |
 
 ---
 
