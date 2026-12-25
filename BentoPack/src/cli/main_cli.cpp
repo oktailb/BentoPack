@@ -15,6 +15,7 @@
  */
 
 #include <QGuiApplication>
+#include <QImageReader>
 #include <QTextStream>
 #include <QJsonDocument>
 #include "config/appconfig.h"
@@ -30,6 +31,8 @@ int main(int argc, char *argv[])
     }
 
     QGuiApplication app(argc, argv);
+    // Allow loading 8K/16K sprite atlases (16K RGBA32 = 1 GiB) while keeping a bomb guard
+    QImageReader::setAllocationLimit(2048);
     QCoreApplication::setOrganizationName(QStringLiteral("BentoPack"));
     QCoreApplication::setApplicationName(QStringLiteral("BentoPackCli"));
     QCoreApplication::setApplicationVersion(QStringLiteral(PROJECT_VERSION));

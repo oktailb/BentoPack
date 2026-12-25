@@ -19,6 +19,7 @@
 #include "include/localizationmanager.h"
 #include "generated/version.h"
 #include <QApplication>
+#include <QImageReader>
 #include <iostream>
 
 #if defined(Q_OS_WIN)
@@ -28,6 +29,8 @@
 int main(int argc, char *argv[])
 {
   QApplication a(argc, argv);
+  // Allow loading 8K/16K sprite atlases (16K RGBA32 = 1 GiB) while keeping a bomb guard
+  QImageReader::setAllocationLimit(2048);
   a.setWindowIcon(QIcon(QStringLiteral(":/drawer/icons/bentopack.png")));
   QCoreApplication::setOrganizationName(QStringLiteral("BentoPack"));
   QCoreApplication::setApplicationName(QStringLiteral("BentoPack"));
