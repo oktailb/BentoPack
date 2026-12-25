@@ -242,7 +242,7 @@ jobs:
 
   release-macos-arm64:
     name: Build macOS Apple Silicon Deliverables (DMG, App Bundle ZIP)
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -301,7 +301,7 @@ jobs:
 
   release-macos-x86_64:
     name: Build macOS Intel Deliverables (DMG, App Bundle ZIP, macOS 11+)
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
