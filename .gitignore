@@ -87,6 +87,18 @@ BUSINESS.md
 docs/BUSINESS*.md
 business/
 
+# Local Retro ROM dumps (NEVER COMMIT copyrighted ROMs)
+sample/*.smc
+sample/*.sfc
+sample/*.nes
+sample/*.gb
+sample/*.gbc
+sample/*.md
+sample/*.gen
+sample/*.sms
+sample/*.gg
+sample/*.neo
 
 /docs/site
 temp/
+*.smc

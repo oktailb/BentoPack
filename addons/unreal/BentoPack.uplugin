@@ -1,7 +1,7 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "0.11.0",
+	"VersionName": "1.0.0",
 	"FriendlyName": "BentoPack 2D Sprite & Tight Mesh Importer",
 	"Description": "Zero-configuration importer for BentoPack (.bento & .paper2d.json) archives. Automatically generates UPaperSprite assets with M8 tight polygonal render geometry (60-80% GPU overdraw reduction), dynamic collision polygons, and UPaperFlipbook animations.",
 	"Category": "2D",
