@@ -104,11 +104,8 @@ QList<FilterPlugin*> FilterRegistry::filtersByModifier(FilterPlugin::FilterModif
     return list;
 }
 
-void FilterRegistry::initDefaultFilters()
+static QStringList defaultFilterPluginDirs()
 {
-    if (m_initialized) return;
-    m_initialized = true;
-
     QStringList searchDirs;
 
     // 1. Environment variable BENTOPACK_PLUGIN_PATH
@@ -117,16 +114,46 @@ void FilterRegistry::initDefaultFilters()
         searchDirs << envPath.split(QDir::listSeparator(), Qt::SkipEmptyParts);
     }
 
-    // 2. Application directory plugins
-    QString appDir = QCoreApplication::applicationDirPath();
+    // 2. Application directory plugins (build tree, Windows, macOS)
+    const QString appDir = QCoreApplication::applicationDirPath();
     searchDirs << QDir(appDir).filePath(QStringLiteral("plugins"));
     searchDirs << QDir(appDir).filePath(QStringLiteral("../bin/plugins"));
 
-    // 3. System installed library paths (e.g. /usr/lib/bentopack/plugins)
+    // 3. Relocated / AppImage / multiarch install paths (e.g. ../lib/x86_64-linux-gnu/bentopack/plugins)
+#ifdef BENTOPACK_INSTALL_LIBDIR
+    searchDirs << QDir(appDir).filePath(QStringLiteral("../" BENTOPACK_INSTALL_LIBDIR "/bentopack/plugins"));
+#endif
     searchDirs << QDir(appDir).filePath(QStringLiteral("../lib/bentopack/plugins"));
+    searchDirs << QDir(appDir).filePath(QStringLiteral("../lib64/bentopack/plugins"));
+
+    const QDir relLibDir(QDir(appDir).filePath(QStringLiteral("../lib")));
+    if (relLibDir.exists()) {
+        const QStringList archDirs = relLibDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+        for (const QString &sub : archDirs) {
+            const QString candidate = relLibDir.filePath(sub + QStringLiteral("/bentopack/plugins"));
+            if (QDir(candidate).exists()) {
+                searchDirs << candidate;
+            }
+        }
+    }
+
+    // 4. System installed library paths (Debian/Ubuntu multiarch, Fedora/RPM, Arch, /usr/local)
+#ifdef BENTOPACK_INSTALL_LIBDIR
+    searchDirs << QStringLiteral("/usr/" BENTOPACK_INSTALL_LIBDIR "/bentopack/plugins");
+#endif
     searchDirs << QStringLiteral("/usr/lib/bentopack/plugins");
+    searchDirs << QStringLiteral("/usr/lib64/bentopack/plugins");
     searchDirs << QStringLiteral("/usr/local/lib/bentopack/plugins");
 
+    return searchDirs;
+}
+
+void FilterRegistry::initDefaultFilters()
+{
+    if (m_initialized) return;
+    m_initialized = true;
+
+    const QStringList searchDirs = defaultFilterPluginDirs();
     for (const QString &dir : searchDirs) {
         loadPlugins(dir);
     }
@@ -136,18 +163,7 @@ void FilterRegistry::rescanPlugins()
 {
     m_scannedDirs.clear();
 
-    QStringList searchDirs;
-    const QString envPath = QString::fromUtf8(qgetenv("BENTOPACK_PLUGIN_PATH"));
-    if (!envPath.isEmpty()) {
-        searchDirs << envPath.split(QDir::listSeparator(), Qt::SkipEmptyParts);
-    }
-    QString appDir = QCoreApplication::applicationDirPath();
-    searchDirs << QDir(appDir).filePath(QStringLiteral("plugins"));
-    searchDirs << QDir(appDir).filePath(QStringLiteral("../bin/plugins"));
-    searchDirs << QDir(appDir).filePath(QStringLiteral("../lib/bentopack/plugins"));
-    searchDirs << QStringLiteral("/usr/lib/bentopack/plugins");
-    searchDirs << QStringLiteral("/usr/local/lib/bentopack/plugins");
-
+    const QStringList searchDirs = defaultFilterPluginDirs();
     for (const QString &dir : searchDirs) {
         loadPlugins(dir);
     }

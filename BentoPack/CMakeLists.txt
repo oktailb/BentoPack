@@ -265,6 +265,7 @@ set_target_properties(BentoPackCore PROPERTIES
 
 target_compile_definitions(BentoPackCore PRIVATE
     BENTOPACK_CORE_LIBRARY
+    BENTOPACK_INSTALL_LIBDIR="${CMAKE_INSTALL_LIBDIR}"
 )
 
 file(GLOB_RECURSE PLUGIN_I18N_SOURCES
