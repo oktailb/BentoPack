@@ -2295,7 +2295,7 @@ Klik simpul untuk melihat detailnya.</translation>
     </message>
     <message>
         <source>KEY_ACTION_RETRO_RIPPER</source>
-        <translation>KEY_ACTION_RETRO_RIPPER</translation>
+        <translation>Pengekstrak ROM &amp; Ubin VRAM Retro...</translation>
     </message>
     <message>
         <source>KEY_MENU_RECENT_PROJECTS</source>

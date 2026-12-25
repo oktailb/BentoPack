@@ -2295,7 +2295,7 @@ Bấm vào một nút để xem chi tiết.</translation>
     </message>
     <message>
         <source>KEY_ACTION_RETRO_RIPPER</source>
-        <translation>KEY_ACTION_RETRO_RIPPER</translation>
+        <translation>Công cụ trích xuất ROM &amp; ô VRAM retro...</translation>
     </message>
     <message>
         <source>KEY_MENU_RECENT_PROJECTS</source>

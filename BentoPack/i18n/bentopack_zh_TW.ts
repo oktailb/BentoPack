@@ -2295,7 +2295,7 @@ Strict removal: clears the fringe pixel.</source>
     </message>
     <message>
         <source>KEY_ACTION_RETRO_RIPPER</source>
-        <translation>复古 ROM 与 VRAM 圖塊提取器...</translation>
+        <translation>復古 ROM 與 VRAM 圖塊擷取器...</translation>
     </message>
     <message>
         <source>KEY_MENU_RECENT_PROJECTS</source>

@@ -2295,7 +2295,7 @@ Kliknij węzeł, aby wyświetlić szczegóły.</translation>
     </message>
     <message>
         <source>KEY_ACTION_RETRO_RIPPER</source>
-        <translation>KEY_ACTION_RETRO_RIPPER</translation>
+        <translation>Ekstraktor ROM i kafelków VRAM retro...</translation>
     </message>
     <message>
         <source>KEY_MENU_RECENT_PROJECTS</source>

@@ -2295,7 +2295,7 @@ Fai clic su un nodo per visualizzarne i dettagli.</translation>
     </message>
     <message>
         <source>KEY_ACTION_RETRO_RIPPER</source>
-        <translation>Extractor de ROM y VRAM Retro...</translation>
+        <translation>Estrattore di ROM e tile VRAM retro...</translation>
     </message>
     <message>
         <source>KEY_MENU_RECENT_PROJECTS</source>

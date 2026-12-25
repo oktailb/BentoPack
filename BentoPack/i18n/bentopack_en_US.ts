@@ -2295,7 +2295,7 @@ Click a node to view its details.</translation>
     </message>
     <message>
         <source>KEY_ACTION_RETRO_RIPPER</source>
-        <translation>KEY_ACTION_RETRO_RIPPER</translation>
+        <translation>Retro ROM &amp; VRAM Tile Ripper...</translation>
     </message>
     <message>
         <source>KEY_MENU_RECENT_PROJECTS</source>
