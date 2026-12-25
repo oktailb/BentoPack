@@ -34,6 +34,7 @@ private slots:
     void testCrashDetectionAndDiscard();
     void testProjectSerializationFidelity();
     void testProjectManagerSessionDir();
+    void testAuxiliaryMapsRoundtrip();
     void testProjectControllerWorkflow();
     void testRecentProjects();
     void testGitIntegration();
@@ -331,6 +332,49 @@ void TestProject::testProjectManagerSessionDir()
     QCOMPARE(loadedDoc.boxes().size(), 1);
     QCOMPARE(loadedDoc.box(0).rect, QRect(0, 0, 16, 16));
     QVERIFY(loadedDoc.hasAnimation(QStringLiteral("idle")));
+}
+
+void TestProject::testAuxiliaryMapsRoundtrip()
+{
+    SpriteDocument doc;
+    QImage atlas(32, 16, QImage::Format_ARGB32);
+    atlas.fill(Qt::white);
+    doc.setAtlas(atlas);
+    doc.addSlice(QRect(0, 0, 16, 16));
+    doc.addSlice(QRect(16, 0, 16, 16));
+
+    QImage normal0(16, 16, QImage::Format_ARGB32);
+    normal0.fill(qRgba(128, 128, 255, 255));
+    QImage normal1(16, 16, QImage::Format_ARGB32);
+    normal1.fill(qRgba(180, 120, 240, 255));
+    doc.setAuxiliaryFrames(MaterialMapType::Normal, {normal0, normal1});
+
+    QImage emissive0(16, 16, QImage::Format_ARGB32);
+    emissive0.fill(qRgba(255, 100, 0, 255));
+    doc.setAuxiliaryFrames(MaterialMapType::Emissive, {emissive0, QImage()});
+
+    QString sessionDir = m_tempDir.filePath("aux_maps_session");
+    QString err;
+    QVERIFY2(ProjectManager::saveProjectToSessionDir(doc, sessionDir, 1.0, QPointF(), &err), qPrintable(err));
+    QVERIFY(QFile::exists(sessionDir + "/assets/material_maps/normal/frame_0.png"));
+    QVERIFY(QFile::exists(sessionDir + "/assets/material_maps/normal/frame_1.png"));
+    QVERIFY(QFile::exists(sessionDir + "/assets/material_maps/emissive/frame_0.png"));
+    QVERIFY(!QFile::exists(sessionDir + "/assets/material_maps/emissive/frame_1.png"));
+
+    SpriteDocument loaded;
+    QVERIFY2(ProjectManager::loadProjectFromSessionDir(sessionDir, loaded, nullptr, nullptr, &err), qPrintable(err));
+    QCOMPARE(loaded.auxiliaryFrames(MaterialMapType::Normal).size(), 2);
+    QCOMPARE(loaded.auxiliaryFrames(MaterialMapType::Normal).at(0).pixelColor(0, 0), QColor(128, 128, 255, 255));
+    QCOMPARE(loaded.auxiliaryFrames(MaterialMapType::Normal).at(1).pixelColor(0, 0), QColor(180, 120, 240, 255));
+    QCOMPARE(loaded.auxiliaryFrames(MaterialMapType::Emissive).size(), 2);
+    QCOMPARE(loaded.auxiliaryFrames(MaterialMapType::Emissive).at(0).pixelColor(0, 0), QColor(255, 100, 0, 255));
+    QVERIFY(loaded.auxiliaryFrames(MaterialMapType::Emissive).at(1).isNull());
+    QVERIFY(loaded.auxiliaryFrames(MaterialMapType::Specular).isEmpty());
+
+    // Clearing auxiliary maps removes stale files on re-save
+    doc.setAuxiliaryFrames(MaterialMapType::Normal, {});
+    QVERIFY2(ProjectManager::saveProjectToSessionDir(doc, sessionDir, 1.0, QPointF(), &err), qPrintable(err));
+    QVERIFY(!QDir(sessionDir + "/assets/material_maps/normal").exists());
 }
 
 void TestProject::testProjectControllerWorkflow()

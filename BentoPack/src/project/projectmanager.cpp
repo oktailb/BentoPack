@@ -29,6 +29,23 @@
 #include <QDebug>
 #include "packer/vramtexturecompressor.h"
 
+static QString materialMapKey(MaterialMapType type)
+{
+    switch (type) {
+    case MaterialMapType::Normal:   return QStringLiteral("normal");
+    case MaterialMapType::Emissive: return QStringLiteral("emissive");
+    case MaterialMapType::Specular: return QStringLiteral("specular");
+    case MaterialMapType::Albedo:
+    default:                        return QString();
+    }
+}
+
+static const MaterialMapType kAuxiliaryMapTypes[] = {
+    MaterialMapType::Normal,
+    MaterialMapType::Emissive,
+    MaterialMapType::Specular
+};
+
 QByteArray ProjectManager::serializeDocumentToJson(const SpriteDocument &doc,
                                                     const QString &relativeAtlasPath,
                                                     double zoomFactor,
@@ -220,6 +237,28 @@ QByteArray ProjectManager::serializeDocumentToJson(const SpriteDocument &doc,
         skinsArray.append(sObj);
     }
     root[QStringLiteral("skin_profiles")] = skinsArray;
+
+    // M21 Auxiliary Material Maps (explicitly stored frames; files written by saveProjectToSessionDir)
+    QJsonObject auxMapsObj;
+    for (MaterialMapType type : kAuxiliaryMapTypes) {
+        const QList<QImage> auxFrames = doc.auxiliaryFrames(type);
+        if (auxFrames.isEmpty()) {
+            continue;
+        }
+        const QString key = materialMapKey(type);
+        QJsonArray pathsArr;
+        for (int i = 0; i < auxFrames.size(); ++i) {
+            if (!auxFrames.at(i).isNull()) {
+                pathsArr.append(QStringLiteral("assets/material_maps/%1/frame_%2.png").arg(key).arg(i));
+            } else {
+                pathsArr.append(QString());
+            }
+        }
+        auxMapsObj[key] = pathsArr;
+    }
+    if (!auxMapsObj.isEmpty()) {
+        root[QStringLiteral("auxiliary_maps")] = auxMapsObj;
+    }
 
     QJsonDocument jsonDoc(root);
     return jsonDoc.toJson(QJsonDocument::Indented);
@@ -549,6 +588,51 @@ bool ProjectManager::deserializeJsonToDocument(const QByteArray &jsonData,
         outDoc.setSkinProfiles(skinProfiles);
     }
 
+    // M21 Auxiliary Material Maps
+    if (root.contains(QStringLiteral("auxiliary_maps"))) {
+        const QJsonObject auxMapsObj = root.value(QStringLiteral("auxiliary_maps")).toObject();
+        for (MaterialMapType type : kAuxiliaryMapTypes) {
+            const QString key = materialMapKey(type);
+            if (!auxMapsObj.contains(key)) {
+                continue;
+            }
+            const QJsonArray pathsArr = auxMapsObj.value(key).toArray();
+            QList<QImage> auxFrames;
+            auxFrames.reserve(pathsArr.size());
+            bool anyLoaded = false;
+            for (const QJsonValue &pv : pathsArr) {
+                const QString relPath = pv.toString();
+                if (relPath.isEmpty()) {
+                    auxFrames.append(QImage());
+                    continue;
+                }
+                QString fullPath;
+                if (!resolveSafeSessionAssetPath(sessionDir, relPath, fullPath)) {
+                    qWarning() << "[BentoPack] Rejected unsafe auxiliary map path in project.json:" << relPath;
+                    if (errorMsg) {
+                        *errorMsg = QObject::tr("Unsafe atlas path in project file: %1").arg(relPath);
+                    }
+                    return false;
+                }
+                if (QFile::exists(fullPath)) {
+                    QImage img(fullPath);
+                    if (!img.isNull()) {
+                        auxFrames.append(img.convertToFormat(QImage::Format_ARGB32));
+                        anyLoaded = true;
+                    } else {
+                        qWarning() << "[BentoPack] Failed to decode auxiliary map image:" << fullPath;
+                        auxFrames.append(QImage());
+                    }
+                } else {
+                    auxFrames.append(QImage());
+                }
+            }
+            if (anyLoaded) {
+                outDoc.setAuxiliaryFrames(type, auxFrames);
+            }
+        }
+    }
+
     return true;
 }
 
@@ -631,6 +715,39 @@ bool ProjectManager::saveProjectToSessionDir(const SpriteDocument &doc,
                 return false;
             }
         }
+    }
+
+    // Save M21 auxiliary material maps as lossless PNGs under assets/material_maps/<type>/
+    const QString matMapsRoot = sDir.filePath(QStringLiteral("assets/material_maps"));
+    bool anyAuxMap = false;
+    for (MaterialMapType type : kAuxiliaryMapTypes) {
+        const QString key = materialMapKey(type);
+        const QString mapDirPath = QDir(matMapsRoot).filePath(key);
+        const QList<QImage> auxFrames = doc.auxiliaryFrames(type);
+        if (auxFrames.isEmpty()) {
+            if (QDir(mapDirPath).exists()) {
+                QDir(mapDirPath).removeRecursively();
+            }
+            continue;
+        }
+        anyAuxMap = true;
+        if (QDir(mapDirPath).exists()) {
+            QDir(mapDirPath).removeRecursively();
+        }
+        QDir().mkpath(mapDirPath);
+        for (int i = 0; i < auxFrames.size(); ++i) {
+            if (auxFrames.at(i).isNull()) {
+                continue;
+            }
+            const QString framePath = QDir(mapDirPath).filePath(QStringLiteral("frame_%1.png").arg(i));
+            if (!auxFrames.at(i).save(framePath, "PNG")) {
+                if (errorMsg) *errorMsg = QStringLiteral("Failed to save auxiliary map frame to ") + framePath;
+                return false;
+            }
+        }
+    }
+    if (!anyAuxMap && QDir(matMapsRoot).exists()) {
+        QDir(matMapsRoot).removeRecursively();
     }
 
     // Serialize JSON
