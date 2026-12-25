@@ -144,6 +144,17 @@ void TestProject::testAtomicSaveSessionToSsp()
     QVERIFY2(session.saveSessionToSsp(targetSsp, &errorMsg), qPrintable(errorMsg));
     QVERIFY(QFile::exists(targetSsp));
     QVERIFY(!QFile::exists(targetSsp + ".tmp")); // Temporary file should be cleanly renamed
+    QVERIFY(!QFile::exists(targetSsp + ".bak")); // No leftover backup file
+
+    // Failed overwrite (target is a directory) must preserve existing target and clean up .tmp
+    QString blockingDir = m_tempDir.filePath("blocking_dir.bento");
+    QVERIFY(QDir().mkpath(blockingDir));
+    QString failErr;
+    QVERIFY(!session.saveSessionToBento(blockingDir, &failErr));
+    QVERIFY(!failErr.isEmpty());
+    QVERIFY(QDir(blockingDir).exists());
+    QVERIFY(!QFile::exists(blockingDir + ".tmp"));
+    QVERIFY(!QFile::exists(blockingDir + ".bak"));
 
     session.closeCurrentSession(true);
 }

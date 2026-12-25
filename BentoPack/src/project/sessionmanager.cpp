@@ -601,19 +601,40 @@ bool SessionManager::saveSessionToBento(const QString &targetBentoPath, QString 
         return false;
     }
 
-    // Atomic replacement: remove target if exists and rename temp -> target
+    // Atomic replacement: never delete target before the new archive is in place.
+#ifdef Q_OS_WIN
     if (QFile::exists(targetBentoPath)) {
-        if (!QFile::remove(targetBentoPath)) {
+        const QString backupPath = targetBentoPath + QStringLiteral(".bak");
+        if (QFile::exists(backupPath) && !QFile::remove(backupPath)) {
             if (errorMsg) *errorMsg = tr("Failed to overwrite existing file: %1").arg(targetBentoPath);
             QFile::remove(tempBentoPath);
             return false;
         }
-    }
-
-    if (!QFile::rename(tempBentoPath, targetBentoPath)) {
+        if (!QFile::rename(targetBentoPath, backupPath)) {
+            if (errorMsg) *errorMsg = tr("Failed to overwrite existing file: %1").arg(targetBentoPath);
+            QFile::remove(tempBentoPath);
+            return false;
+        }
+        if (!QFile::rename(tempBentoPath, targetBentoPath)) {
+            QFile::rename(backupPath, targetBentoPath); // Roll back original file
+            QFile::remove(tempBentoPath);
+            if (errorMsg) *errorMsg = tr("Failed to atomically rename %1 to %2").arg(tempBentoPath, targetBentoPath);
+            return false;
+        }
+        QFile::remove(backupPath);
+    } else if (!QFile::rename(tempBentoPath, targetBentoPath)) {
+        QFile::remove(tempBentoPath);
         if (errorMsg) *errorMsg = tr("Failed to atomically rename %1 to %2").arg(tempBentoPath, targetBentoPath);
         return false;
     }
+#else
+    if (::rename(QFile::encodeName(tempBentoPath).constData(),
+                 QFile::encodeName(targetBentoPath).constData()) != 0) {
+        QFile::remove(tempBentoPath);
+        if (errorMsg) *errorMsg = tr("Failed to atomically rename %1 to %2").arg(tempBentoPath, targetBentoPath);
+        return false;
+    }
+#endif
 
     emit sessionSaved(targetBentoPath);
     return true;
