@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Copyright (c) 2026 Vincent LECOQ
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -579,6 +579,10 @@ bool SessionManager::saveSessionToBento(const QString &targetBentoPath, QString 
     }
 
     QFileInfo targetInfo(targetBentoPath);
+    if (targetInfo.exists() && targetInfo.isDir()) {
+        if (errorMsg) *errorMsg = tr("Failed to overwrite existing file: %1").arg(targetBentoPath);
+        return false;
+    }
     QDir().mkpath(targetInfo.absolutePath());
 
     QString tempBentoPath = targetBentoPath + QStringLiteral(".tmp");
