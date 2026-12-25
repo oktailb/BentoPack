@@ -357,6 +357,9 @@ if(WIN32)
             $<TARGET_FILE:filter_retropalette>
             $<TARGET_FILE:filter_atlaspacking>
             $<TARGET_FILE:filter_tightpolygonpacking>
+            $<TARGET_FILE:filter_spritedetection>
+            $<TARGET_FILE:filter_normalgenerator>
+            $<TARGET_FILE:filter_emissivegenerator>
             "${CMAKE_BINARY_DIR}/bin"
         COMMENT "Copying extractor and filter plugin DLLs to bin directory for test_filters"
     )

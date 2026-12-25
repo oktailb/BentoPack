@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Tag name for the release (e.g. 0.10.0 or v0.10.0). Leave empty for auto-detection.'
+        description: 'Tag name for the release (e.g. 1.0.0 or v1.0.0). Leave empty for auto-detection.'
         required: false
         default: ''
 
@@ -42,7 +42,8 @@ jobs:
             libegl1-mesa-dev \
             libxkbcommon-x11-0 \
             libpulse-dev \
-            libasound2-dev
+            libasound2-dev \
+            qt6-image-formats-plugins
 
       - name: Configure CMake
         run: |
@@ -84,18 +85,19 @@ jobs:
             --desktop-file BentoPack/res/linux/bentopack.desktop \
             --icon-file BentoPack/res/icons/bentopack.png \
             --plugin qt \
-            --output appimage || true
+            --output appimage
           
           if ls BentoPack*.AppImage 1> /dev/null 2>&1; then
             mv BentoPack*.AppImage build/
-          elif ls BentoPack*.AppImage 1> /dev/null 2>&1; then
-            mv BentoPack*.AppImage build/
+          else
+            echo "::warning::No BentoPack AppImage was produced by linuxdeploy"
+            exit 1
           fi
 
-      - name: Package Godot Addon
+      - name: Package Engine Addons (Godot, Unity, Unreal)
         run: |
-          cmake --build build --target package_godot_addon
-          ls -lah build/dist/godot-bentopack-addon-*.zip
+          cmake --build build --target package_all_addons
+          ls -lah build/addons/dist/
 
       - name: Upload Linux Packages
         uses: actions/upload-artifact@v4
@@ -106,7 +108,9 @@ jobs:
             build/*.rpm
             build/*.tar.gz
             build/*.AppImage
-            build/dist/godot-bentopack-addon-*.zip
+            build/addons/dist/godot-bentopack-addon-*.zip
+            build/addons/dist/com.bentopack.importer-*.tgz
+            build/addons/dist/unreal-bentopack-plugin-*.zip
 
   release-windows:
     name: Build Windows Deliverables (ZIP Portable, NSIS Setup)
@@ -389,7 +393,7 @@ jobs:
           cpu: 2
           prepare: |
             pkgman refresh
-            echo 1 | pkgman install -y cmd:cmake cmd:gcc cmd:ninja cmd:git qt6_base_devel qt6_tools_devel devel:libgit2 || \
+            echo 1 | pkgman install -y cmd:cmake cmd:gcc cmd:ninja cmd:git qt6_base_devel qt6_tools_devel devel:libgit2 devel:libwebp || \
             echo 1 | pkgman install -y cmd:cmake cmd:gcc cmd:ninja cmd:git qt6_base_devel qt6_tools_devel
           run: |
             cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -437,7 +441,7 @@ jobs:
           elif [ "${{ github.ref_type }}" = "tag" ]; then
             TAG="${{ github.ref_name }}"
           else
-            TAG=$(git describe --tags --exact-match 2>/dev/null || git describe --tags --abbrev=0 2>/dev/null || echo "0.10.0")
+            TAG=$(git describe --tags --exact-match 2>/dev/null || git describe --tags --abbrev=0 2>/dev/null || echo "1.0.0")
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "Using release tag: $TAG"

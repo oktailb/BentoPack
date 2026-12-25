@@ -77,10 +77,13 @@ jobs:
             --desktop-file BentoPack/res/linux/bentopack.desktop \
             --icon-file BentoPack/res/icons/bentopack.png \
             --plugin qt \
-            --output appimage || true
+            --output appimage
           
           if ls BentoPack*.AppImage 1> /dev/null 2>&1; then
             mv BentoPack*.AppImage build/
+          else
+            echo "::warning::No BentoPack AppImage was produced by linuxdeploy"
+            exit 1
           fi
           ls -lah build/
 
