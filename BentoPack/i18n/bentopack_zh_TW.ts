@@ -2362,8 +2362,8 @@ Strict removal: clears the fringe pixel.</source>
         <translation>⚠️ Watch: 錯誤</translation>
     </message>
     <message>
-        <source>Retro ROMs &amp; VRAM (*.smc *.sfc *.nes *.chr *.gb *.gbc *.md *.gen *.smd *.sms *.gg *.neo *.vram *.bin);;All Files (*.*)</source>
-        <translation>复古 ROM 与 VRAM (*.smc *.sfc *.nes *.chr *.gb *.gbc *.md *.gen *.smd *.sms *.gg *.neo *.vram *.bin);;所有檔案 (*.*)</translation>
+        <source>Retro ROMs &amp; Savestates (*.smc *.sfc *.s96 *.000 *.zst *.mss *.stk *.cgram *.nes *.chr *.gb *.gbc *.md *.gen *.smd *.sms *.gg *.neo *.vram *.bin);;All Files (*.*)</source>
+        <translation>復古 ROM 與即時存檔 (*.smc *.sfc *.s96 *.000 *.zst *.mss *.stk *.cgram *.nes *.chr *.gb *.gbc *.md *.gen *.smd *.sms *.gg *.neo *.vram *.bin);;所有檔案 (*.*)</translation>
     </message>
     <message>
         <source>Select Retro ROM or VRAM Dump</source>
@@ -2818,10 +2818,6 @@ Strict removal: clears the fringe pixel.</source>
     <message>
         <source>KEY_TOOLTIP_PREVIEW_1X</source>
         <translation>實際大小 100%</translation>
-    </message>
-    <message>
-        <source>KEY_UNKNOWN_FEATURE</source>
-        <translation>未知功能</translation>
     </message>
     <message>
         <source>KEY_ACTION_POLYGON_MESH</source>
@@ -5057,6 +5053,10 @@ Install package:
         <translation>找不到適用於格式 %1 的匯出器</translation>
     </message>
     <message>
+        <source>Unsafe atlas path in project file: %1</source>
+        <translation>專案檔中的圖集路徑不安全：%1</translation>
+    </message>
+    <message>
         <source>Failed to decode project atlas: %1</source>
         <translation>解碼專案圖集失敗：%1</translation>
     </message>
@@ -5621,6 +5621,54 @@ Install package:
 <context>
     <name>RetroTileExtractor</name>
     <message>
+        <source>Nintendo Game Boy (DMG / CGB) - 64px scanline, 256 tiles</source>
+        <translation>Nintendo Game Boy (DMG / CGB) - 64px 扫描线, 256 圖塊</translation>
+    </message>
+    <message>
+        <source>Game Boy PPU: 10 sprites/scanline, 256 tiles pattern table, 4 colors/sprite</source>
+        <translation>Game Boy PPU：每條掃描線 10 個精靈，256 個圖塊樣式表，每精靈 4 色</translation>
+    </message>
+    <message>
+        <source>Nintendo NES / Famicom - 64px scanline, 256 tiles</source>
+        <translation>Nintendo NES / Famicom - 64px 扫描线, 256 圖塊</translation>
+    </message>
+    <message>
+        <source>NES PPU: 8 sprites/scanline, 256 tiles pattern table, 4 colors/sprite</source>
+        <translation>NES PPU：每條掃描線 8 個精靈，256 個圖塊樣式表，每精靈 4 色</translation>
+    </message>
+    <message>
+        <source>Sega Master System / Game Gear - 64px scanline, 256 tiles</source>
+        <translation>Sega Master System / Game Gear - 64px 扫描线, 256 圖塊</translation>
+    </message>
+    <message>
+        <source>SMS VDP: 8 sprites/scanline, 256 tiles in VRAM, 16 colors/sprite</source>
+        <translation>SMS VDP：每條掃描線 8 個精靈，VRAM 中 256 個圖塊，每精靈 16 色</translation>
+    </message>
+    <message>
+        <source>Sega Mega Drive / Genesis - 128px scanline, 512 tiles</source>
+        <translation>Sega Mega Drive / Genesis - 128px 扫描线, 512 圖塊</translation>
+    </message>
+    <message>
+        <source>Mega Drive VDP: 16 sprites/scanline, 512 tiles, 16 colors/sprite</source>
+        <translation>Mega Drive VDP：每條掃描線 16 個精靈，512 個圖塊，每精靈 16 色</translation>
+    </message>
+    <message>
+        <source>Commodore 64 (Multicolor) - 64px scanline, 256 tiles</source>
+        <translation>Commodore 64 (多色) - 64px 扫描线, 256 圖塊</translation>
+    </message>
+    <message>
+        <source>VIC-II: 8 hardware sprites/line, 4 colors</source>
+        <translation>VIC-II：每行 8 個硬體精靈，4 色</translation>
+    </message>
+    <message>
+        <source>PICO-8 - 64px scanline, 256 tiles</source>
+        <translation>PICO-8 - 64px 扫描线, 256 圖塊</translation>
+    </message>
+    <message>
+        <source>PICO-8 fantasy console: 128x128 sprite sheet, 256 tiles, 16 colors</source>
+        <translation>PICO-8 幻想主機：128x128 精靈表，256 個圖塊，16 色</translation>
+    </message>
+    <message>
         <source>Cannot open retro ROM/VRAM file: %1</source>
         <translation>无法打开复古 ROM/VRAM 檔案：%1</translation>
     </message>
@@ -5655,6 +5703,10 @@ Install package:
     <message>
         <source>Failed to write all tile bytes to disk.</source>
         <translation>未能将所有圖塊字节写入磁盘。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Universal Retro Console ROM &amp; VRAM Tile Ripper&lt;/b&gt;&lt;br&gt;Supports 8/16-bit consoles: Game Boy, NES, Sega Master System, Mega Drive, Commodore 64, PICO-8.&lt;br&gt;Registered hardware profiles can be enabled in &lt;i&gt;Retro &amp; Hardware Constraints&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;通用復古主機 ROM 與 VRAM 圖塊擷取器&lt;/b&gt;&lt;br&gt;支援 8/16 位元主機：Game Boy、NES、Sega Master System、Mega Drive、Commodore 64、PICO-8。&lt;br&gt;已註冊的硬體設定檔可在&lt;i&gt;復古與硬體限制&lt;/i&gt;中啟用。</translation>
     </message>
 </context>
 <context>
@@ -5692,8 +5744,44 @@ Install package:
         <translation>寫入 ZIP 檔案時出錯：%1</translation>
     </message>
     <message>
+        <source>Failed to create extraction directory: %1</source>
+        <translation>無法建立解壓縮目錄：%1</translation>
+    </message>
+    <message>
         <source>Failed to open ZIP archive: %1</source>
         <translation>無法打開 ZIP 存檔：%1</translation>
+    </message>
+    <message>
+        <source>ZIP archive contains too many entries (%1).</source>
+        <translation>ZIP 壓縮檔包含過多項目（%1）。</translation>
+    </message>
+    <message>
+        <source>Unsafe path detected in ZIP archive: %1</source>
+        <translation>在 ZIP 壓縮檔中偵測到不安全路徑：%1</translation>
+    </message>
+    <message>
+        <source>Failed to create directory: %1</source>
+        <translation>無法建立目錄：%1</translation>
+    </message>
+    <message>
+        <source>ZIP archive entry exceeds extraction size limit: %1</source>
+        <translation>ZIP 壓縮檔項目超過解壓縮大小限制：%1</translation>
+    </message>
+    <message>
+        <source>Failed to create parent directory for: %1</source>
+        <translation>無法為以下檔案建立上層目錄：%1</translation>
+    </message>
+    <message>
+        <source>Failed to write extracted file: %1</source>
+        <translation>無法寫入解壓縮後的檔案：%1</translation>
+    </message>
+    <message>
+        <source>Failed to extract entry from ZIP archive: %1</source>
+        <translation>無法從 ZIP 壓縮檔擷取項目：%1</translation>
+    </message>
+    <message>
+        <source>Incomplete write while extracting file: %1</source>
+        <translation>解壓縮檔案時寫入不完整：%1</translation>
     </message>
     <message>
         <source>No active session workspace to save.</source>
@@ -6123,34 +6211,6 @@ Install package:
         <translation>自定义 / 通用复古</translation>
     </message>
     <message>
-        <source>Nintendo Game Boy (DMG / CGB) - 64px scanline, 256 tiles</source>
-        <translation>Nintendo Game Boy (DMG / CGB) - 64px 扫描线, 256 圖塊</translation>
-    </message>
-    <message>
-        <source>Nintendo NES / Famicom - 64px scanline, 256 tiles</source>
-        <translation>Nintendo NES / Famicom - 64px 扫描线, 256 圖塊</translation>
-    </message>
-    <message>
-        <source>Sega Master System / Game Gear - 64px scanline, 256 tiles</source>
-        <translation>Sega Master System / Game Gear - 64px 扫描线, 256 圖塊</translation>
-    </message>
-    <message>
-        <source>Sega Mega Drive / Genesis - 128px scanline, 512 tiles</source>
-        <translation>Sega Mega Drive / Genesis - 128px 扫描线, 512 圖塊</translation>
-    </message>
-    <message>
-        <source>Commodore 64 (Multicolor) - 64px scanline, 256 tiles</source>
-        <translation>Commodore 64 (多色) - 64px 扫描线, 256 圖塊</translation>
-    </message>
-    <message>
-        <source>Super Nintendo (SNES) - 256px scanline, 512 tiles</source>
-        <translation>Super Nintendo (SNES) - 256px 扫描线, 512 圖塊</translation>
-    </message>
-    <message>
-        <source>PICO-8 - 64px scanline, 256 tiles</source>
-        <translation>PICO-8 - 64px 扫描线, 256 圖塊</translation>
-    </message>
-    <message>
         <source>Hardware Profile:</source>
         <translation>硬件配置：</translation>
     </message>
@@ -6205,6 +6265,10 @@ Install package:
     <message>
         <source>Show discrete sprite size limit guides on Atlas (background rules &amp; zones)</source>
         <translation>在圖集上显示离散的精灵尺寸限制标尺与区域 (背景辅助线)</translation>
+    </message>
+    <message>
+        <source>Custom hardware constraints: configure limits manually below.</source>
+        <translation>自訂硬體限制：請在下方手動設定限制。</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tip:&lt;/b&gt; Constraints and visual badges provide non-blocking visual feedback for retro targets (NES, Game Boy, Mega Drive, C64) without interfering with modern engines (Godot/Unity/Unreal).</source>
@@ -6337,6 +6401,470 @@ Install package:
     <message>
         <source>Restore Defaults</source>
         <translation>恢復預設</translation>
+    </message>
+</context>
+<context>
+    <name>SnesDialog</name>
+    <message>
+        <source>Super Nintendo / Super Famicom (SNES) Ripper</source>
+        <translation>超級任天堂 / SFC (SNES) 擷取器</translation>
+    </message>
+    <message>
+        <source>Custom ROM</source>
+        <translation>自訂 ROM</translation>
+    </message>
+    <message>
+        <source>Palette %1 (Sprite / OBJ %2)</source>
+        <translation>調色盤 %1（精靈 / OBJ %2）</translation>
+    </message>
+    <message>
+        <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes
+Graphics are extracted directly from hardware VRAM (no compression).</source>
+        <translation>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM：%2 KB | CGRAM：%3 個調色盤
+圖形直接從硬體 VRAM 擷取（無壓縮）。</translation>
+    </message>
+    <message>
+        <source>ℹ️ &lt;b&gt;Savestate non chargée.&lt;/b&gt;
+Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichier snapshot (.000, .s96, .zst).</source>
+        <translation>ℹ️ &lt;b&gt;尚未載入即時存檔。&lt;/b&gt;
+啟動下方模擬器進行即時擷取，或載入快照檔案（.000、.s96、.zst）。</translation>
+    </message>
+    <message>
+        <source>Palette CGRAM:</source>
+        <translation>CGRAM 調色盤：</translation>
+    </message>
+    <message>
+        <source>Palette %1 (BG %2)</source>
+        <translation>調色盤 %1（BG %2）</translation>
+    </message>
+    <message>
+        <source>📁 Charger un Fichier Savestate (.000, .s96, .zst)...</source>
+        <translation>📁 載入即時存檔 (.000, .s96, .zst)...</translation>
+    </message>
+    <message>
+        <source>🚀 Capture en Direct via Émulateur</source>
+        <translation>🚀 透過模擬器即時擷取</translation>
+    </message>
+    <message>
+        <source>Lancez le jeu dans Snes9x, ZSNES ou Mesen, jouez jusqu&apos;à la scène souhaitée, puis appuyez sur &lt;b&gt;F1&lt;/b&gt; (sauvegarde rapide). BentoPack détecte immédiatement le fichier et charge la VRAM et la CGRAM décompressées !</source>
+        <translation>在 Snes9x、ZSNES 或 Mesen 中啟動遊戲，遊玩至目標場景後按 &lt;b&gt;F1&lt;/b&gt;（快速存檔）。BentoPack 會立即偵測檔案並載入解壓縮後的 VRAM 與 CGRAM！</translation>
+    </message>
+    <message>
+        <source>🚀 Lancer l&apos;Émulateur</source>
+        <translation>🚀 啟動模擬器</translation>
+    </message>
+    <message>
+        <source>⚙️ Configurer...</source>
+        <translation>⚙️ 設定...</translation>
+    </message>
+    <message>
+        <source>⚠️ Émulateur non configuré (cliquez sur Configurer)</source>
+        <translation>⚠️ 尚未設定模擬器（請點擊「設定」）</translation>
+    </message>
+    <message>
+        <source>Prêt : %1</source>
+        <translation>就緒：%1</translation>
+    </message>
+    <message>
+        <source>⚡ Savestate / Émulateur</source>
+        <translation>⚡ 即時存檔 / 模擬器</translation>
+    </message>
+    <message>
+        <source>Automated entropy analysis, 4bpp bitplane correlation &amp; compression signatures (Nintendo LC-LZ2, LZSS, RLE):</source>
+        <translation>自動熵分析、4bpp 位元平面相關性與壓縮特徵偵測（Nintendo LC-LZ2、LZSS、RLE）：</translation>
+    </message>
+    <message>
+        <source>(No distinct banks detected - use Manual ROM or Presets)</source>
+        <translation>（未偵測到明顯圖塊庫 - 請使用手動 ROM 或預設）</translation>
+    </message>
+    <message>
+        <source>🔍 Heuristiques (%1)</source>
+        <translation>🔍 啟發式 (%1)</translation>
+    </message>
+    <message>
+        <source>512B Header</source>
+        <translation>512B 檔頭</translation>
+    </message>
+    <message>
+        <source>SNES Bus Address:</source>
+        <translation>SNES 匯流排位址：</translation>
+    </message>
+    <message>
+        <source>PC File Offset:</source>
+        <translation>PC 檔案位移：</translation>
+    </message>
+    <message>
+        <source>Data Length:</source>
+        <translation>資料長度：</translation>
+    </message>
+    <message>
+        <source>💾 ROM Manuel</source>
+        <translation>💾 手動 ROM</translation>
+    </message>
+    <message>
+        <source>Select Classic Game Preset:</source>
+        <translation>選擇經典遊戲預設：</translation>
+    </message>
+    <message>
+        <source>📂 Load Custom Preset File (.stk / .json)...</source>
+        <translation>📂 載入自訂預設檔 (.stk / .json)...</translation>
+    </message>
+    <message>
+        <source>⭐ Presets</source>
+        <translation>⭐ 預設</translation>
+    </message>
+    <message>
+        <source>🎨 Palette &amp; Couleurs</source>
+        <translation>🎨 調色盤與色彩</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>来源：</translation>
+    </message>
+    <message>
+        <source>Palettes Détectées (Heuristique ROM)</source>
+        <translation>偵測到的調色盤（ROM 啟發式）</translation>
+    </message>
+    <message>
+        <source>Palettes Harmonieuses (Styles SNES)</source>
+        <translation>和諧調色盤（SNES 風格）</translation>
+    </message>
+    <message>
+        <source>Savestate CGRAM (16 Palettes VRAM)</source>
+        <translation>即時存檔 CGRAM（16 個 VRAM 調色盤）</translation>
+    </message>
+    <message>
+        <source>Offset Personnalisé (BGR555)</source>
+        <translation>自訂位移（BGR555）</translation>
+    </message>
+    <message>
+        <source>(Aucune palette SNES nette trouvée)</source>
+        <translation>（找不到清晰的 SNES 調色盤）</translation>
+    </message>
+    <message>
+        <source>📁 Charger Palette Externe (.cgram, .pal, .bin)...</source>
+        <translation>📁 載入外部調色盤 (.cgram, .pal, .bin)...</translation>
+    </message>
+    <message>
+        <source>Tile Layout &amp; Dimensions</source>
+        <translation>圖塊配置與尺寸</translation>
+    </message>
+    <message>
+        <source>Color Depth:</source>
+        <translation>色深：</translation>
+    </message>
+    <message>
+        <source>4bpp (16 colors) - Standard SNES</source>
+        <translation>4bpp（16 色）- SNES 標準</translation>
+    </message>
+    <message>
+        <source>3bpp (8 colors)</source>
+        <translation>3bpp（8 色）</translation>
+    </message>
+    <message>
+        <source>2bpp (4 colors)</source>
+        <translation>2bpp（4 色）</translation>
+    </message>
+    <message>
+        <source>8bpp (256 colors)</source>
+        <translation>8bpp（256 色）</translation>
+    </message>
+    <message>
+        <source>Tile Pattern:</source>
+        <translation>圖塊排列：</translation>
+    </message>
+    <message>
+        <source>8x8 Linear (BG &amp; Fonts)</source>
+        <translation>8x8 線性（背景與字型）</translation>
+    </message>
+    <message>
+        <source>16x16 Sprites (2x2 Sequential)</source>
+        <translation>16x16 精灵 (2x2 连续)</translation>
+    </message>
+    <message>
+        <source>16x16 Sprites (SNES VRAM Stride 16)</source>
+        <translation>16x16 精灵 (SNES VRAM 跨步 16)</translation>
+    </message>
+    <message>
+        <source>16x16 Sprites (VRAM Stride 32)</source>
+        <translation>16x16 精灵 (VRAM 跨步 32)</translation>
+    </message>
+    <message>
+        <source>32x32 Sprites (4x4 Matrix)</source>
+        <translation>32x32 精灵 (4x4 矩阵)</translation>
+    </message>
+    <message>
+        <source>32x32 Sprites (SNES VRAM Stride 16)</source>
+        <translation>32x32 精灵 (SNES VRAM 跨步 16)</translation>
+    </message>
+    <message>
+        <source>Grid Width:</source>
+        <translation>网格宽度：</translation>
+    </message>
+    <message>
+        <source> tiles</source>
+        <translation> 圖塊</translation>
+    </message>
+    <message>
+        <source>Contraintes de Découpage de Sprites</source>
+        <translation>精靈切分限制</translation>
+    </message>
+    <message>
+        <source>Taille Maximale:</source>
+        <translation>最大尺寸：</translation>
+    </message>
+    <message>
+        <source>Automatique (Sans limite)</source>
+        <translation>自動（無限制）</translation>
+    </message>
+    <message>
+        <source>16x16 (Petits sprites)</source>
+        <translation>16x16（小精靈）</translation>
+    </message>
+    <message>
+        <source>32x32 (Standard SNES)</source>
+        <translation>32x32（SNES 標準）</translation>
+    </message>
+    <message>
+        <source>32x48 (Personnages verticaux / Permissif)</source>
+        <translation>32x48（直向角色 / 寬鬆）</translation>
+    </message>
+    <message>
+        <source>48x48 (Moyens sprites)</source>
+        <translation>48x48（中型精靈）</translation>
+    </message>
+    <message>
+        <source>64x64 (Grands sprites / Boss)</source>
+        <translation>64x64（大型精靈 / Boss）</translation>
+    </message>
+    <message>
+        <source>Sans croisements de rectangles (Non-overlapping)</source>
+        <translation>不允許矩形重疊（Non-overlapping）</translation>
+    </message>
+    <message>
+        <source>Aligner sur grille de tuiles (Snap 8px)</source>
+        <translation>對齊至圖塊格線（8px）</translation>
+    </message>
+    <message>
+        <source>View Options</source>
+        <translation>檢視選項</translation>
+    </message>
+    <message>
+        <source>Transparent Color #0</source>
+        <translation>透明色 #0</translation>
+    </message>
+    <message>
+        <source>Tile Grid</source>
+        <translation>圖塊网格</translation>
+    </message>
+    <message>
+        <source>Highlight Detected Sprites</source>
+        <translation>突出显示检测到的精灵</translation>
+    </message>
+    <message>
+        <source>Zoom:</source>
+        <translation>缩放：</translation>
+    </message>
+    <message>
+        <source>Active Palette Swatches (16 Colors)</source>
+        <translation>目前調色盤色票（16 色）</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>📥 Import Entire Sheet as Atlas</source>
+        <translation>📥 將整張表匯入為圖集</translation>
+    </message>
+    <message>
+        <source>✨ Slice &amp; Extract Sprites to Project</source>
+        <translation>✨ 切分並擷取精靈至專案</translation>
+    </message>
+    <message>
+        <source>Open SNES Preset File</source>
+        <translation>開啟 SNES 預設檔</translation>
+    </message>
+    <message>
+        <source>SNES Presets (*.stk *.json);;All Files (*.*)</source>
+        <translation>SNES 預設 (*.stk *.json);;所有檔案 (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid Preset</source>
+        <translation>無效預設</translation>
+    </message>
+    <message>
+        <source>Could not parse preset file.</source>
+        <translation>無法解析預設檔案。</translation>
+    </message>
+    <message>
+        <source>Load External Palette or Savestate</source>
+        <translation>載入外部調色盤或即時存檔</translation>
+    </message>
+    <message>
+        <source>SNES Savestates &amp; Dumps (*.s96 *.000 *.001 *.zst *.cgram *.pal *.bin);;All Files (*.*)</source>
+        <translation>SNES 即時存檔與傾印 (*.s96 *.000 *.001 *.zst *.cgram *.pal *.bin);;所有檔案 (*.*)</translation>
+    </message>
+    <message>
+        <source>Palette Loaded</source>
+        <translation>調色盤已載入</translation>
+    </message>
+    <message>
+        <source>Loaded 256 hardware colors from %1!</source>
+        <translation>已從 %1 載入 256 種硬體色彩！</translation>
+    </message>
+    <message>
+        <source>No CGRAM Found</source>
+        <translation>找不到 CGRAM</translation>
+    </message>
+    <message>
+        <source>Could not find CGRAM palette data in the selected file.</source>
+        <translation>在選取的檔案中找不到 CGRAM 調色盤資料。</translation>
+    </message>
+    <message>
+        <source>No data available to decode.</source>
+        <translation>沒有可供解碼的資料。</translation>
+    </message>
+    <message>
+        <source>Failed to decode tiles.</source>
+        <translation>圖塊解碼失敗。</translation>
+    </message>
+    <message>
+        <source>Decoded: %1 tiles (%2x%3 px) | Zoom: %4x | Distinct Sprites: %5 | Source: %6</source>
+        <translation>已解碼：%1 個圖塊（%2x%3 px）| 縮放：%4x | 獨立精靈：%5 | 來源：%6</translation>
+    </message>
+    <message>
+        <source>Decompressed Stream</source>
+        <translation>已解壓縮資料流</translation>
+    </message>
+    <message>
+        <source>Savestates SNES (*.000 *.001 *.002 *.s96 *.zst *.mst);;Tous les fichiers (*.*)</source>
+        <translation>SNES 即時存檔 (*.000 *.001 *.002 *.s96 *.zst *.mst);;所有檔案 (*.*)</translation>
+    </message>
+    <message>
+        <source>Ouvrir une Savestate SNES</source>
+        <translation>開啟 SNES 即時存檔</translation>
+    </message>
+    <message>
+        <source>Erreur de chargement</source>
+        <translation>載入錯誤</translation>
+    </message>
+    <message>
+        <source>Impossible de trouver la VRAM PPU dans ce fichier de savestate (%1).</source>
+        <translation>無法在此即時存檔中找到 PPU VRAM（%1）。</translation>
+    </message>
+    <message>
+        <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes
+Fichier : %4</source>
+        <translation>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM：%2 KB | CGRAM：%3 個調色盤
+檔案：%4</translation>
+    </message>
+    <message>
+        <source>Sélectionner l&apos;exécutable Snes9x / Mesen / ZSNES</source>
+        <translation>選擇 Snes9x / Mesen / ZSNES 執行檔</translation>
+    </message>
+    <message>
+        <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
+        <translation>執行檔 (*.exe);;所有檔案 (*.*)</translation>
+    </message>
+    <message>
+        <source>Configuré : %1 (Dossier : %2)</source>
+        <translation>已設定：%1（資料夾：%2）</translation>
+    </message>
+    <message>
+        <source>Émulateur fermé.</source>
+        <translation>模擬器已關閉。</translation>
+    </message>
+    <message>
+        <source>🟢 Émulateur en cours d&apos;exécution.
+Dans le jeu, appuyez sur &lt;b&gt;F1&lt;/b&gt; (quick save) pour capturer instantanément !</source>
+        <translation>🟢 模擬器執行中。
+在遊戲中按 &lt;b&gt;F1&lt;/b&gt;（快速存檔）即可立即擷取！</translation>
+    </message>
+    <message>
+        <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes
+Capturé en direct : %4</source>
+        <translation>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM：%2 KB | CGRAM：%3 個調色盤
+即時擷取：%4</translation>
+    </message>
+    <message>
+        <source>✅ Snapshot capturé avec succès (%1) ! VRAM chargée.</source>
+        <translation>✅ 快照擷取成功（%1）！VRAM 已載入。</translation>
+    </message>
+</context>
+<context>
+    <name>SnesExtractor</name>
+    <message>
+        <source>Super Nintendo (SNES) - 256px scanline, 512 tiles</source>
+        <translation>Super Nintendo (SNES) - 256px 扫描线, 512 圖塊</translation>
+    </message>
+    <message>
+        <source>SNES PPU: 32 sprites/scanline, up to 512 8x8 tiles in VRAM budget, 16 colors/palette</source>
+        <translation>SNES PPU：每條掃描線 32 個精靈，VRAM 最多 512 個 8x8 圖塊，每調色盤 16 色</translation>
+    </message>
+    <message>
+        <source>Cannot open SNES file: %1</source>
+        <translation>無法開啟 SNES 檔案：%1</translation>
+    </message>
+    <message>
+        <source>File is empty: %1</source>
+        <translation>檔案为空：%1</translation>
+    </message>
+    <message>
+        <source>Failed to decode SNES graphics.</source>
+        <translation>SNES 圖形解碼失敗。</translation>
+    </message>
+    <message>
+        <source>Cannot export SNES: Document atlas image is null.</source>
+        <translation>無法匯出 SNES：文件圖集影像為空。</translation>
+    </message>
+    <message>
+        <source>Failed to encode SNES 4bpp tiles: %1</source>
+        <translation>編碼 SNES 4bpp 圖塊失敗：%1</translation>
+    </message>
+    <message>
+        <source>Cannot open file for writing: %1</source>
+        <translation>无法打开檔案以写入：%1</translation>
+    </message>
+    <message>
+        <source>Failed to write all tile bytes to disk.</source>
+        <translation>未能将所有圖塊字节写入磁盘。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Super Nintendo / Super Famicom (SNES) Ripper Configuration&lt;/b&gt;&lt;br&gt;Configure your preferred emulator (Snes9x, ZSNES, Mesen) for automated live VRAM captures via &lt;b&gt;F1&lt;/b&gt;.</source>
+        <translation>&lt;b&gt;超級任天堂 / SFC (SNES) 擷取器設定&lt;/b&gt;&lt;br&gt;設定偏好的模擬器（Snes9x、ZSNES、Mesen），透過 &lt;b&gt;F1&lt;/b&gt; 自動即時擷取 VRAM。</translation>
+    </message>
+    <message>
+        <source>Path to snes9x-x64.exe, mesen.exe, etc.</source>
+        <translation>snes9x-x64.exe、mesen.exe 等路徑</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>瀏覽...</translation>
+    </message>
+    <message>
+        <source>Select SNES Emulator</source>
+        <translation>選擇 SNES 模擬器</translation>
+    </message>
+    <message>
+        <source>Executables (*.exe);;All Files (*.*)</source>
+        <translation>執行檔 (*.exe);;所有檔案 (*.*)</translation>
+    </message>
+    <message>
+        <source>Emulator Executable:</source>
+        <translation>模擬器執行檔：</translation>
+    </message>
+    <message>
+        <source>Path to emulator Saves/ directory</source>
+        <translation>模擬器 Saves/ 目錄路徑</translation>
+    </message>
+    <message>
+        <source>Select Snapshots Directory</source>
+        <translation>選擇快照目錄</translation>
+    </message>
+    <message>
+        <source>Snapshots Folder:</source>
+        <translation>快照資料夾：</translation>
     </message>
 </context>
 <context>

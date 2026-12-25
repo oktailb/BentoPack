@@ -2362,8 +2362,8 @@ Clique em um nó para ver os detalhes.</translation>
         <translation>⚠️ Watch: Erro</translation>
     </message>
     <message>
-        <source>Retro ROMs &amp; VRAM (*.smc *.sfc *.nes *.chr *.gb *.gbc *.md *.gen *.smd *.sms *.gg *.neo *.vram *.bin);;All Files (*.*)</source>
-        <translation>ROMs y VRAM Retro (*.smc *.sfc *.nes *.chr *.gb *.gbc *.md *.gen *.smd *.sms *.gg *.neo *.vram *.bin);;Todos los archivos (*.*)</translation>
+        <source>Retro ROMs &amp; Savestates (*.smc *.sfc *.s96 *.000 *.zst *.mss *.stk *.cgram *.nes *.chr *.gb *.gbc *.md *.gen *.smd *.sms *.gg *.neo *.vram *.bin);;All Files (*.*)</source>
+        <translation>ROMs retrô e savestates (*.smc *.sfc *.s96 *.000 *.zst *.mss *.stk *.cgram *.nes *.chr *.gb *.gbc *.md *.gen *.smd *.sms *.gg *.neo *.vram *.bin);;Todos os arquivos (*.*)</translation>
     </message>
     <message>
         <source>Select Retro ROM or VRAM Dump</source>
@@ -2818,10 +2818,6 @@ Deseja salvá-las antes de prosseguir?</translation>
     <message>
         <source>KEY_TOOLTIP_PREVIEW_1X</source>
         <translation>Tamanho real 100%</translation>
-    </message>
-    <message>
-        <source>KEY_UNKNOWN_FEATURE</source>
-        <translation>Recurso desconhecido</translation>
     </message>
     <message>
         <source>KEY_ACTION_POLYGON_MESH</source>
@@ -5059,6 +5055,10 @@ Instale o pacote:
         <translation>Nenhum exportador adequado encontrado para o formato: %1</translation>
     </message>
     <message>
+        <source>Unsafe atlas path in project file: %1</source>
+        <translation>Caminho de atlas inseguro no arquivo de projeto: %1</translation>
+    </message>
+    <message>
         <source>Failed to decode project atlas: %1</source>
         <translation>Falha ao decodificar o atlas do projeto: %1</translation>
     </message>
@@ -5623,6 +5623,54 @@ Instale o pacote:
 <context>
     <name>RetroTileExtractor</name>
     <message>
+        <source>Nintendo Game Boy (DMG / CGB) - 64px scanline, 256 tiles</source>
+        <translation>Nintendo Game Boy (DMG / CGB) - scanline 64px, 256 teselas</translation>
+    </message>
+    <message>
+        <source>Game Boy PPU: 10 sprites/scanline, 256 tiles pattern table, 4 colors/sprite</source>
+        <translation>PPU Game Boy: 10 sprites/linha, tabela de 256 tiles, 4 cores/sprite</translation>
+    </message>
+    <message>
+        <source>Nintendo NES / Famicom - 64px scanline, 256 tiles</source>
+        <translation>Nintendo NES / Famicom - scanline 64px, 256 teselas</translation>
+    </message>
+    <message>
+        <source>NES PPU: 8 sprites/scanline, 256 tiles pattern table, 4 colors/sprite</source>
+        <translation>PPU NES: 8 sprites/linha, tabela de 256 tiles, 4 cores/sprite</translation>
+    </message>
+    <message>
+        <source>Sega Master System / Game Gear - 64px scanline, 256 tiles</source>
+        <translation>Sega Master System / Game Gear - scanline 64px, 256 teselas</translation>
+    </message>
+    <message>
+        <source>SMS VDP: 8 sprites/scanline, 256 tiles in VRAM, 16 colors/sprite</source>
+        <translation>VDP SMS: 8 sprites/linha, 256 tiles em VRAM, 16 cores/sprite</translation>
+    </message>
+    <message>
+        <source>Sega Mega Drive / Genesis - 128px scanline, 512 tiles</source>
+        <translation>Sega Mega Drive / Genesis - scanline 128px, 512 teselas</translation>
+    </message>
+    <message>
+        <source>Mega Drive VDP: 16 sprites/scanline, 512 tiles, 16 colors/sprite</source>
+        <translation>VDP Mega Drive: 16 sprites/linha, 512 tiles, 16 cores/sprite</translation>
+    </message>
+    <message>
+        <source>Commodore 64 (Multicolor) - 64px scanline, 256 tiles</source>
+        <translation>Commodore 64 (Multicolor) - scanline 64px, 256 teselas</translation>
+    </message>
+    <message>
+        <source>VIC-II: 8 hardware sprites/line, 4 colors</source>
+        <translation>VIC-II: 8 sprites de hardware/linha, 4 cores</translation>
+    </message>
+    <message>
+        <source>PICO-8 - 64px scanline, 256 tiles</source>
+        <translation>PICO-8 - scanline 64px, 256 teselas</translation>
+    </message>
+    <message>
+        <source>PICO-8 fantasy console: 128x128 sprite sheet, 256 tiles, 16 colors</source>
+        <translation>Console de fantasia PICO-8: spritesheet 128x128, 256 tiles, 16 cores</translation>
+    </message>
+    <message>
         <source>Cannot open retro ROM/VRAM file: %1</source>
         <translation>No se puede abrir el archivo ROM/VRAM retro: %1</translation>
     </message>
@@ -5657,6 +5705,10 @@ Instale o pacote:
     <message>
         <source>Failed to write all tile bytes to disk.</source>
         <translation>Error al escribir todos los bytes de teselas en el disco.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Universal Retro Console ROM &amp; VRAM Tile Ripper&lt;/b&gt;&lt;br&gt;Supports 8/16-bit consoles: Game Boy, NES, Sega Master System, Mega Drive, Commodore 64, PICO-8.&lt;br&gt;Registered hardware profiles can be enabled in &lt;i&gt;Retro &amp; Hardware Constraints&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Extrator universal de ROM e tiles VRAM retrô&lt;/b&gt;&lt;br&gt;Suporta consoles 8/16 bits: Game Boy, NES, Sega Master System, Mega Drive, Commodore 64, PICO-8.&lt;br&gt;Perfis de hardware registrados podem ser ativados em &lt;i&gt;Restrições retrô e de hardware&lt;/i&gt;.</translation>
     </message>
 </context>
 <context>
@@ -5694,8 +5746,44 @@ Instale o pacote:
         <translation>Ocorreu um erro ao gravar o arquivo ZIP: %1</translation>
     </message>
     <message>
+        <source>Failed to create extraction directory: %1</source>
+        <translation>Falha ao criar o diretório de extração: %1</translation>
+    </message>
+    <message>
         <source>Failed to open ZIP archive: %1</source>
         <translation>Falha ao abrir o arquivo ZIP: %1</translation>
+    </message>
+    <message>
+        <source>ZIP archive contains too many entries (%1).</source>
+        <translation>O arquivo ZIP contém entradas demais (%1).</translation>
+    </message>
+    <message>
+        <source>Unsafe path detected in ZIP archive: %1</source>
+        <translation>Caminho inseguro detectado no arquivo ZIP: %1</translation>
+    </message>
+    <message>
+        <source>Failed to create directory: %1</source>
+        <translation>Falha ao criar o diretório: %1</translation>
+    </message>
+    <message>
+        <source>ZIP archive entry exceeds extraction size limit: %1</source>
+        <translation>Uma entrada do arquivo ZIP excede o limite de tamanho: %1</translation>
+    </message>
+    <message>
+        <source>Failed to create parent directory for: %1</source>
+        <translation>Falha ao criar o diretório pai para: %1</translation>
+    </message>
+    <message>
+        <source>Failed to write extracted file: %1</source>
+        <translation>Falha ao gravar o arquivo extraído: %1</translation>
+    </message>
+    <message>
+        <source>Failed to extract entry from ZIP archive: %1</source>
+        <translation>Falha ao extrair a entrada do arquivo ZIP: %1</translation>
+    </message>
+    <message>
+        <source>Incomplete write while extracting file: %1</source>
+        <translation>Gravação incompleta ao extrair o arquivo: %1</translation>
     </message>
     <message>
         <source>No active session workspace to save.</source>
@@ -6125,34 +6213,6 @@ Instale o pacote:
         <translation>Personalizado / Retro genérico</translation>
     </message>
     <message>
-        <source>Nintendo Game Boy (DMG / CGB) - 64px scanline, 256 tiles</source>
-        <translation>Nintendo Game Boy (DMG / CGB) - scanline 64px, 256 teselas</translation>
-    </message>
-    <message>
-        <source>Nintendo NES / Famicom - 64px scanline, 256 tiles</source>
-        <translation>Nintendo NES / Famicom - scanline 64px, 256 teselas</translation>
-    </message>
-    <message>
-        <source>Sega Master System / Game Gear - 64px scanline, 256 tiles</source>
-        <translation>Sega Master System / Game Gear - scanline 64px, 256 teselas</translation>
-    </message>
-    <message>
-        <source>Sega Mega Drive / Genesis - 128px scanline, 512 tiles</source>
-        <translation>Sega Mega Drive / Genesis - scanline 128px, 512 teselas</translation>
-    </message>
-    <message>
-        <source>Commodore 64 (Multicolor) - 64px scanline, 256 tiles</source>
-        <translation>Commodore 64 (Multicolor) - scanline 64px, 256 teselas</translation>
-    </message>
-    <message>
-        <source>Super Nintendo (SNES) - 256px scanline, 512 tiles</source>
-        <translation>Super Nintendo (SNES) - scanline 256px, 512 teselas</translation>
-    </message>
-    <message>
-        <source>PICO-8 - 64px scanline, 256 tiles</source>
-        <translation>PICO-8 - scanline 64px, 256 teselas</translation>
-    </message>
-    <message>
         <source>Hardware Profile:</source>
         <translation>Perfil de hardware:</translation>
     </message>
@@ -6207,6 +6267,10 @@ Instale o pacote:
     <message>
         <source>Show discrete sprite size limit guides on Atlas (background rules &amp; zones)</source>
         <translation>Mostrar guías de límite de tamaño de sprite en el atlas (reglas y zonas de fondo)</translation>
+    </message>
+    <message>
+        <source>Custom hardware constraints: configure limits manually below.</source>
+        <translation>Restrições de hardware personalizadas: configure os limites manualmente abaixo.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tip:&lt;/b&gt; Constraints and visual badges provide non-blocking visual feedback for retro targets (NES, Game Boy, Mega Drive, C64) without interfering with modern engines (Godot/Unity/Unreal).</source>
@@ -6339,6 +6403,470 @@ Instale o pacote:
     <message>
         <source>Restore Defaults</source>
         <translation>Restaurar Padrões</translation>
+    </message>
+</context>
+<context>
+    <name>SnesDialog</name>
+    <message>
+        <source>Super Nintendo / Super Famicom (SNES) Ripper</source>
+        <translation>Extrator Super Nintendo / Super Famicom (SNES)</translation>
+    </message>
+    <message>
+        <source>Custom ROM</source>
+        <translation>ROM personalizada</translation>
+    </message>
+    <message>
+        <source>Palette %1 (Sprite / OBJ %2)</source>
+        <translation>Paleta %1 (Sprite / OBJ %2)</translation>
+    </message>
+    <message>
+        <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes
+Graphics are extracted directly from hardware VRAM (no compression).</source>
+        <translation>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 paletas
+Os gráficos são extraídos diretamente da VRAM de hardware (sem compressão).</translation>
+    </message>
+    <message>
+        <source>ℹ️ &lt;b&gt;Savestate non chargée.&lt;/b&gt;
+Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichier snapshot (.000, .s96, .zst).</source>
+        <translation>ℹ️ &lt;b&gt;Nenhum savestate carregado.&lt;/b&gt;
+Inicie o emulador abaixo para captura ao vivo ou carregue um snapshot (.000, .s96, .zst).</translation>
+    </message>
+    <message>
+        <source>Palette CGRAM:</source>
+        <translation>Paleta CGRAM:</translation>
+    </message>
+    <message>
+        <source>Palette %1 (BG %2)</source>
+        <translation>Paleta %1 (BG %2)</translation>
+    </message>
+    <message>
+        <source>📁 Charger un Fichier Savestate (.000, .s96, .zst)...</source>
+        <translation>📁 Carregar arquivo Savestate (.000, .s96, .zst)...</translation>
+    </message>
+    <message>
+        <source>🚀 Capture en Direct via Émulateur</source>
+        <translation>🚀 Captura ao vivo via emulador</translation>
+    </message>
+    <message>
+        <source>Lancez le jeu dans Snes9x, ZSNES ou Mesen, jouez jusqu&apos;à la scène souhaitée, puis appuyez sur &lt;b&gt;F1&lt;/b&gt; (sauvegarde rapide). BentoPack détecte immédiatement le fichier et charge la VRAM et la CGRAM décompressées !</source>
+        <translation>Inicie o jogo no Snes9x, ZSNES ou Mesen, jogue até a cena desejada e pressione &lt;b&gt;F1&lt;/b&gt; (salvamento rápido). O BentoPack detecta o arquivo imediatamente e carrega a VRAM e a CGRAM descompactadas!</translation>
+    </message>
+    <message>
+        <source>🚀 Lancer l&apos;Émulateur</source>
+        <translation>🚀 Iniciar emulador</translation>
+    </message>
+    <message>
+        <source>⚙️ Configurer...</source>
+        <translation>⚙️ Configurar...</translation>
+    </message>
+    <message>
+        <source>⚠️ Émulateur non configuré (cliquez sur Configurer)</source>
+        <translation>⚠️ Emulador não configurado (clique em Configurar)</translation>
+    </message>
+    <message>
+        <source>Prêt : %1</source>
+        <translation>Pronto: %1</translation>
+    </message>
+    <message>
+        <source>⚡ Savestate / Émulateur</source>
+        <translation>⚡ Savestate / Emulador</translation>
+    </message>
+    <message>
+        <source>Automated entropy analysis, 4bpp bitplane correlation &amp; compression signatures (Nintendo LC-LZ2, LZSS, RLE):</source>
+        <translation>Análise automática de entropia, correlação de bitplanes 4bpp e assinaturas de compressão (Nintendo LC-LZ2, LZSS, RLE):</translation>
+    </message>
+    <message>
+        <source>(No distinct banks detected - use Manual ROM or Presets)</source>
+        <translation>(Nenhum banco distinto detectado - use ROM manual ou presets)</translation>
+    </message>
+    <message>
+        <source>🔍 Heuristiques (%1)</source>
+        <translation>🔍 Heurísticas (%1)</translation>
+    </message>
+    <message>
+        <source>512B Header</source>
+        <translation>Cabeçalho 512 B</translation>
+    </message>
+    <message>
+        <source>SNES Bus Address:</source>
+        <translation>Endereço do barramento SNES:</translation>
+    </message>
+    <message>
+        <source>PC File Offset:</source>
+        <translation>Offset do arquivo PC:</translation>
+    </message>
+    <message>
+        <source>Data Length:</source>
+        <translation>Tamanho dos dados:</translation>
+    </message>
+    <message>
+        <source>💾 ROM Manuel</source>
+        <translation>💾 ROM manual</translation>
+    </message>
+    <message>
+        <source>Select Classic Game Preset:</source>
+        <translation>Selecionar preset de jogo clássico:</translation>
+    </message>
+    <message>
+        <source>📂 Load Custom Preset File (.stk / .json)...</source>
+        <translation>📂 Carregar preset personalizado (.stk / .json)...</translation>
+    </message>
+    <message>
+        <source>⭐ Presets</source>
+        <translation>⭐ Presets</translation>
+    </message>
+    <message>
+        <source>🎨 Palette &amp; Couleurs</source>
+        <translation>🎨 Paleta e cores</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>Origen:</translation>
+    </message>
+    <message>
+        <source>Palettes Détectées (Heuristique ROM)</source>
+        <translation>Paletas detectadas (heurística ROM)</translation>
+    </message>
+    <message>
+        <source>Palettes Harmonieuses (Styles SNES)</source>
+        <translation>Paletas harmônicas (estilos SNES)</translation>
+    </message>
+    <message>
+        <source>Savestate CGRAM (16 Palettes VRAM)</source>
+        <translation>Savestate CGRAM (16 paletas VRAM)</translation>
+    </message>
+    <message>
+        <source>Offset Personnalisé (BGR555)</source>
+        <translation>Offset personalizado (BGR555)</translation>
+    </message>
+    <message>
+        <source>(Aucune palette SNES nette trouvée)</source>
+        <translation>(Nenhuma paleta SNES clara encontrada)</translation>
+    </message>
+    <message>
+        <source>📁 Charger Palette Externe (.cgram, .pal, .bin)...</source>
+        <translation>📁 Carregar paleta externa (.cgram, .pal, .bin)...</translation>
+    </message>
+    <message>
+        <source>Tile Layout &amp; Dimensions</source>
+        <translation>Layout e dimensões dos tiles</translation>
+    </message>
+    <message>
+        <source>Color Depth:</source>
+        <translation>Profundidade de cor:</translation>
+    </message>
+    <message>
+        <source>4bpp (16 colors) - Standard SNES</source>
+        <translation>4bpp (16 cores) - Padrão SNES</translation>
+    </message>
+    <message>
+        <source>3bpp (8 colors)</source>
+        <translation>3bpp (8 cores)</translation>
+    </message>
+    <message>
+        <source>2bpp (4 colors)</source>
+        <translation>2bpp (4 cores)</translation>
+    </message>
+    <message>
+        <source>8bpp (256 colors)</source>
+        <translation>8bpp (256 cores)</translation>
+    </message>
+    <message>
+        <source>Tile Pattern:</source>
+        <translation>Padrão de tiles:</translation>
+    </message>
+    <message>
+        <source>8x8 Linear (BG &amp; Fonts)</source>
+        <translation>8x8 linear (BG e fontes)</translation>
+    </message>
+    <message>
+        <source>16x16 Sprites (2x2 Sequential)</source>
+        <translation>Sprites 16x16 (2x2 secuencial)</translation>
+    </message>
+    <message>
+        <source>16x16 Sprites (SNES VRAM Stride 16)</source>
+        <translation>Sprites 16x16 (SNES VRAM Stride 16)</translation>
+    </message>
+    <message>
+        <source>16x16 Sprites (VRAM Stride 32)</source>
+        <translation>Sprites 16x16 (VRAM Stride 32)</translation>
+    </message>
+    <message>
+        <source>32x32 Sprites (4x4 Matrix)</source>
+        <translation>Sprites 32x32 (Matriz 4x4)</translation>
+    </message>
+    <message>
+        <source>32x32 Sprites (SNES VRAM Stride 16)</source>
+        <translation>Sprites 32x32 (SNES VRAM Stride 16)</translation>
+    </message>
+    <message>
+        <source>Grid Width:</source>
+        <translation>Ancho de cuadrícula:</translation>
+    </message>
+    <message>
+        <source> tiles</source>
+        <translation> teselas</translation>
+    </message>
+    <message>
+        <source>Contraintes de Découpage de Sprites</source>
+        <translation>Restrições de recorte de sprites</translation>
+    </message>
+    <message>
+        <source>Taille Maximale:</source>
+        <translation>Tamanho máximo:</translation>
+    </message>
+    <message>
+        <source>Automatique (Sans limite)</source>
+        <translation>Automático (Sem limite)</translation>
+    </message>
+    <message>
+        <source>16x16 (Petits sprites)</source>
+        <translation>16x16 (Sprites pequenos)</translation>
+    </message>
+    <message>
+        <source>32x32 (Standard SNES)</source>
+        <translation>32x32 (Padrão SNES)</translation>
+    </message>
+    <message>
+        <source>32x48 (Personnages verticaux / Permissif)</source>
+        <translation>32x48 (Personagens verticais / Permissivo)</translation>
+    </message>
+    <message>
+        <source>48x48 (Moyens sprites)</source>
+        <translation>48x48 (Sprites médios)</translation>
+    </message>
+    <message>
+        <source>64x64 (Grands sprites / Boss)</source>
+        <translation>64x64 (Sprites grandes / Chefe)</translation>
+    </message>
+    <message>
+        <source>Sans croisements de rectangles (Non-overlapping)</source>
+        <translation>Sem sobreposição de retângulos (Non-overlapping)</translation>
+    </message>
+    <message>
+        <source>Aligner sur grille de tuiles (Snap 8px)</source>
+        <translation>Ajustar à grade de tiles (Snap 8px)</translation>
+    </message>
+    <message>
+        <source>View Options</source>
+        <translation>Opções de visualização</translation>
+    </message>
+    <message>
+        <source>Transparent Color #0</source>
+        <translation>Cor transparente #0</translation>
+    </message>
+    <message>
+        <source>Tile Grid</source>
+        <translation>Cuadrícula de teselas</translation>
+    </message>
+    <message>
+        <source>Highlight Detected Sprites</source>
+        <translation>Resaltar sprites detectados</translation>
+    </message>
+    <message>
+        <source>Zoom:</source>
+        <translation>Zoom:</translation>
+    </message>
+    <message>
+        <source>Active Palette Swatches (16 Colors)</source>
+        <translation>Amostras da paleta ativa (16 cores)</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>📥 Import Entire Sheet as Atlas</source>
+        <translation>📥 Importar folha inteira como atlas</translation>
+    </message>
+    <message>
+        <source>✨ Slice &amp; Extract Sprites to Project</source>
+        <translation>✨ Recortar e extrair sprites para o projeto</translation>
+    </message>
+    <message>
+        <source>Open SNES Preset File</source>
+        <translation>Abrir arquivo de preset SNES</translation>
+    </message>
+    <message>
+        <source>SNES Presets (*.stk *.json);;All Files (*.*)</source>
+        <translation>Presets SNES (*.stk *.json);;Todos os arquivos (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid Preset</source>
+        <translation>Preset inválido</translation>
+    </message>
+    <message>
+        <source>Could not parse preset file.</source>
+        <translation>Não foi possível analisar o arquivo de preset.</translation>
+    </message>
+    <message>
+        <source>Load External Palette or Savestate</source>
+        <translation>Carregar paleta externa ou savestate</translation>
+    </message>
+    <message>
+        <source>SNES Savestates &amp; Dumps (*.s96 *.000 *.001 *.zst *.cgram *.pal *.bin);;All Files (*.*)</source>
+        <translation>Savestates e dumps SNES (*.s96 *.000 *.001 *.zst *.cgram *.pal *.bin);;Todos os arquivos (*.*)</translation>
+    </message>
+    <message>
+        <source>Palette Loaded</source>
+        <translation>Paleta carregada</translation>
+    </message>
+    <message>
+        <source>Loaded 256 hardware colors from %1!</source>
+        <translation>256 cores de hardware carregadas de %1!</translation>
+    </message>
+    <message>
+        <source>No CGRAM Found</source>
+        <translation>Nenhuma CGRAM encontrada</translation>
+    </message>
+    <message>
+        <source>Could not find CGRAM palette data in the selected file.</source>
+        <translation>Não foi possível encontrar dados de paleta CGRAM no arquivo selecionado.</translation>
+    </message>
+    <message>
+        <source>No data available to decode.</source>
+        <translation>Nenhum dado disponível para decodificar.</translation>
+    </message>
+    <message>
+        <source>Failed to decode tiles.</source>
+        <translation>Falha ao decodificar tiles.</translation>
+    </message>
+    <message>
+        <source>Decoded: %1 tiles (%2x%3 px) | Zoom: %4x | Distinct Sprites: %5 | Source: %6</source>
+        <translation>Decodificado: %1 tiles (%2x%3 px) | Zoom: %4x | Sprites distintos: %5 | Origem: %6</translation>
+    </message>
+    <message>
+        <source>Decompressed Stream</source>
+        <translation>Fluxo descompactado</translation>
+    </message>
+    <message>
+        <source>Savestates SNES (*.000 *.001 *.002 *.s96 *.zst *.mst);;Tous les fichiers (*.*)</source>
+        <translation>Savestates SNES (*.000 *.001 *.002 *.s96 *.zst *.mst);;Todos os arquivos (*.*)</translation>
+    </message>
+    <message>
+        <source>Ouvrir une Savestate SNES</source>
+        <translation>Abrir savestate SNES</translation>
+    </message>
+    <message>
+        <source>Erreur de chargement</source>
+        <translation>Erro de carregamento</translation>
+    </message>
+    <message>
+        <source>Impossible de trouver la VRAM PPU dans ce fichier de savestate (%1).</source>
+        <translation>Não foi possível encontrar VRAM PPU neste arquivo de savestate (%1).</translation>
+    </message>
+    <message>
+        <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes
+Fichier : %4</source>
+        <translation>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 paletas
+Arquivo: %4</translation>
+    </message>
+    <message>
+        <source>Sélectionner l&apos;exécutable Snes9x / Mesen / ZSNES</source>
+        <translation>Selecionar executável Snes9x / Mesen / ZSNES</translation>
+    </message>
+    <message>
+        <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
+        <translation>Executáveis (*.exe);;Todos os arquivos (*.*)</translation>
+    </message>
+    <message>
+        <source>Configuré : %1 (Dossier : %2)</source>
+        <translation>Configurado: %1 (Pasta: %2)</translation>
+    </message>
+    <message>
+        <source>Émulateur fermé.</source>
+        <translation>Emulador fechado.</translation>
+    </message>
+    <message>
+        <source>🟢 Émulateur en cours d&apos;exécution.
+Dans le jeu, appuyez sur &lt;b&gt;F1&lt;/b&gt; (quick save) pour capturer instantanément !</source>
+        <translation>🟢 Emulador em execução.
+No jogo, pressione &lt;b&gt;F1&lt;/b&gt; (salvamento rápido) para capturar instantaneamente!</translation>
+    </message>
+    <message>
+        <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes
+Capturé en direct : %4</source>
+        <translation>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 paletas
+Capturado ao vivo: %4</translation>
+    </message>
+    <message>
+        <source>✅ Snapshot capturé avec succès (%1) ! VRAM chargée.</source>
+        <translation>✅ Snapshot capturado com sucesso (%1)! VRAM carregada.</translation>
+    </message>
+</context>
+<context>
+    <name>SnesExtractor</name>
+    <message>
+        <source>Super Nintendo (SNES) - 256px scanline, 512 tiles</source>
+        <translation>Super Nintendo (SNES) - scanline 256px, 512 teselas</translation>
+    </message>
+    <message>
+        <source>SNES PPU: 32 sprites/scanline, up to 512 8x8 tiles in VRAM budget, 16 colors/palette</source>
+        <translation>PPU SNES: 32 sprites/linha, até 512 tiles 8x8 em VRAM, 16 cores/paleta</translation>
+    </message>
+    <message>
+        <source>Cannot open SNES file: %1</source>
+        <translation>Não foi possível abrir o arquivo SNES: %1</translation>
+    </message>
+    <message>
+        <source>File is empty: %1</source>
+        <translation>El archivo está vacío: %1</translation>
+    </message>
+    <message>
+        <source>Failed to decode SNES graphics.</source>
+        <translation>Falha ao decodificar gráficos SNES.</translation>
+    </message>
+    <message>
+        <source>Cannot export SNES: Document atlas image is null.</source>
+        <translation>Não foi possível exportar SNES: a imagem de atlas do documento é nula.</translation>
+    </message>
+    <message>
+        <source>Failed to encode SNES 4bpp tiles: %1</source>
+        <translation>Falha ao codificar tiles SNES 4bpp: %1</translation>
+    </message>
+    <message>
+        <source>Cannot open file for writing: %1</source>
+        <translation>No se puede abrir el archivo para escribir: %1</translation>
+    </message>
+    <message>
+        <source>Failed to write all tile bytes to disk.</source>
+        <translation>Error al escribir todos los bytes de teselas en el disco.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Super Nintendo / Super Famicom (SNES) Ripper Configuration&lt;/b&gt;&lt;br&gt;Configure your preferred emulator (Snes9x, ZSNES, Mesen) for automated live VRAM captures via &lt;b&gt;F1&lt;/b&gt;.</source>
+        <translation>&lt;b&gt;Configuração do extrator Super Nintendo / Super Famicom (SNES)&lt;/b&gt;&lt;br&gt;Configure seu emulador preferido (Snes9x, ZSNES, Mesen) para capturas automáticas de VRAM ao vivo via &lt;b&gt;F1&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <source>Path to snes9x-x64.exe, mesen.exe, etc.</source>
+        <translation>Caminho para snes9x-x64.exe, mesen.exe, etc.</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Procurar...</translation>
+    </message>
+    <message>
+        <source>Select SNES Emulator</source>
+        <translation>Selecionar emulador SNES</translation>
+    </message>
+    <message>
+        <source>Executables (*.exe);;All Files (*.*)</source>
+        <translation>Executáveis (*.exe);;Todos os arquivos (*.*)</translation>
+    </message>
+    <message>
+        <source>Emulator Executable:</source>
+        <translation>Executável do emulador:</translation>
+    </message>
+    <message>
+        <source>Path to emulator Saves/ directory</source>
+        <translation>Caminho para o diretório Saves/ do emulador</translation>
+    </message>
+    <message>
+        <source>Select Snapshots Directory</source>
+        <translation>Selecionar pasta de snapshots</translation>
+    </message>
+    <message>
+        <source>Snapshots Folder:</source>
+        <translation>Pasta de snapshots:</translation>
     </message>
 </context>
 <context>
