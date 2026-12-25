@@ -22,14 +22,19 @@
 #  define BENTOPACK_AVX2_INTRINSICS_AVAILABLE 1
 #  include <immintrin.h>
 #  if defined(__GNUC__) || defined(__clang__)
-#    pragma GCC target("avx2")
+#    define BENTOPACK_AVX2_FN __attribute__((target("avx2")))
+#  else
+#    define BENTOPACK_AVX2_FN
 #  endif
+#else
+#  define BENTOPACK_AVX2_FN
 #endif
 
 #include <QColor>
 #include <algorithm>
 #include <cmath>
 
+BENTOPACK_AVX2_FN
 int SimdKernels::colorSwapRow_avx2(const QRgb *src, QRgb *dst, int count,
                                    int sr, int sg, int sb,
                                    int maxDistSq, QRgb dstRgbBase,
@@ -49,7 +54,11 @@ int SimdKernels::colorSwapRow_avx2(const QRgb *src, QRgb *dst, int count,
                                               sb, sg, sr, 0, sb, sg, sr, 0);
     const __m256i vRgbMask = _mm256_setr_epi16(-1, -1, -1, 0, -1, -1, -1, 0,
                                                -1, -1, -1, 0, -1, -1, -1, 0);
-    const __m128i vMaxDistSqPlusOne = _mm_set1_epi32(maxDistSq + 1);
+    // Clamp maxDistSq to the maximum possible RGB^2 distance (3 * 255^2 = 195075)
+    // to prevent signed overflow in (maxDistSq + 1).
+    constexpr int kMaxRgbDistSq = 3 * 255 * 255;
+    const int safeMaxDistSq = std::clamp(maxDistSq, -1, kMaxRgbDistSq);
+    const __m128i vMaxDistSqPlusOne = _mm_set1_epi32(safeMaxDistSq + 1);
     const __m128i vAlphaMask = _mm_set1_epi32(static_cast<int>(0xFF000000));
     const __m128i vDstRgb = _mm_set1_epi32(static_cast<int>(dstRgbBase & 0x00FFFFFF));
 
@@ -131,6 +140,7 @@ int SimdKernels::colorSwapRow_avx2(const QRgb *src, QRgb *dst, int count,
 #endif // BENTOPACK_AVX2_INTRINSICS_AVAILABLE
 }
 
+BENTOPACK_AVX2_FN
 int SimdKernels::despillChromaRow_avx2(const QRgb *src, QRgb *dst, int count,
                                       bool isGreenFringe, bool isBlueFringe,
                                       double spillFactor)

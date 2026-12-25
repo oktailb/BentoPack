@@ -29,6 +29,9 @@ class BENTOPACK_CORE_EXPORT SimdKernels
 public:
     /**
      * @brief Dispatches ColorSwap across a scanline slice using the best available SIMD instruction set.
+     *
+     * @p src and @p dst may alias (in-place) or point to distinct buffers. Non-matching and
+     * transparent pixels are always copied to @p dst.
      */
     static int colorSwapRow(const QRgb *src, QRgb *dst, int count,
                             int sr, int sg, int sb,
@@ -38,6 +41,9 @@ public:
 
     /**
      * @brief Dispatches Chroma Spill suppression across a scanline slice using the best available SIMD instruction set.
+     *
+     * @p src and @p dst may alias (in-place) or point to distinct buffers. Unmodified and
+     * transparent pixels are always copied to @p dst.
      */
     static int despillChromaRow(const QRgb *src, QRgb *dst, int count,
                                 bool isGreenFringe, bool isBlueFringe,

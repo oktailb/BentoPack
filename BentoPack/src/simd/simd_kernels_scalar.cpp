@@ -65,11 +65,15 @@ int SimdKernels::colorSwapRow_scalar(const QRgb *src, QRgb *dst, int count,
                                      bool preserveShading,
                                      int sV, int sS, int dH, int dS, int dV)
 {
+    const bool copyUnchanged = (dst != src);
     int modified = 0;
     for (int i = 0; i < count; ++i) {
         const QRgb p = src[i];
         const int a = qAlpha(p);
-        if (a == 0) continue;
+        if (a == 0) {
+            if (copyUnchanged) dst[i] = p;
+            continue;
+        }
 
         const int dR = qRed(p) - sr;
         const int dG = qGreen(p) - sg;
@@ -92,6 +96,8 @@ int SimdKernels::colorSwapRow_scalar(const QRgb *src, QRgb *dst, int count,
                 dst[i] = (static_cast<uint>(a) << 24) | (dstRgbBase & 0x00FFFFFF);
             }
             modified++;
+        } else if (copyUnchanged) {
+            dst[i] = p;
         }
     }
     return modified;
@@ -101,11 +107,15 @@ int SimdKernels::despillChromaRow_scalar(const QRgb *src, QRgb *dst, int count,
                                          bool isGreenFringe, bool isBlueFringe,
                                          double spillFactor)
 {
+    const bool copyUnchanged = (dst != src);
     int modified = 0;
     for (int i = 0; i < count; ++i) {
         const QRgb p = src[i];
         const int a = qAlpha(p);
-        if (a == 0) continue;
+        if (a == 0) {
+            if (copyUnchanged) dst[i] = p;
+            continue;
+        }
 
         const int pR = qRed(p);
         const int pG = qGreen(p);
@@ -117,6 +127,8 @@ int SimdKernels::despillChromaRow_scalar(const QRgb *src, QRgb *dst, int count,
                 int newG = static_cast<int>(std::round(pG * (1.0 - spillFactor) + maxOther * spillFactor));
                 dst[i] = qRgba(pR, qBound(0, newG, 255), pB, a);
                 modified++;
+            } else if (copyUnchanged) {
+                dst[i] = p;
             }
         } else if (isBlueFringe) {
             const int maxOther = std::max(pR, pG);
@@ -124,7 +136,11 @@ int SimdKernels::despillChromaRow_scalar(const QRgb *src, QRgb *dst, int count,
                 int newB = static_cast<int>(std::round(pB * (1.0 - spillFactor) + maxOther * spillFactor));
                 dst[i] = qRgba(pR, pG, qBound(0, newB, 255), a);
                 modified++;
+            } else if (copyUnchanged) {
+                dst[i] = p;
             }
+        } else if (copyUnchanged) {
+            dst[i] = p;
         }
     }
     return modified;

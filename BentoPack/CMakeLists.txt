@@ -111,7 +111,9 @@ endif()
 if(TARGET_IS_X86)
     check_cxx_compiler_flag("-mavx2" COMPILER_SUPPORTS_AVX2)
     if(COMPILER_SUPPORTS_AVX2)
-        set(AVX2_COMPILE_FLAGS "-mavx2 -O3")
+        # Keep AVX2 scoped to __attribute__((target("avx2"))) functions inside simd_kernels_avx2.cpp
+        # so shared inline/template code in that TU cannot emit AVX2 on non-AVX2 CPUs.
+        set(AVX2_COMPILE_FLAGS "-O3")
     elseif(MSVC)
         check_cxx_compiler_flag("/arch:AVX2" COMPILER_SUPPORTS_MSVC_AVX2)
         if(COMPILER_SUPPORTS_MSVC_AVX2)

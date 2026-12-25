@@ -857,6 +857,41 @@ void TestFilters::testSimdColorSwapRowAccuracy()
         for (int i = 0; i < count; ++i) {
             QCOMPARE(dstSimd[i], dstScalar[i]);
         }
+
+        // 3. Verify distinct uninitialized destination buffers receive non-matching pixels
+        const QRgb sentinel = 0xDEADBEEFU;
+        dstScalar.fill(sentinel);
+        dstSimd.fill(sentinel);
+        int modScalarOut = SimdKernels::colorSwapRow_scalar(src.constData(), dstScalar.data(), count,
+                                                            qRed(srcTarget), qGreen(srcTarget), qBlue(srcTarget),
+                                                            maxDistSq, dstRgbBase, false,
+                                                            sV, sS, dH, dS, dV);
+        int modSimdOut = SimdKernels::colorSwapRow(src.constData(), dstSimd.data(), count,
+                                                   qRed(srcTarget), qGreen(srcTarget), qBlue(srcTarget),
+                                                   maxDistSq, dstRgbBase, false,
+                                                   sV, sS, dH, dS, dV);
+        QCOMPARE(modSimdOut, modScalarOut);
+        for (int i = 0; i < count; ++i) {
+            QCOMPARE(dstSimd[i], dstScalar[i]);
+            QVERIFY(dstScalar[i] != sentinel);
+            QVERIFY(dstSimd[i] != sentinel);
+        }
+
+        // 4. Verify INT_MAX maxDistSq does not overflow signed comparison
+        dstScalar.fill(sentinel);
+        dstSimd.fill(sentinel);
+        int modScalarInf = SimdKernels::colorSwapRow_scalar(src.constData(), dstScalar.data(), count,
+                                                            qRed(srcTarget), qGreen(srcTarget), qBlue(srcTarget),
+                                                            INT_MAX, dstRgbBase, false,
+                                                            sV, sS, dH, dS, dV);
+        int modSimdInf = SimdKernels::colorSwapRow(src.constData(), dstSimd.data(), count,
+                                                   qRed(srcTarget), qGreen(srcTarget), qBlue(srcTarget),
+                                                   INT_MAX, dstRgbBase, false,
+                                                   sV, sS, dH, dS, dV);
+        QCOMPARE(modSimdInf, modScalarInf);
+        for (int i = 0; i < count; ++i) {
+            QCOMPARE(dstSimd[i], dstScalar[i]);
+        }
     }
 }
 
@@ -889,6 +924,21 @@ void TestFilters::testSimdDespillChromaRowAccuracy()
         QCOMPARE(modSimd, modScalar);
         for (int i = 0; i < count; ++i) {
             QCOMPARE(dstSimd[i], dstScalar[i]);
+        }
+
+        // Verify distinct uninitialized destination buffers receive unmodified/transparent pixels
+        const QRgb sentinel = 0xDEADBEEFU;
+        dstScalar.fill(sentinel);
+        dstSimd.fill(sentinel);
+        int modScalarOut = SimdKernels::despillChromaRow_scalar(src.constData(), dstScalar.data(), count,
+                                                                true, false, 1.0);
+        int modSimdOut = SimdKernels::despillChromaRow(src.constData(), dstSimd.data(), count,
+                                                       true, false, 1.0);
+        QCOMPARE(modSimdOut, modScalarOut);
+        for (int i = 0; i < count; ++i) {
+            QCOMPARE(dstSimd[i], dstScalar[i]);
+            QVERIFY(dstScalar[i] != sentinel);
+            QVERIFY(dstSimd[i] != sentinel);
         }
     }
 }

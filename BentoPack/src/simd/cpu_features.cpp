@@ -67,7 +67,8 @@ const char* CpuFeatures::simdArchitectureName()
         return "AVX2 (256-bit SIMD)";
     }
     if (hasNeon()) {
-        return "ARM NEON (128-bit SIMD)";
+        // Note: simd_kernels_neon.cpp currently delegates to the scalar fallback.
+        return "Scalar (ARM NEON fallback pending)";
     }
     return "Scalar (Optimized direct scanlines)";
 }
