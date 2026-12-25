@@ -80,6 +80,7 @@ jobs:
           chmod +x linuxdeploy*.AppImage
           
           export QMAKE=/usr/lib/qt6/bin/qmake
+          export LD_LIBRARY_PATH="$(find "$PWD/AppDir/usr/lib" -maxdepth 2 -type d | paste -sd:)${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
           ./linuxdeploy-x86_64.AppImage \
             --appdir AppDir \
             --desktop-file BentoPack/res/linux/bentopack.desktop \
