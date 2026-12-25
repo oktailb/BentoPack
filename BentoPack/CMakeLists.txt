@@ -16,19 +16,21 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Find i18n files automaticaly
-file(GLOB_RECURSE ${PROJECT_NAME}_TS_FILES
+# Find i18n files automatically (sorted for deterministic builds)
+file(GLOB ${PROJECT_NAME}_TS_FILES
     LIST_DIRECTORIES false
-    RELATIVE_PATH
-    *.ts)
-list(TRANSFORM ${PROJECT_NAME}_TS_FILES REPLACE ${CMAKE_CURRENT_SOURCE_DIR}/ "")
+    RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts")
+list(SORT ${PROJECT_NAME}_TS_FILES)
 set(${PROJECT_NAME}_I18N_NAMES ${${PROJECT_NAME}_TS_FILES})
-list(TRANSFORM ${PROJECT_NAME}_I18N_NAMES REPLACE "i18n/bentopack_" "QStringLiteral(\"")
-list(TRANSFORM ${PROJECT_NAME}_I18N_NAMES REPLACE ".ts" "\"),")
+list(TRANSFORM ${PROJECT_NAME}_I18N_NAMES REPLACE "^i18n/bentopack_" "QStringLiteral(\"")
+list(TRANSFORM ${PROJECT_NAME}_I18N_NAMES REPLACE "\\.ts$" "\"),")
 list(APPEND ${PROJECT_NAME}_I18N_NAMES "QStringLiteral(\"system\")")
 list(JOIN ${PROJECT_NAME}_I18N_NAMES "\n    " I18N_NAMES_JOINED)
-set(I18N_NAMES_JOINED_SHORT ${I18N_NAMES_JOINED})
-list(TRANSFORM I18N_NAMES_JOINED_SHORT REPLACE "_[A-Z]*" "")
+set(${PROJECT_NAME}_I18N_SHORT ${${PROJECT_NAME}_I18N_NAMES})
+list(TRANSFORM ${PROJECT_NAME}_I18N_SHORT REPLACE "_[A-Z]+" "")
+list(REMOVE_DUPLICATES ${PROJECT_NAME}_I18N_SHORT)
+list(JOIN ${PROJECT_NAME}_I18N_SHORT "\n    " I18N_NAMES_JOINED_SHORT)
 
 configure_file(
     src/i18n.h.in
@@ -165,6 +167,7 @@ set(BentoPackCore_INCLUDE
     include/image/spritedetector.h
     include/image/colorpalettepresets.h
     include/image/pixelhash.h
+    include/image/retrolinterhelper.h
     include/project/sessionmanager.h
     include/project/projectmanager.h
     include/filters/filterplugin.h
@@ -262,12 +265,22 @@ target_compile_definitions(BentoPackCore PRIVATE
     BENTOPACK_CORE_LIBRARY
 )
 
+file(GLOB_RECURSE PLUGIN_I18N_SOURCES
+    "${CMAKE_SOURCE_DIR}/plugins/*.cpp"
+    "${CMAKE_SOURCE_DIR}/plugins/*.h"
+    "${CMAKE_SOURCE_DIR}/plugins/*.ui"
+)
+
 qt_add_translations(BentoPackCore
     TS_FILES
         ${${PROJECT_NAME}_TS_FILES}
     SOURCES
         ${BentoPackCore_SRC}
         ${BentoPackCore_INCLUDE}
+        ${BentoPackWidgets_SRC}
+        ${BentoPackWidgets_UI}
+        ${BentoPackWidgets_INCLUDE}
+        ${PLUGIN_I18N_SOURCES}
     RESOURCE_PREFIX
         "/i18n"
     LUPDATE_OPTIONS
