@@ -73,7 +73,10 @@ SnesDialog::~SnesDialog()
 {
     if (m_emulatorProcess && m_emulatorProcess->state() != QProcess::NotRunning) {
         m_emulatorProcess->terminate();
-        m_emulatorProcess->waitForFinished(1000);
+        if (!m_emulatorProcess->waitForFinished(1000)) {
+            m_emulatorProcess->kill();
+            m_emulatorProcess->waitForFinished(500);
+        }
     }
 }
 
@@ -1051,13 +1054,31 @@ void SnesDialog::onLaunchEmulatorClicked()
 
     if (m_emulatorProcess && m_emulatorProcess->state() != QProcess::NotRunning) {
         m_emulatorProcess->terminate();
-        m_emulatorProcess->waitForFinished(1000);
+        if (!m_emulatorProcess->waitForFinished(1000)) {
+            m_emulatorProcess->kill();
+            m_emulatorProcess->waitForFinished(500);
+        }
+    }
+
+    const QFileInfo emuInfo(m_emulatorPath);
+    if (!emuInfo.isFile() || !emuInfo.isExecutable()) {
+        if (m_emulatorStatusLabel) {
+            m_emulatorStatusLabel->setText(tr("Émulateur fermé."));
+            m_emulatorStatusLabel->setStyleSheet(QStringLiteral("font-size: 11px; color: #ef5350;"));
+        }
+        return;
     }
 
     if (!m_emulatorProcess) {
         m_emulatorProcess = new QProcess(this);
         connect(m_emulatorProcess, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
                 this, &SnesDialog::onEmulatorFinished);
+        connect(m_emulatorProcess, &QProcess::errorOccurred, this, [this](QProcess::ProcessError) {
+            if (m_emulatorStatusLabel) {
+                m_emulatorStatusLabel->setText(tr("Émulateur fermé."));
+                m_emulatorStatusLabel->setStyleSheet(QStringLiteral("font-size: 11px; color: #ef5350;"));
+            }
+        });
     }
 
     QStringList args;
@@ -1065,10 +1086,18 @@ void SnesDialog::onLaunchEmulatorClicked()
         args << QDir::toNativeSeparators(m_filePath);
     }
 
-    m_emulatorProcess->setProgram(m_emulatorPath);
+    m_emulatorProcess->setProgram(emuInfo.absoluteFilePath());
     m_emulatorProcess->setArguments(args);
-    m_emulatorProcess->setWorkingDirectory(QFileInfo(m_emulatorPath).absolutePath());
+    m_emulatorProcess->setWorkingDirectory(emuInfo.absolutePath());
     m_emulatorProcess->start();
+
+    if (!m_emulatorProcess->waitForStarted(3000)) {
+        if (m_emulatorStatusLabel) {
+            m_emulatorStatusLabel->setText(tr("Émulateur fermé."));
+            m_emulatorStatusLabel->setStyleSheet(QStringLiteral("font-size: 11px; color: #ef5350;"));
+        }
+        return;
+    }
 
     armSnapshotWatcher();
 
