@@ -33,6 +33,7 @@ private slots:
     void testRawCgramDump();
     void testRawVramDump();
     void testSnes9xSnapshotParsing();
+    void testZsnesSnapshotParsing();
     void testBuiltInPresets();
     void testPresetSerialization();
     void testExtractorCanDecode();
@@ -153,6 +154,54 @@ void TestSnesExtractor::testSnes9xSnapshotParsing()
     QCOMPARE(data.vram.size(), 65536);
     QCOMPARE(data.vram.at(0), static_cast<char>(0x2A));
     QCOMPARE(data.cgram.size(), 512);
+}
+
+void TestSnesExtractor::testZsnesSnapshotParsing()
+{
+    const QByteArray spcMarker(
+        "\xaa\xbb\xcc\xdd\xee\xff\x00\x11\x22\x33\x44\x55\x66\x77\x88\x99", 16);
+
+    auto makeMockZsnes = [&](const QByteArray &headerTag, int headerSize, char vramFill, quint16 pal8Color1) {
+        QByteArray snap(headerSize + 0x40000 + spcMarker.size() + 64, 0);
+        snap.replace(0, headerTag.size(), headerTag);
+        // CGRAM sits at headerSize - 0x0600 (512 bytes)
+        const int cgramOff = headerSize - 0x0600;
+        qToLittleEndian<quint16>(pal8Color1, reinterpret_cast<uchar*>(snap.data()) + cgramOff + (8 * 32) + 2);
+        // WRAM = [headerSize, headerSize + 0x20000)
+        // VRAM = [headerSize + 0x20000, headerSize + 0x30000)
+        const int vramOff = headerSize + 0x20000;
+        snap.replace(vramOff, 0x10000, QByteArray(0x10000, vramFill));
+        // SPC marker sits right after APU RAM (headerSize + 0x40000)
+        snap.replace(headerSize + 0x40000, spcMarker.size(), spcMarker);
+        return snap;
+    };
+
+    // V200 (xyproto/zsnes 2.x): header 0x0C49, CGRAM 0x0649, VRAM 0x20C49
+    QByteArray v200 = makeMockZsnes(QByteArray("ZSNES Save State File V200\x1a\x8f", 28), 0x0C49, 0x3C, 0x001F);
+    SnesSavestateData dataV200 = SnesSavestateLoader::loadFromData(v200, QStringLiteral("game.zst"));
+    QVERIFY(dataV200.isValid);
+    QCOMPARE(dataV200.vram.size(), 65536);
+    QCOMPARE(dataV200.vram.at(0), static_cast<char>(0x3C));
+    QCOMPARE(dataV200.vram.at(65535), static_cast<char>(0x3C));
+    QCOMPARE(dataV200.cgram.size(), 512);
+    QCOMPARE(qRed(dataV200.getPalette(8, true)[1]), 255);
+    QCOMPARE(qGreen(dataV200.getPalette(8, true)[1]), 0);
+
+    // V143 (classic ZSNES 1.43-1.51): header 0x0C13, CGRAM 0x0613, VRAM 0x20C13
+    QByteArray v143 = makeMockZsnes(QByteArray("ZSNES Save State File V143\x1a\x8f", 28), 0x0C13, 0x7A, 0x03E0);
+    SnesSavestateData dataV143 = SnesSavestateLoader::loadFromData(v143, QStringLiteral("classic.zs1"));
+    QVERIFY(dataV143.isValid);
+    QCOMPARE(dataV143.vram.size(), 65536);
+    QCOMPARE(dataV143.vram.at(0), static_cast<char>(0x7A));
+    QCOMPARE(dataV143.cgram.size(), 512);
+    QCOMPARE(qGreen(dataV143.getPalette(8, true)[1]), 255);
+
+    // Truncated V200 should not silently fall back to legacy garbage offsets
+    QByteArray truncatedV200(0x15000, 0);
+    truncatedV200.replace(0, 26, QByteArray("ZSNES Save State File V200", 26));
+    SnesSavestateData dataTrunc = SnesSavestateLoader::loadFromData(truncatedV200, QStringLiteral("trunc.zst"));
+    QVERIFY(!dataTrunc.isValid);
+    QVERIFY(dataTrunc.vram.isEmpty());
 }
 
 void TestSnesExtractor::testBuiltInPresets()

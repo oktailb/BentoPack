@@ -233,29 +233,70 @@ SnesSavestateData SnesSavestateLoader::loadFromData(const QByteArray &data, cons
     // 4. ZSNES Snapshot Format (.zst, .zs1..9, or "ZSNES Save State" magic)
     if (ext.startsWith(QLatin1String("zs")) || ext == QStringLiteral("zst") || data.contains("ZSNES Save State")) {
         result.emulatorName = QStringLiteral("ZSNES Savestate");
-        
-        // In ZSNES savestates, VRAM is standard 64KB uncompressed.
-        // It is located at offset 0x301 or 0x317 in classic formats.
-        int candidates[] = { 0x0317, 0x0301, 0x0024, 0x0200 };
-        for (int cOff : candidates) {
-            if (cOff + 65536 <= data.size()) {
-                result.vram = data.mid(cOff, 65536);
-                result.isValid = true;
-                break;
+
+        // In ZSNES V143/V200 savestates, memory is laid out sequentially as:
+        // [header] [128 KB WRAM] [64 KB VRAM] [64 KB APU RAM] [16-byte SPC marker].
+        // CGRAM (512 bytes) sits at (headerSize - 0x0600).
+        // Known header sizes: V200 (xyproto/zsnes 2.x) = 0x0C49, V143 (1.43-1.51) = 0x0C13.
+        static const QByteArray kSpcMarker(
+            "\xaa\xbb\xcc\xdd\xee\xff\x00\x11\x22\x33\x44\x55\x66\x77\x88\x99", 16);
+        constexpr int kWramSize = 0x20000;
+        constexpr int kVramSize = 0x10000;
+        constexpr int kApuRamSize = 0x10000;
+        constexpr int kCgramSize = 512;
+        constexpr int kCgramBeforeWram = 0x0600;
+        constexpr int kRamBlockSize = kWramSize + kVramSize + kApuRamSize;
+
+        int headerSize = -1;
+        if (data.size() >= kCgramBeforeWram + kRamBlockSize + kSpcMarker.size()) {
+            const int spcPos = data.indexOf(kSpcMarker, kCgramBeforeWram + kRamBlockSize);
+            if (spcPos != -1) {
+                const int candidateHdr = spcPos - kRamBlockSize;
+                if (candidateHdr >= kCgramBeforeWram && candidateHdr <= 0x2000 &&
+                    candidateHdr + kWramSize + kVramSize <= data.size()) {
+                    headerSize = candidateHdr;
+                }
+            }
+        }
+        if (headerSize < 0) {
+            if (data.startsWith("ZSNES Save State File V200") && 0x20C49 + kVramSize <= data.size()) {
+                headerSize = 0x0C49;
+            } else if (data.startsWith("ZSNES Save State File V143") && 0x20C13 + kVramSize <= data.size()) {
+                headerSize = 0x0C13;
             }
         }
 
-        // CGRAM in ZSNES is often 512 bytes directly preceding or following VRAM or at offset 0x10317
-        int cgramCandidates[] = { 0x10317, 0x10301, 0x0117 };
-        for (int cgOff : cgramCandidates) {
-            if (cgOff + 512 <= data.size()) {
-                result.cgram = data.mid(cgOff, 512);
-                break;
-            }
-        }
-
-        if (result.isValid) {
+        if (headerSize >= 0) {
+            result.vram = data.mid(headerSize + kWramSize, kVramSize);
+            result.cgram = data.mid(headerSize - kCgramBeforeWram, kCgramSize);
+            result.isValid = true;
             return result;
+        }
+
+        const bool isModernHeader = data.startsWith("ZSNES Save State File V200")
+                                 || data.startsWith("ZSNES Save State File V143");
+        if (!isModernHeader) {
+            // Legacy ZSNES formats (V0.6-V1.42)
+            int candidates[] = { 0x0317, 0x0301, 0x0024, 0x0200 };
+            for (int cOff : candidates) {
+                if (cOff + kVramSize <= data.size()) {
+                    result.vram = data.mid(cOff, kVramSize);
+                    result.isValid = true;
+                    break;
+                }
+            }
+
+            int cgramCandidates[] = { 0x10317, 0x10301, 0x0117 };
+            for (int cgOff : cgramCandidates) {
+                if (cgOff + kCgramSize <= data.size()) {
+                    result.cgram = data.mid(cgOff, kCgramSize);
+                    break;
+                }
+            }
+
+            if (result.isValid) {
+                return result;
+            }
         }
     }
 
