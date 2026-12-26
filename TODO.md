@@ -74,10 +74,9 @@
 - [x] **Compléter les 83 chaînes `unfinished` (+ 59 nouvellement détectées) dans les 16 catalogues `.ts` (et nettoyer `i18n.h`)** *(commit `325db4c`)*
   - **Action réalisée :** Synchronisation `lupdate6` complète (Core + Widgets + plugins), 23 traductions existantes réutilisées, 114 chaînes traduites sur les 16 locales, 20 placeholders `%1`/`%2` manquants corrigés dans `th_TH` et `vi_VN`, 1 792/1 792 entrées `finished` et `0 unfinished` compilées dans les 16 `.qm`.
 
-- [x] **Mettre à jour `README.md` et `ROADMAP.md`** *(et laisser les décisions commerciales à l'utilisateur)*
+- [x] **Mettre à jour `README.md` et `ROADMAP.md`**
   - **Action réalisée :** `README.md` (21 suites CTest, 12 filtres, 15 extracteurs, 16 langues) et `ROADMAP.md` (`1.0.0`, statut NEON) synchronisés.
-  - [x] **Tarification intégrée retirée :** `BentoPack/res/pricing.json` et l'onglet Tarifs de `AboutDialog` ont été supprimés *(commit `d9f66d6`)* ; la gestion tarifaire se fait uniquement sur Steam et itch.io.
-  - [ ] **Décision manuelle requise :** définir le prix sur Steam et itch.io, et archiver/mettre à jour `BUSINESS.md` (local, ignoré par Git).
+  - [x] **Tarification intégrée retirée :** `BentoPack/res/pricing.json` et l'onglet correspondant de `AboutDialog` ont été supprimés *(commit `d9f66d6`)*.
 
 ### P4 — Refactoring & Optimisations Moyen Terme
 

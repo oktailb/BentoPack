@@ -318,7 +318,7 @@ BentoPack bridges the gap between raw asset extraction/cleanup (historically han
 
 | Feature / Criterion | **BentoPack** | **TexturePacker** | **Aseprite** | **Pixelorama** | **ShoeBox** *(Discontinued)* | **Free Texture Packer** | **Godot 4 Editor** *(Built-in)* |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **License & Pricing** | **Open-Source (Apache 2.0)** | Commercial (~40€) | Commercial (~20€) / Source | **Open-Source (MIT)** | Free (Abandoned) | Open-Source (MIT) | Integrated (MIT) |
+| **License** | **Open-Source (Apache 2.0)** | Proprietary | Source-available / Commercial | **Open-Source (MIT)** | Free (Abandoned) | Open-Source (MIT) | Integrated (MIT) |
 | **Core Technology** | C++17 / Qt 6 | C++ / Qt | C++ / Skia | GDScript / Godot Engine | Adobe AIR / Flash | Electron / Web | C++ / Godot Core |
 | **Smart Atlas Slicing & Import** | 🟢 **Advanced (O(N) SpatialGrid, Native Aseprite `.ase`, GIF, JSON)** | 🔴 None (requires loose images) | 🟡 Basic | 🔴 None (canvas drawing) | 🟢 Historic pioneer | 🔴 None (requires loose files) | 🟡 Basic (Grid / Alpha) |
 | **Live Filters & Background Cleanup** | 🟢 **Yes (Plugin Registry, Despill, Outline, Color Swap, Bayer Dither)** | 🔴 None | 🔴 Manual | 🟡 Basic image effects | 🟢 Historic (BG only) | 🔴 None | 🔴 None |

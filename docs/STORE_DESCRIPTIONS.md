@@ -116,7 +116,6 @@ From raw pixel art and multi-layer Aseprite files to production-ready game engin
 
 | Feature | BentoPack Studio | TexturePacker | Vanilla Aseprite |
 |---|:---:|:---:|:---:|
-| **Pricing Model** | **One-time buy (No subscription)** | Paid / Yearly Sub | One-time buy |
 | **GPU Overdraw Mesh** | **✅ Smart CDT (60–80% savings)** | ⚠️ Basic Polygon | ❌ Quad only (0% savings) |
 | **Internal Ridges & Laser Knife** | **✅ Yes (RGB & Sobel)** | ❌ No | ❌ No |
 | **Native Aseprite Binary Import** | **✅ Yes (.ase/.aseprite)** | ⚠️ Basic JSON | ✅ Native |
