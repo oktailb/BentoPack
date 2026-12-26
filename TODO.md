@@ -76,7 +76,8 @@
 
 - [x] **Mettre à jour `README.md` et `ROADMAP.md`** *(et laisser les décisions commerciales à l'utilisateur)*
   - **Action réalisée :** `README.md` (21 suites CTest, 12 filtres, 15 extracteurs, 16 langues) et `ROADMAP.md` (`1.0.0`, statut NEON) synchronisés.
-  - [ ] **Décision manuelle requise :** trancher le tarif unique dans `BentoPack/res/pricing.json` (`19 €` / `$19`) et archiver/mettre à jour `BUSINESS.md` (local, ignoré par Git).
+  - [x] **Tarification intégrée retirée :** `BentoPack/res/pricing.json` et l'onglet Tarifs de `AboutDialog` ont été supprimés *(commit `d9f66d6`)* ; la gestion tarifaire se fait uniquement sur Steam et itch.io.
+  - [ ] **Décision manuelle requise :** définir le prix sur Steam et itch.io, et archiver/mettre à jour `BUSINESS.md` (local, ignoré par Git).
 
 ### P4 — Refactoring & Optimisations Moyen Terme
 
