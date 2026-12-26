@@ -6446,10 +6446,6 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
         <translation>🚀 透過模擬器即時擷取</translation>
     </message>
     <message>
-        <source>Lancez le jeu dans Snes9x, ZSNES ou Mesen, jouez jusqu&apos;à la scène souhaitée, puis appuyez sur &lt;b&gt;F1&lt;/b&gt; (sauvegarde rapide). BentoPack détecte immédiatement le fichier et charge la VRAM et la CGRAM décompressées !</source>
-        <translation>在 Snes9x、ZSNES 或 Mesen 中啟動遊戲，遊玩至目標場景後按 &lt;b&gt;F1&lt;/b&gt;（快速存檔）。BentoPack 會立即偵測檔案並載入解壓縮後的 VRAM 與 CGRAM！</translation>
-    </message>
-    <message>
         <source>🚀 Lancer l&apos;Émulateur</source>
         <translation>🚀 啟動模擬器</translation>
     </message>
@@ -6764,8 +6760,40 @@ Fichier : %4</source>
 檔案：%4</translation>
     </message>
     <message>
+        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.zsnes&lt;/i&gt; or next to the ROM.</source>
+        <translation>&lt;b&gt;ZSNES：&lt;/b&gt;按 &lt;b&gt;F2&lt;/b&gt; 即時存檔（&lt;b&gt;F3&lt;/b&gt; 選擇欄位，&lt;b&gt;F4&lt;/b&gt; 讀檔）。存檔（.zst / .zs1–.zs9）儲存在 &lt;i&gt;~/.zsnes&lt;/i&gt; 或 ROM 同目錄。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Snes9x:&lt;/b&gt; Press &lt;b&gt;Shift+F1&lt;/b&gt; (or &lt;b&gt;F1&lt;/b&gt; / Save State menu) to capture. States (.000 / .s96) are saved in &lt;i&gt;Saves/&lt;/i&gt; or &lt;i&gt;~/.snes9x&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Snes9x：&lt;/b&gt;按 &lt;b&gt;Shift+F1&lt;/b&gt;（或 &lt;b&gt;F1&lt;/b&gt; / Save State 選單）擷取。存檔（.000 / .s96）儲存在 &lt;i&gt;Saves/&lt;/i&gt; 或 &lt;i&gt;~/.snes9x&lt;/i&gt;。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Mesen:&lt;/b&gt; Press &lt;b&gt;F1&lt;/b&gt; (or Save State menu) to capture. States (.mst) are saved in &lt;i&gt;SaveStates/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Mesen：&lt;/b&gt;按 &lt;b&gt;F1&lt;/b&gt;（或 Save State 選單）擷取。存檔（.mst）儲存在 &lt;i&gt;SaveStates/&lt;/i&gt;。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;RetroArch:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; (or Quick Menu → Save State) to capture. States are saved in &lt;i&gt;states/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;RetroArch：&lt;/b&gt;按 &lt;b&gt;F2&lt;/b&gt;（或快捷選單 → 儲存狀態）擷取。存檔儲存在 &lt;i&gt;states/&lt;/i&gt;。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;bsnes / ares:&lt;/b&gt; Use the Save State hotkey or menu to save a snapshot into your configured snapshots folder.</source>
+        <translation>&lt;b&gt;bsnes / ares：&lt;/b&gt;使用 Save State 快速鍵或選單將快照儲存到已設定的資料夾。</translation>
+    </message>
+    <message>
+        <source>Launch your emulator, play to the desired scene, and trigger its quick-save / save-state shortcut. BentoPack watches the snapshots folder and the ROM folder for newly created savestates (.000, .s96, .zst, .mst).</source>
+        <translation>啟動模擬器並遊玩至目標場景，觸發快速存檔 / 即時存檔快速鍵。BentoPack 會同時監控快照資料夾與 ROM 資料夾的新存檔（.000、.s96、.zst、.mst）。</translation>
+    </message>
+    <message>
         <source>Sélectionner l&apos;exécutable Snes9x / Mesen / ZSNES</source>
         <translation>選擇 Snes9x / Mesen / ZSNES 執行檔</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Save state with &lt;b&gt;%1&lt;/b&gt; to capture automatically!</source>
+        <translation>🟢 模擬器執行中。按 &lt;b&gt;%1&lt;/b&gt; 存檔即可自動擷取！</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Trigger your emulator&apos;s save-state action to capture automatically!</source>
+        <translation>🟢 模擬器執行中。請在模擬器中執行即時存檔以自動擷取！</translation>
     </message>
     <message>
         <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
@@ -6778,12 +6806,6 @@ Fichier : %4</source>
     <message>
         <source>Émulateur fermé.</source>
         <translation>模擬器已關閉。</translation>
-    </message>
-    <message>
-        <source>🟢 Émulateur en cours d&apos;exécution.
-Dans le jeu, appuyez sur &lt;b&gt;F1&lt;/b&gt; (quick save) pour capturer instantanément !</source>
-        <translation>🟢 模擬器執行中。
-在遊戲中按 &lt;b&gt;F1&lt;/b&gt;（快速存檔）即可立即擷取！</translation>
     </message>
     <message>
         <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes

@@ -6448,10 +6448,6 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
         <translation>🚀 Capture en Direct via Émulateur</translation>
     </message>
     <message>
-        <source>Lancez le jeu dans Snes9x, ZSNES ou Mesen, jouez jusqu&apos;à la scène souhaitée, puis appuyez sur &lt;b&gt;F1&lt;/b&gt; (sauvegarde rapide). BentoPack détecte immédiatement le fichier et charge la VRAM et la CGRAM décompressées !</source>
-        <translation>Lancez le jeu dans Snes9x, ZSNES ou Mesen, jouez jusqu&apos;à la scène souhaitée, puis appuyez sur &lt;b&gt;F1&lt;/b&gt; (sauvegarde rapide). BentoPack détecte immédiatement le fichier et charge la VRAM et la CGRAM décompressées !</translation>
-    </message>
-    <message>
         <source>🚀 Lancer l&apos;Émulateur</source>
         <translation>🚀 Lancer l&apos;Émulateur</translation>
     </message>
@@ -6509,7 +6505,7 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
     </message>
     <message>
         <source>No built-in game presets are bundled. Load a custom .stk or .json preset file below.</source>
-        <translation>Aucun preset de jeu n'est embarqué. Chargez un fichier de preset personnalisé .stk ou .json ci-dessous.</translation>
+        <translation>Aucun preset de jeu n&apos;est embarqué. Chargez un fichier de preset personnalisé .stk ou .json ci-dessous.</translation>
     </message>
     <message>
         <source>📂 Load Custom Preset File (.stk / .json)...</source>
@@ -6766,8 +6762,40 @@ Fichier : %4</source>
 Fichier : %4</translation>
     </message>
     <message>
+        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.zsnes&lt;/i&gt; or next to the ROM.</source>
+        <translation>&lt;b&gt;ZSNES :&lt;/b&gt; Appuyez sur &lt;b&gt;F2&lt;/b&gt; pour sauvegarder (&lt;b&gt;F3&lt;/b&gt; choisit le slot, &lt;b&gt;F4&lt;/b&gt; charge). Les savestates (.zst / .zs1–.zs9) sont enregistrées dans &lt;i&gt;~/.zsnes&lt;/i&gt; ou à côté de la ROM.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Snes9x:&lt;/b&gt; Press &lt;b&gt;Shift+F1&lt;/b&gt; (or &lt;b&gt;F1&lt;/b&gt; / Save State menu) to capture. States (.000 / .s96) are saved in &lt;i&gt;Saves/&lt;/i&gt; or &lt;i&gt;~/.snes9x&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Snes9x :&lt;/b&gt; Appuyez sur &lt;b&gt;Shift+F1&lt;/b&gt; (ou &lt;b&gt;F1&lt;/b&gt; / menu Save State) pour capturer. Les savestates (.000 / .s96) sont dans &lt;i&gt;Saves/&lt;/i&gt; ou &lt;i&gt;~/.snes9x&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Mesen:&lt;/b&gt; Press &lt;b&gt;F1&lt;/b&gt; (or Save State menu) to capture. States (.mst) are saved in &lt;i&gt;SaveStates/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Mesen :&lt;/b&gt; Appuyez sur &lt;b&gt;F1&lt;/b&gt; (ou menu Save State) pour capturer. Les savestates (.mst) sont dans &lt;i&gt;SaveStates/&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;RetroArch:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; (or Quick Menu → Save State) to capture. States are saved in &lt;i&gt;states/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;RetroArch :&lt;/b&gt; Appuyez sur &lt;b&gt;F2&lt;/b&gt; (ou Menu rapide → Sauvegarder l&apos;état) pour capturer. Les savestates sont dans &lt;i&gt;states/&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;bsnes / ares:&lt;/b&gt; Use the Save State hotkey or menu to save a snapshot into your configured snapshots folder.</source>
+        <translation>&lt;b&gt;bsnes / ares :&lt;/b&gt; Utilisez le raccourci ou le menu Save State pour enregistrer une capture dans le dossier configuré.</translation>
+    </message>
+    <message>
+        <source>Launch your emulator, play to the desired scene, and trigger its quick-save / save-state shortcut. BentoPack watches the snapshots folder and the ROM folder for newly created savestates (.000, .s96, .zst, .mst).</source>
+        <translation>Lancez votre émulateur, jouez jusqu&apos;à la scène souhaitée et utilisez son raccourci de sauvegarde rapide / save state. BentoPack surveille le dossier des snapshots et celui de la ROM (.000, .s96, .zst, .mst).</translation>
+    </message>
+    <message>
         <source>Sélectionner l&apos;exécutable Snes9x / Mesen / ZSNES</source>
         <translation>Sélectionner l&apos;exécutable Snes9x / Mesen / ZSNES</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Save state with &lt;b&gt;%1&lt;/b&gt; to capture automatically!</source>
+        <translation>🟢 Émulateur en cours d&apos;exécution. Sauvegardez avec &lt;b&gt;%1&lt;/b&gt; pour capturer automatiquement !</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Trigger your emulator&apos;s save-state action to capture automatically!</source>
+        <translation>🟢 Émulateur en cours d&apos;exécution. Déclenchez la sauvegarde d&apos;état dans votre émulateur pour capturer automatiquement !</translation>
     </message>
     <message>
         <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
@@ -6780,12 +6808,6 @@ Fichier : %4</translation>
     <message>
         <source>Émulateur fermé.</source>
         <translation>Émulateur fermé.</translation>
-    </message>
-    <message>
-        <source>🟢 Émulateur en cours d&apos;exécution.
-Dans le jeu, appuyez sur &lt;b&gt;F1&lt;/b&gt; (quick save) pour capturer instantanément !</source>
-        <translation>🟢 Émulateur en cours d&apos;exécution.
-Dans le jeu, appuyez sur &lt;b&gt;F1&lt;/b&gt; (sauvegarde rapide) pour capturer instantanément !</translation>
     </message>
     <message>
         <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes

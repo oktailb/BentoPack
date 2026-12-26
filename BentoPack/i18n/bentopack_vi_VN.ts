@@ -6446,10 +6446,6 @@ Khởi chạy trình giả lập bên dưới để chụp trực tiếp hoặc 
         <translation>🚀 Chụp trực tiếp qua trình giả lập</translation>
     </message>
     <message>
-        <source>Lancez le jeu dans Snes9x, ZSNES ou Mesen, jouez jusqu&apos;à la scène souhaitée, puis appuyez sur &lt;b&gt;F1&lt;/b&gt; (sauvegarde rapide). BentoPack détecte immédiatement le fichier et charge la VRAM et la CGRAM décompressées !</source>
-        <translation>Chạy trò chơi trong Snes9x, ZSNES hoặc Mesen, chơi đến cảnh mong muốn rồi nhấn &lt;b&gt;F1&lt;/b&gt; (lưu nhanh). BentoPack phát hiện tệp ngay lập tức và tải VRAM cùng CGRAM đã giải nén!</translation>
-    </message>
-    <message>
         <source>🚀 Lancer l&apos;Émulateur</source>
         <translation>🚀 Khởi chạy trình giả lập</translation>
     </message>
@@ -6764,8 +6760,40 @@ Fichier : %4</source>
 Tệp: %4</translation>
     </message>
     <message>
+        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.zsnes&lt;/i&gt; or next to the ROM.</source>
+        <translation>&lt;b&gt;ZSNES:&lt;/b&gt; Nhấn &lt;b&gt;F2&lt;/b&gt; để lưu trạng thái (&lt;b&gt;F3&lt;/b&gt; chọn slot, &lt;b&gt;F4&lt;/b&gt; tải). Tệp (.zst / .zs1–.zs9) được lưu trong &lt;i&gt;~/.zsnes&lt;/i&gt; hoặc cạnh tệp ROM.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Snes9x:&lt;/b&gt; Press &lt;b&gt;Shift+F1&lt;/b&gt; (or &lt;b&gt;F1&lt;/b&gt; / Save State menu) to capture. States (.000 / .s96) are saved in &lt;i&gt;Saves/&lt;/i&gt; or &lt;i&gt;~/.snes9x&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Snes9x:&lt;/b&gt; Nhấn &lt;b&gt;Shift+F1&lt;/b&gt; (hoặc &lt;b&gt;F1&lt;/b&gt; / menu Save State) để chụp. Tệp (.000 / .s96) được lưu trong &lt;i&gt;Saves/&lt;/i&gt; hoặc &lt;i&gt;~/.snes9x&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Mesen:&lt;/b&gt; Press &lt;b&gt;F1&lt;/b&gt; (or Save State menu) to capture. States (.mst) are saved in &lt;i&gt;SaveStates/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Mesen:&lt;/b&gt; Nhấn &lt;b&gt;F1&lt;/b&gt; (hoặc menu Save State) để chụp. Tệp (.mst) được lưu trong &lt;i&gt;SaveStates/&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;RetroArch:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; (or Quick Menu → Save State) to capture. States are saved in &lt;i&gt;states/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;RetroArch:&lt;/b&gt; Nhấn &lt;b&gt;F2&lt;/b&gt; (hoặc Quick Menu → Save State) để chụp. Tệp được lưu trong &lt;i&gt;states/&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;bsnes / ares:&lt;/b&gt; Use the Save State hotkey or menu to save a snapshot into your configured snapshots folder.</source>
+        <translation>&lt;b&gt;bsnes / ares:&lt;/b&gt; Dùng phím tắt hoặc menu Save State để lưu ảnh chụp vào thư mục đã cấu hình.</translation>
+    </message>
+    <message>
+        <source>Launch your emulator, play to the desired scene, and trigger its quick-save / save-state shortcut. BentoPack watches the snapshots folder and the ROM folder for newly created savestates (.000, .s96, .zst, .mst).</source>
+        <translation>Khởi chạy trình giả lập, chơi đến cảnh mong muốn rồi nhấn phím tắt lưu nhanh / save state. BentoPack theo dõi cả thư mục snapshot và thư mục ROM (.000, .s96, .zst, .mst).</translation>
+    </message>
+    <message>
         <source>Sélectionner l&apos;exécutable Snes9x / Mesen / ZSNES</source>
         <translation>Chọn tệp thực thi Snes9x / Mesen / ZSNES</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Save state with &lt;b&gt;%1&lt;/b&gt; to capture automatically!</source>
+        <translation>🟢 Trình giả lập đang chạy. Lưu trạng thái bằng &lt;b&gt;%1&lt;/b&gt; để tự động chụp!</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Trigger your emulator&apos;s save-state action to capture automatically!</source>
+        <translation>🟢 Trình giả lập đang chạy. Hãy thực hiện lưu trạng thái trong trình giả lập để tự động chụp!</translation>
     </message>
     <message>
         <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
@@ -6778,12 +6806,6 @@ Tệp: %4</translation>
     <message>
         <source>Émulateur fermé.</source>
         <translation>Trình giả lập đã đóng.</translation>
-    </message>
-    <message>
-        <source>🟢 Émulateur en cours d&apos;exécution.
-Dans le jeu, appuyez sur &lt;b&gt;F1&lt;/b&gt; (quick save) pour capturer instantanément !</source>
-        <translation>🟢 Trình giả lập đang chạy.
-Trong trò chơi, nhấn &lt;b&gt;F1&lt;/b&gt; (lưu nhanh) để chụp ngay lập tức!</translation>
     </message>
     <message>
         <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes

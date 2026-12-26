@@ -6446,10 +6446,6 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
         <translation>🚀 จับภาพสดผ่านอีมูเลเตอร์</translation>
     </message>
     <message>
-        <source>Lancez le jeu dans Snes9x, ZSNES ou Mesen, jouez jusqu&apos;à la scène souhaitée, puis appuyez sur &lt;b&gt;F1&lt;/b&gt; (sauvegarde rapide). BentoPack détecte immédiatement le fichier et charge la VRAM et la CGRAM décompressées !</source>
-        <translation>เปิดเกมใน Snes9x, ZSNES หรือ Mesen เล่นไปยังฉากที่ต้องการ แล้วกด &lt;b&gt;F1&lt;/b&gt; (เซฟด่วน) BentoPack จะตรวจจับไฟล์ทันทีและโหลด VRAM กับ CGRAM ที่คลายบีบอัดแล้ว!</translation>
-    </message>
-    <message>
         <source>🚀 Lancer l&apos;Émulateur</source>
         <translation>🚀 เปิดอีมูเลเตอร์</translation>
     </message>
@@ -6764,8 +6760,40 @@ Fichier : %4</source>
 ไฟล์: %4</translation>
     </message>
     <message>
+        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.zsnes&lt;/i&gt; or next to the ROM.</source>
+        <translation>&lt;b&gt;ZSNES:&lt;/b&gt; กด &lt;b&gt;F2&lt;/b&gt; เพื่อเซฟสเตต (&lt;b&gt;F3&lt;/b&gt; เลือกสล็อต, &lt;b&gt;F4&lt;/b&gt; โหลด) ไฟล์ (.zst / .zs1–.zs9) จะถูกบันทึกใน &lt;i&gt;~/.zsnes&lt;/i&gt; หรือข้างไฟล์ ROM</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Snes9x:&lt;/b&gt; Press &lt;b&gt;Shift+F1&lt;/b&gt; (or &lt;b&gt;F1&lt;/b&gt; / Save State menu) to capture. States (.000 / .s96) are saved in &lt;i&gt;Saves/&lt;/i&gt; or &lt;i&gt;~/.snes9x&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Snes9x:&lt;/b&gt; กด &lt;b&gt;Shift+F1&lt;/b&gt; (หรือ &lt;b&gt;F1&lt;/b&gt; / เมนู Save State) เพื่อจับภาพ ไฟล์ (.000 / .s96) จะถูกบันทึกใน &lt;i&gt;Saves/&lt;/i&gt; หรือ &lt;i&gt;~/.snes9x&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Mesen:&lt;/b&gt; Press &lt;b&gt;F1&lt;/b&gt; (or Save State menu) to capture. States (.mst) are saved in &lt;i&gt;SaveStates/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Mesen:&lt;/b&gt; กด &lt;b&gt;F1&lt;/b&gt; (หรือเมนู Save State) เพื่อจับภาพ ไฟล์ (.mst) จะถูกบันทึกใน &lt;i&gt;SaveStates/&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;RetroArch:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; (or Quick Menu → Save State) to capture. States are saved in &lt;i&gt;states/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;RetroArch:&lt;/b&gt; กด &lt;b&gt;F2&lt;/b&gt; (หรือ Quick Menu → Save State) เพื่อจับภาพ ไฟล์จะถูกบันทึกใน &lt;i&gt;states/&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;bsnes / ares:&lt;/b&gt; Use the Save State hotkey or menu to save a snapshot into your configured snapshots folder.</source>
+        <translation>&lt;b&gt;bsnes / ares:&lt;/b&gt; ใช้ปุ่มลัดหรือเมนู Save State เพื่อบันทึกสแนปชอตลงในโฟลเดอร์ที่ตั้งค่าไว้</translation>
+    </message>
+    <message>
+        <source>Launch your emulator, play to the desired scene, and trigger its quick-save / save-state shortcut. BentoPack watches the snapshots folder and the ROM folder for newly created savestates (.000, .s96, .zst, .mst).</source>
+        <translation>เปิดอีมูเลเตอร์ เล่นไปยังฉากที่ต้องการ แล้วกดปุ่มเซฟด่วน / save state BentoPack จะตรวจสอบทั้งโฟลเดอร์สแนปชอตและโฟลเดอร์ ROM (.000, .s96, .zst, .mst)</translation>
+    </message>
+    <message>
         <source>Sélectionner l&apos;exécutable Snes9x / Mesen / ZSNES</source>
         <translation>เลือกไฟล์โปรแกรม Snes9x / Mesen / ZSNES</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Save state with &lt;b&gt;%1&lt;/b&gt; to capture automatically!</source>
+        <translation>🟢 อีมูเลเตอร์กำลังทำงาน เซฟสเตตด้วย &lt;b&gt;%1&lt;/b&gt; เพื่อจับภาพอัตโนมัติ!</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Trigger your emulator&apos;s save-state action to capture automatically!</source>
+        <translation>🟢 อีมูเลเตอร์กำลังทำงาน สั่งบันทึกสเตตในอีมูเลเตอร์เพื่อจับภาพอัตโนมัติ!</translation>
     </message>
     <message>
         <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
@@ -6778,12 +6806,6 @@ Fichier : %4</source>
     <message>
         <source>Émulateur fermé.</source>
         <translation>ปิดอีมูเลเตอร์แล้ว</translation>
-    </message>
-    <message>
-        <source>🟢 Émulateur en cours d&apos;exécution.
-Dans le jeu, appuyez sur &lt;b&gt;F1&lt;/b&gt; (quick save) pour capturer instantanément !</source>
-        <translation>🟢 อีมูเลเตอร์กำลังทำงาน
-ในเกม ให้กด &lt;b&gt;F1&lt;/b&gt; (เซฟด่วน) เพื่อจับภาพทันที!</translation>
     </message>
     <message>
         <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes

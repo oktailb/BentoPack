@@ -6446,10 +6446,6 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
         <translation>🚀 エミュレーター経由でライブキャプチャ</translation>
     </message>
     <message>
-        <source>Lancez le jeu dans Snes9x, ZSNES ou Mesen, jouez jusqu&apos;à la scène souhaitée, puis appuyez sur &lt;b&gt;F1&lt;/b&gt; (sauvegarde rapide). BentoPack détecte immédiatement le fichier et charge la VRAM et la CGRAM décompressées !</source>
-        <translation>Snes9x、ZSNES、Mesenでゲームを起動し、目的のシーンで&lt;b&gt;F1&lt;/b&gt;（クイックセーブ）を押してください。BentoPackが即座にファイルを検出し、展開済みのVRAMとCGRAMを読み込みます！</translation>
-    </message>
-    <message>
         <source>🚀 Lancer l&apos;Émulateur</source>
         <translation>🚀 エミュレーターを起動</translation>
     </message>
@@ -6764,8 +6760,40 @@ Fichier : %4</source>
 ファイル: %4</translation>
     </message>
     <message>
+        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.zsnes&lt;/i&gt; or next to the ROM.</source>
+        <translation>&lt;b&gt;ZSNES:&lt;/b&gt; &lt;b&gt;F2&lt;/b&gt;でステートセーブ（&lt;b&gt;F3&lt;/b&gt;でスロット選択、&lt;b&gt;F4&lt;/b&gt;でロード）。ステート（.zst / .zs1–.zs9）は&lt;i&gt;~/.zsnes&lt;/i&gt;またはROMと同じフォルダに保存されます。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Snes9x:&lt;/b&gt; Press &lt;b&gt;Shift+F1&lt;/b&gt; (or &lt;b&gt;F1&lt;/b&gt; / Save State menu) to capture. States (.000 / .s96) are saved in &lt;i&gt;Saves/&lt;/i&gt; or &lt;i&gt;~/.snes9x&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Snes9x:&lt;/b&gt; &lt;b&gt;Shift+F1&lt;/b&gt;（または&lt;b&gt;F1&lt;/b&gt; / Save Stateメニュー）でキャプチャ。ステート（.000 / .s96）は&lt;i&gt;Saves/&lt;/i&gt;または&lt;i&gt;~/.snes9x&lt;/i&gt;に保存されます。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Mesen:&lt;/b&gt; Press &lt;b&gt;F1&lt;/b&gt; (or Save State menu) to capture. States (.mst) are saved in &lt;i&gt;SaveStates/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Mesen:&lt;/b&gt; &lt;b&gt;F1&lt;/b&gt;（またはSave Stateメニュー）でキャプチャ。ステート（.mst）は&lt;i&gt;SaveStates/&lt;/i&gt;に保存されます。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;RetroArch:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; (or Quick Menu → Save State) to capture. States are saved in &lt;i&gt;states/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;RetroArch:&lt;/b&gt; &lt;b&gt;F2&lt;/b&gt;（またはクイックメニュー → ステートセーブ）でキャプチャ。ステートは&lt;i&gt;states/&lt;/i&gt;に保存されます。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;bsnes / ares:&lt;/b&gt; Use the Save State hotkey or menu to save a snapshot into your configured snapshots folder.</source>
+        <translation>&lt;b&gt;bsnes / ares:&lt;/b&gt; Save Stateのショートカットまたはメニューから、設定済みのスナップショットフォルダに保存してください。</translation>
+    </message>
+    <message>
+        <source>Launch your emulator, play to the desired scene, and trigger its quick-save / save-state shortcut. BentoPack watches the snapshots folder and the ROM folder for newly created savestates (.000, .s96, .zst, .mst).</source>
+        <translation>エミュレーターを起動して目的のシーンまで進み、クイックセーブ / ステートセーブを実行してください。BentoPackはスナップショットフォルダとROMフォルダの新規ステート（.000, .s96, .zst, .mst）を監視します。</translation>
+    </message>
+    <message>
         <source>Sélectionner l&apos;exécutable Snes9x / Mesen / ZSNES</source>
         <translation>Snes9x / Mesen / ZSNES 実行ファイルを選択</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Save state with &lt;b&gt;%1&lt;/b&gt; to capture automatically!</source>
+        <translation>🟢 エミュレーター実行中。&lt;b&gt;%1&lt;/b&gt;でステートセーブすると自動的にキャプチャされます！</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Trigger your emulator&apos;s save-state action to capture automatically!</source>
+        <translation>🟢 エミュレーター実行中。エミュレーターのステートセーブを実行すると自動的にキャプチャされます！</translation>
     </message>
     <message>
         <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
@@ -6778,12 +6806,6 @@ Fichier : %4</source>
     <message>
         <source>Émulateur fermé.</source>
         <translation>エミュレーター終了。</translation>
-    </message>
-    <message>
-        <source>🟢 Émulateur en cours d&apos;exécution.
-Dans le jeu, appuyez sur &lt;b&gt;F1&lt;/b&gt; (quick save) pour capturer instantanément !</source>
-        <translation>🟢 エミュレーター実行中。
-ゲーム内で&lt;b&gt;F1&lt;/b&gt;（クイックセーブ）を押すと即座にキャプチャされます！</translation>
     </message>
     <message>
         <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes

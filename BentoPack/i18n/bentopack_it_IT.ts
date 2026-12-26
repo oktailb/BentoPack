@@ -6448,10 +6448,6 @@ Avvia l&apos;emulatore qui sotto per acquisire dal vivo oppure carica uno snapsh
         <translation>🚀 Acquisizione dal vivo tramite emulatore</translation>
     </message>
     <message>
-        <source>Lancez le jeu dans Snes9x, ZSNES ou Mesen, jouez jusqu&apos;à la scène souhaitée, puis appuyez sur &lt;b&gt;F1&lt;/b&gt; (sauvegarde rapide). BentoPack détecte immédiatement le fichier et charge la VRAM et la CGRAM décompressées !</source>
-        <translation>Avvia il gioco in Snes9x, ZSNES o Mesen, raggiungi la scena desiderata e premi &lt;b&gt;F1&lt;/b&gt; (salvataggio rapido). BentoPack rileva subito il file e carica VRAM e CGRAM decompresse!</translation>
-    </message>
-    <message>
         <source>🚀 Lancer l&apos;Émulateur</source>
         <translation>🚀 Avvia emulatore</translation>
     </message>
@@ -6497,7 +6493,7 @@ Avvia l&apos;emulatore qui sotto per acquisire dal vivo oppure carica uno snapsh
     </message>
     <message>
         <source>Experimental (uncompressed/raw tiles only). Most commercial games use custom compression; use Savestate / VRAM capture for reliable results.</source>
-        <translation>Sperimentale (solo tile non compressi/grezzi). La maggior parte dei giochi commerciali usa una compressione personalizzata; usa l'acquisizione Savestate / VRAM per risultati affidabili.</translation>
+        <translation>Sperimentale (solo tile non compressi/grezzi). La maggior parte dei giochi commerciali usa una compressione personalizzata; usa l&apos;acquisizione Savestate / VRAM per risultati affidabili.</translation>
     </message>
     <message>
         <source>🔍 Raw Scan (Exp. %1)</source>
@@ -6766,8 +6762,40 @@ Fichier : %4</source>
 File: %4</translation>
     </message>
     <message>
+        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.zsnes&lt;/i&gt; or next to the ROM.</source>
+        <translation>&lt;b&gt;ZSNES:&lt;/b&gt; Premi &lt;b&gt;F2&lt;/b&gt; per salvare lo stato (&lt;b&gt;F3&lt;/b&gt; seleziona lo slot, &lt;b&gt;F4&lt;/b&gt; carica). Gli stati (.zst / .zs1–.zs9) sono salvati in &lt;i&gt;~/.zsnes&lt;/i&gt; o accanto alla ROM.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Snes9x:&lt;/b&gt; Press &lt;b&gt;Shift+F1&lt;/b&gt; (or &lt;b&gt;F1&lt;/b&gt; / Save State menu) to capture. States (.000 / .s96) are saved in &lt;i&gt;Saves/&lt;/i&gt; or &lt;i&gt;~/.snes9x&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Snes9x:&lt;/b&gt; Premi &lt;b&gt;Shift+F1&lt;/b&gt; (o &lt;b&gt;F1&lt;/b&gt; / menu Save State) per acquisire. Gli stati (.000 / .s96) sono salvati in &lt;i&gt;Saves/&lt;/i&gt; o &lt;i&gt;~/.snes9x&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Mesen:&lt;/b&gt; Press &lt;b&gt;F1&lt;/b&gt; (or Save State menu) to capture. States (.mst) are saved in &lt;i&gt;SaveStates/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Mesen:&lt;/b&gt; Premi &lt;b&gt;F1&lt;/b&gt; (o menu Save State) per acquisire. Gli stati (.mst) sono salvati in &lt;i&gt;SaveStates/&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;RetroArch:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; (or Quick Menu → Save State) to capture. States are saved in &lt;i&gt;states/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;RetroArch:&lt;/b&gt; Premi &lt;b&gt;F2&lt;/b&gt; (o Menu rapido → Salva stato) per acquisire. Gli stati sono salvati in &lt;i&gt;states/&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;bsnes / ares:&lt;/b&gt; Use the Save State hotkey or menu to save a snapshot into your configured snapshots folder.</source>
+        <translation>&lt;b&gt;bsnes / ares:&lt;/b&gt; Usa la scorciatoia o il menu Save State per salvare uno snapshot nella cartella configurata.</translation>
+    </message>
+    <message>
+        <source>Launch your emulator, play to the desired scene, and trigger its quick-save / save-state shortcut. BentoPack watches the snapshots folder and the ROM folder for newly created savestates (.000, .s96, .zst, .mst).</source>
+        <translation>Avvia il tuo emulatore, raggiungi la scena desiderata e usa la scorciatoia di salvataggio rapido / save state. BentoPack monitora la cartella snapshot e quella della ROM per i nuovi savestate (.000, .s96, .zst, .mst).</translation>
+    </message>
+    <message>
         <source>Sélectionner l&apos;exécutable Snes9x / Mesen / ZSNES</source>
         <translation>Seleziona eseguibile Snes9x / Mesen / ZSNES</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Save state with &lt;b&gt;%1&lt;/b&gt; to capture automatically!</source>
+        <translation>🟢 Emulatore in esecuzione. Salva lo stato con &lt;b&gt;%1&lt;/b&gt; per acquisire automaticamente!</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Trigger your emulator&apos;s save-state action to capture automatically!</source>
+        <translation>🟢 Emulatore in esecuzione. Attiva il salvataggio di stato nel tuo emulatore per acquisire automaticamente!</translation>
     </message>
     <message>
         <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
@@ -6780,12 +6808,6 @@ File: %4</translation>
     <message>
         <source>Émulateur fermé.</source>
         <translation>Emulatore chiuso.</translation>
-    </message>
-    <message>
-        <source>🟢 Émulateur en cours d&apos;exécution.
-Dans le jeu, appuyez sur &lt;b&gt;F1&lt;/b&gt; (quick save) pour capturer instantanément !</source>
-        <translation>🟢 Emulatore in esecuzione.
-Nel gioco, premi &lt;b&gt;F1&lt;/b&gt; (salvataggio rapido) per acquisire subito!</translation>
     </message>
     <message>
         <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes

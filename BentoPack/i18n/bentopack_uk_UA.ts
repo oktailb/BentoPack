@@ -6450,10 +6450,6 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
         <translation>🚀 Захоплення наживо через емулятор</translation>
     </message>
     <message>
-        <source>Lancez le jeu dans Snes9x, ZSNES ou Mesen, jouez jusqu&apos;à la scène souhaitée, puis appuyez sur &lt;b&gt;F1&lt;/b&gt; (sauvegarde rapide). BentoPack détecte immédiatement le fichier et charge la VRAM et la CGRAM décompressées !</source>
-        <translation>Запустіть гру в Snes9x, ZSNES або Mesen, дійдіть до потрібної сцени та натисніть &lt;b&gt;F1&lt;/b&gt; (швидке збереження). BentoPack миттєво виявить файл і завантажить розпаковані VRAM та CGRAM!</translation>
-    </message>
-    <message>
         <source>🚀 Lancer l&apos;Émulateur</source>
         <translation>🚀 Запустити емулятор</translation>
     </message>
@@ -6768,8 +6764,40 @@ Fichier : %4</source>
 Файл: %4</translation>
     </message>
     <message>
+        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.zsnes&lt;/i&gt; or next to the ROM.</source>
+        <translation>&lt;b&gt;ZSNES:&lt;/b&gt; Натисніть &lt;b&gt;F2&lt;/b&gt; для збереження стану (&lt;b&gt;F3&lt;/b&gt; — слот, &lt;b&gt;F4&lt;/b&gt; — завантаження). Файли (.zst / .zs1–.zs9) зберігаються в &lt;i&gt;~/.zsnes&lt;/i&gt; або поруч із ROM.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Snes9x:&lt;/b&gt; Press &lt;b&gt;Shift+F1&lt;/b&gt; (or &lt;b&gt;F1&lt;/b&gt; / Save State menu) to capture. States (.000 / .s96) are saved in &lt;i&gt;Saves/&lt;/i&gt; or &lt;i&gt;~/.snes9x&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Snes9x:&lt;/b&gt; Натисніть &lt;b&gt;Shift+F1&lt;/b&gt; (або &lt;b&gt;F1&lt;/b&gt; / меню Save State) для захоплення. Файли (.000 / .s96) зберігаються в &lt;i&gt;Saves/&lt;/i&gt; або &lt;i&gt;~/.snes9x&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Mesen:&lt;/b&gt; Press &lt;b&gt;F1&lt;/b&gt; (or Save State menu) to capture. States (.mst) are saved in &lt;i&gt;SaveStates/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;Mesen:&lt;/b&gt; Натисніть &lt;b&gt;F1&lt;/b&gt; (або меню Save State) для захоплення. Файли (.mst) зберігаються в &lt;i&gt;SaveStates/&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;RetroArch:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; (or Quick Menu → Save State) to capture. States are saved in &lt;i&gt;states/&lt;/i&gt;.</source>
+        <translation>&lt;b&gt;RetroArch:&lt;/b&gt; Натисніть &lt;b&gt;F2&lt;/b&gt; (або Швидке меню → Зберегти стан) для захоплення. Файли зберігаються в &lt;i&gt;states/&lt;/i&gt;.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;bsnes / ares:&lt;/b&gt; Use the Save State hotkey or menu to save a snapshot into your configured snapshots folder.</source>
+        <translation>&lt;b&gt;bsnes / ares:&lt;/b&gt; Використовуйте гарячу клавішу або меню Save State для збереження знімка в налаштовану теку.</translation>
+    </message>
+    <message>
+        <source>Launch your emulator, play to the desired scene, and trigger its quick-save / save-state shortcut. BentoPack watches the snapshots folder and the ROM folder for newly created savestates (.000, .s96, .zst, .mst).</source>
+        <translation>Запустіть емулятор, дійдіть до потрібної сцени та скористайтеся швидким збереженням / save state. BentoPack відстежує теку знімків і теку з ROM (.000, .s96, .zst, .mst).</translation>
+    </message>
+    <message>
         <source>Sélectionner l&apos;exécutable Snes9x / Mesen / ZSNES</source>
         <translation>Виберіть виконуваний файл Snes9x / Mesen / ZSNES</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Save state with &lt;b&gt;%1&lt;/b&gt; to capture automatically!</source>
+        <translation>🟢 Емулятор працює. Збережіть стан клавішею &lt;b&gt;%1&lt;/b&gt; для автозахоплення!</translation>
+    </message>
+    <message>
+        <source>🟢 Emulator running. Trigger your emulator&apos;s save-state action to capture automatically!</source>
+        <translation>🟢 Емулятор працює. Виконайте збереження стану в емуляторі для автозахоплення!</translation>
     </message>
     <message>
         <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
@@ -6782,12 +6810,6 @@ Fichier : %4</source>
     <message>
         <source>Émulateur fermé.</source>
         <translation>Емулятор закрито.</translation>
-    </message>
-    <message>
-        <source>🟢 Émulateur en cours d&apos;exécution.
-Dans le jeu, appuyez sur &lt;b&gt;F1&lt;/b&gt; (quick save) pour capturer instantanément !</source>
-        <translation>🟢 Емулятор працює.
-У грі натисніть &lt;b&gt;F1&lt;/b&gt; (швидке збереження) для миттєвого захоплення!</translation>
     </message>
     <message>
         <source>🎮 &lt;b&gt;%1&lt;/b&gt; | VRAM: %2 KB | CGRAM: %3 Palettes
