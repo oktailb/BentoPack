@@ -218,10 +218,10 @@ void SnesDialog::setupUi()
     auto *heuristicLayout = new QVBoxLayout(tabHeuristic);
 
     m_banksSummaryLabel = new QLabel(
-        tr("Automated entropy analysis, 4bpp bitplane correlation & compression signatures (Nintendo LC-LZ2, LZSS, RLE):"),
+        tr("Experimental (uncompressed/raw tiles only). Most commercial games use custom compression; use Savestate / VRAM capture for reliable results."),
         tabHeuristic);
     m_banksSummaryLabel->setWordWrap(true);
-    m_banksSummaryLabel->setStyleSheet(QStringLiteral("color: #aaa; font-size: 11px;"));
+    m_banksSummaryLabel->setStyleSheet(QStringLiteral("color: #ffb74d; font-size: 11px;"));
     heuristicLayout->addWidget(m_banksSummaryLabel);
 
     m_banksList = new QListWidget(tabHeuristic);
@@ -246,7 +246,7 @@ void SnesDialog::setupUi()
     }
     connect(m_banksList, &QListWidget::itemClicked, this, &SnesDialog::onBankSelected);
     heuristicLayout->addWidget(m_banksList);
-    m_tabWidget->addTab(tabHeuristic, tr("🔍 Heuristiques (%1)").arg(m_detectedBanks.size()));
+    m_tabWidget->addTab(tabHeuristic, tr("🔍 Raw Scan (Exp. %1)").arg(m_detectedBanks.size()));
 
     // Tab 3: ROM Cartridge Manual
     auto *tabRom = new QWidget(m_tabWidget);
@@ -290,21 +290,25 @@ void SnesDialog::setupUi()
     romLayout->addStretch();
     m_tabWidget->addTab(tabRom, tr("💾 ROM Manuel"));
 
-    // Tab 4: Presets
+    // Tab 4: External Presets
     auto *tabPresets = new QWidget(m_tabWidget);
     auto *presetLayout = new QVBoxLayout(tabPresets);
 
-    presetLayout->addWidget(new QLabel(tr("Select Classic Game Preset:"), tabPresets));
+    presetLayout->addWidget(new QLabel(tr("External Preset File (.stk / .json):"), tabPresets));
     m_presetCombo = new QComboBox(tabPresets);
     for (const auto &p : m_presets) {
         m_presetCombo->addItem(QStringLiteral("%1 - %2").arg(p.gameName, p.title));
     }
+    m_presetCombo->setEnabled(!m_presets.isEmpty());
     connect(m_presetCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &SnesDialog::onPresetSelected);
     presetLayout->addWidget(m_presetCombo);
 
     m_presetDescLabel = new QLabel(tabPresets);
     m_presetDescLabel->setWordWrap(true);
     m_presetDescLabel->setStyleSheet(QStringLiteral("color: #888; font-style: italic;"));
+    if (m_presets.isEmpty()) {
+        m_presetDescLabel->setText(tr("No built-in game presets are bundled. Load a custom .stk or .json preset file below."));
+    }
     presetLayout->addWidget(m_presetDescLabel);
 
     auto *loadPresetBtn = new QPushButton(tr("📂 Load Custom Preset File (.stk / .json)..."), tabPresets);
@@ -313,14 +317,8 @@ void SnesDialog::setupUi()
     presetLayout->addStretch();
     m_tabWidget->addTab(tabPresets, tr("⭐ Presets"));
 
-    // Initial Tab Selection
-    if (m_isSavestate) {
-        m_tabWidget->setCurrentIndex(0);
-    } else if (!m_detectedBanks.isEmpty()) {
-        m_tabWidget->setCurrentIndex(1); // Heuristic tab first!
-    } else {
-        m_tabWidget->setCurrentIndex(2);
-    }
+    // Always default to Savestate / VRAM tab (deterministic and compression-independent)
+    m_tabWidget->setCurrentIndex(0);
     connect(m_tabWidget, &QTabWidget::currentChanged, this, &SnesDialog::onSourceChanged);
     leftLayout->addWidget(m_tabWidget);
 
@@ -698,6 +696,7 @@ void SnesDialog::onLoadPresetClicked()
     SnesPreset p = SnesPresetManager::loadFromFile(path);
     if (p.isValid()) {
         m_presets.append(p);
+        m_presetCombo->setEnabled(true);
         m_presetCombo->addItem(QStringLiteral("%1 - %2").arg(p.gameName, p.title));
         m_presetCombo->setCurrentIndex(m_presetCombo->count() - 1);
     } else {
