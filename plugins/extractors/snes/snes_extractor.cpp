@@ -162,58 +162,20 @@ bool SnesExtractor::read(const QString &filePath, SpriteDocument &outDoc, Extrac
             TilePattern::Sprite16x16_2x2
         );
     } else {
-        // Check presets first
+        // Default raw 4bpp tile decoding (savestates/VRAM dumps should be preferred for compressed games)
         bool hasHeader = SnesAddress::hasCopierHeader(data.size());
-        bool isHi = SnesAddress::detectHiRom(data, hasHeader);
-        QString title = SnesAddress::readInternalRomTitle(data, hasHeader, isHi);
-
-        QList<SnesPreset> presets = SnesPresetManager::builtInPresets();
-        SnesPreset matchedPreset;
-        for (const auto &p : presets) {
-            if (!title.isEmpty() && (title.contains(p.gameName, Qt::CaseInsensitive) || p.gameName.contains(title, Qt::CaseInsensitive))) {
-                matchedPreset = p;
-                break;
-            }
-        }
-
-        if (matchedPreset.isValid()) {
-            QVector<QRgb> pal;
-            if (matchedPreset.paletteOffset >= 0 && matchedPreset.paletteOffset + 32 <= data.size()) {
-                pal.resize(16);
-                const uchar *pRaw = reinterpret_cast<const uchar*>(data.constData()) + matchedPreset.paletteOffset;
-                for (int i = 0; i < 16; ++i) {
-                    quint16 w = qFromLittleEndian<quint16>(pRaw + (i * 2));
-                    pal[i] = SnesSavestateData::bgr555ToRgb(w, (i == 0) ? 0 : 255);
-                }
-            } else {
-                pal = RetroTileDecoder::defaultPreviewPalette(RetroFormat::Snes4bpp);
-            }
-            QByteArray slice = data.mid(matchedPreset.tileOffset, matchedPreset.tileLength);
-            atlas = RetroTileDecoder::decodeTileSheet(
-                reinterpret_cast<const uchar*>(slice.constData()),
-                slice.size(),
-                RetroFormat::Snes4bpp,
-                matchedPreset.tilesPerRow,
-                4096,
-                pal,
-                true,
-                matchedPreset.pattern
-            );
-        } else {
-            // Default probe decoding
-            QVector<QRgb> pal = RetroTileDecoder::defaultPreviewPalette(RetroFormat::Snes4bpp);
-            int off = hasHeader ? 512 : 0;
-            atlas = RetroTileDecoder::decodeTileSheet(
-                reinterpret_cast<const uchar*>(data.constData()) + off,
-                data.size() - off,
-                RetroFormat::Snes4bpp,
-                16,
-                2048,
-                pal,
-                true,
-                TilePattern::Linear
-            );
-        }
+        QVector<QRgb> pal = RetroTileDecoder::defaultPreviewPalette(RetroFormat::Snes4bpp);
+        int off = hasHeader ? 512 : 0;
+        atlas = RetroTileDecoder::decodeTileSheet(
+            reinterpret_cast<const uchar*>(data.constData()) + off,
+            data.size() - off,
+            RetroFormat::Snes4bpp,
+            16,
+            2048,
+            pal,
+            true,
+            TilePattern::Linear
+        );
     }
 
     QList<SpriteBox> detected;

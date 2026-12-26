@@ -43,7 +43,8 @@ class SnesPresetManager
 {
 public:
     /**
-     * @brief Returns a curated collection of built-in presets for classic SNES masterpieces.
+     * @brief Returns built-in presets (empty by default; no commercial game ROM offsets are bundled).
+     * Users can load external custom .stk or .json preset files via loadFromFile()/loadFromDirectory().
      */
     static QList<SnesPreset> builtInPresets();
 

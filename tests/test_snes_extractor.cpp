@@ -157,23 +157,9 @@ void TestSnesExtractor::testSnes9xSnapshotParsing()
 
 void TestSnesExtractor::testBuiltInPresets()
 {
+    // No commercial game ROM offsets are bundled; users load external .stk / .json presets.
     QList<SnesPreset> presets = SnesPresetManager::builtInPresets();
-    QVERIFY(presets.size() >= 7);
-
-    // Verify Zelda Link preset
-    bool foundZelda = false;
-    for (const auto &p : presets) {
-        if (p.gameName.contains(QStringLiteral("Zelda"), Qt::CaseInsensitive)) {
-            foundZelda = true;
-            QCOMPARE(p.tileOffset, 0x080000);
-            QCOMPARE(p.tileLength, 28672);
-            QCOMPARE(p.bpp, 4);
-            QCOMPARE(p.tilesPerRow, 16);
-            QCOMPARE(p.paletteOffset, 0x0DD308);
-            break;
-        }
-    }
-    QVERIFY(foundZelda);
+    QVERIFY(presets.isEmpty());
 }
 
 void TestSnesExtractor::testPresetSerialization()
