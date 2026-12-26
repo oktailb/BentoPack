@@ -17,7 +17,7 @@ The entire project (UI, CLI, core engine, plugins, filters, and engine exporters
 
 ## Key Features
 
-* **Intelligent Extraction & Codec Plugins (15 extractors):** In addition to the formats below, BentoPack includes plugins for **LibGDX / Spine**, **Cocos2d `.plist`**, **Amiga IFF / ILBM**, **ZSoft PCX**, **PICO-8 (`.p8`)**, **Universal Retro Tile / ROM Ripper**, **SNES Ripper & Savestate Loader**, and **C / ASM Homebrew Exporter**.
+* **Intelligent Extraction & Codec Plugins (15 extractors):** In addition to the formats below, BentoPack includes plugins for **LibGDX / Spine**, **Cocos2d `.plist`**, **Amiga IFF / ILBM**, **ZSoft PCX**, **PICO-8 (`.p8`)**, **Retro Tile & Homebrew VRAM Explorer**, **SNES Savestate / VRAM Loader** (external `.stk`/`.json` presets; raw ROM scan marked experimental), and **C / ASM Homebrew Exporter**.
 * **Native Aseprite (`.ase` / `.aseprite`) File Extraction:** Direct extraction of multi-layer, cel, frame, and animation tag definitions without requiring Aseprite installed. Automatically preserves blend modes and opacity.
 * **Animated GIF Decompilation:** Instant extraction of multi-frame animated GIFs into ordered frame sequences.
 * **Smart Sprite Sheet Slicing:** Automatic sprite detection and extraction with configurable alpha and color tolerance ($O(N)$ spatial grid).
