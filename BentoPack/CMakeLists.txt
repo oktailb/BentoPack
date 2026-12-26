@@ -294,16 +294,12 @@ qt_add_translations(BentoPackCore
 set_source_files_properties(${CMAKE_SOURCE_DIR}/LICENSE PROPERTIES
     QT_RESOURCE_ALIAS "LICENSE"
 )
-set_source_files_properties(res/pricing.json PROPERTIES
-    QT_RESOURCE_ALIAS "pricing.json"
-)
 
 qt6_add_resources(BentoPackCore "text"
     PREFIX "text"
     FILES
     ${CMAKE_SOURCE_DIR}/LICENSE
     about.txt
-    res/pricing.json
 )
 
 target_include_directories(BentoPackCore PUBLIC

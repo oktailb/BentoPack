@@ -19,7 +19,6 @@
 #include "widgets/settingsdialog.h"
 #include "extractor/extractorregistry.h"
 #include "filters/filterregistry.h"
-#include "localizationmanager.h"
 
 #include <QApplication>
 #include <QFile>
@@ -27,9 +26,6 @@
 #include <QDateTime>
 #include <QScreen>
 #include <QGuiApplication>
-#include <QJsonDocument>
-#include <QJsonObject>
-#include <QJsonArray>
 #include <QFrame>
 #include <QEvent>
 
@@ -38,7 +34,6 @@ AboutDialog::AboutDialog(QWidget *parent)
 {
   setupUI();
   loadApplicationInfo();
-  loadPricing();
   loadPluginsInfo();
   loadCredits();
   loadLicense();
@@ -66,10 +61,9 @@ void AboutDialog::changeEvent(QEvent *event)
             return s;
         };
         tabWidget->setTabText(0, sanitizeTabTitle(tr("KEY_DIALOG_ABOUT_TITLE")));
-        tabWidget->setTabText(1, sanitizeTabTitle(tr("KEY_DIALOG_ABOUT_PRICING")));
-        tabWidget->setTabText(2, sanitizeTabTitle(tr("KEY_DIALOG_ABOUT_PLUGINS")));
-        tabWidget->setTabText(3, sanitizeTabTitle(tr("KEY_DIALOG_ABOUT_CREDITS")));
-        tabWidget->setTabText(4, sanitizeTabTitle(tr("KEY_DIALOG_LICENCE_TITLE")));
+        tabWidget->setTabText(1, sanitizeTabTitle(tr("KEY_DIALOG_ABOUT_PLUGINS")));
+        tabWidget->setTabText(2, sanitizeTabTitle(tr("KEY_DIALOG_ABOUT_CREDITS")));
+        tabWidget->setTabText(3, sanitizeTabTitle(tr("KEY_DIALOG_LICENCE_TITLE")));
         settingsButton->setText(tr("KEY_ACTION_SETTINGS"));
         closeButton->setText(tr("KEY_DIALOG_ABOUT_CLOSE"));
 
@@ -79,7 +73,6 @@ void AboutDialog::changeEvent(QEvent *event)
         }
 
         loadApplicationInfo();
-        loadPricing();
         loadPluginsInfo();
         loadCredits();
         loadLicense();
@@ -235,7 +228,6 @@ void AboutDialog::setupUI()
   };
 
   setupEditor(aboutText, sanitizeTabTitle(tr("KEY_DIALOG_ABOUT_TITLE")));
-  setupEditor(pricingText, sanitizeTabTitle(tr("KEY_DIALOG_ABOUT_PRICING")));
   setupEditor(pluginsText, sanitizeTabTitle(tr("KEY_DIALOG_ABOUT_PLUGINS")));
   setupEditor(creditsText, sanitizeTabTitle(tr("KEY_DIALOG_ABOUT_CREDITS")));
   setupEditor(licenseText, sanitizeTabTitle(tr("KEY_DIALOG_LICENCE_TITLE")));
@@ -401,135 +393,6 @@ void AboutDialog::loadApplicationInfo()
   .arg(GIT_LAST_AUTHOR);
 
   aboutText->setHtml(aboutHtml);
-}
-
-void AboutDialog::loadPricing()
-{
-  ThemeColors colors = getThemeColors();
-
-  // Détermination de la langue active
-  QString lang = QStringLiteral("en");
-  QString currentLocale = LocalizationManager::instance().currentLanguage();
-  if (currentLocale.isEmpty() || currentLocale == QStringLiteral("system")) {
-      currentLocale = QLocale::system().name();
-  }
-  if (currentLocale.startsWith(QStringLiteral("fr"), Qt::CaseInsensitive)) {
-      lang = QStringLiteral("fr");
-  } else if (currentLocale.startsWith(QStringLiteral("ja"), Qt::CaseInsensitive)) {
-      lang = QStringLiteral("ja");
-  }
-
-  // Lambdas de résolution des champs multilingues
-  auto resolveI18nString = [&lang](const QJsonValue &val, const QString &defaultStr = QString()) -> QString {
-      if (val.isObject()) {
-          QJsonObject obj = val.toObject();
-          if (obj.contains(lang)) {
-              return obj.value(lang).toString();
-          }
-          if (obj.contains(QStringLiteral("en"))) {
-              return obj.value(QStringLiteral("en")).toString();
-          }
-          if (obj.contains(QStringLiteral("fr"))) {
-              return obj.value(QStringLiteral("fr")).toString();
-          }
-          if (!obj.isEmpty()) {
-              return obj.begin().value().toString();
-          }
-          return defaultStr;
-      }
-      return val.isString() ? val.toString() : defaultStr;
-  };
-
-  auto resolveI18nList = [&lang](const QJsonValue &val) -> QStringList {
-      QStringList result;
-      if (val.isObject()) {
-          QJsonObject obj = val.toObject();
-          QJsonValue targetVal;
-          if (obj.contains(lang)) {
-              targetVal = obj.value(lang);
-          } else if (obj.contains(QStringLiteral("en"))) {
-              targetVal = obj.value(QStringLiteral("en"));
-          } else if (obj.contains(QStringLiteral("fr"))) {
-              targetVal = obj.value(QStringLiteral("fr"));
-          } else if (!obj.isEmpty()) {
-              targetVal = obj.begin().value();
-          }
-          if (targetVal.isArray()) {
-              for (const QJsonValue &item : targetVal.toArray()) {
-                  result << item.toString();
-              }
-          }
-      } else if (val.isArray()) {
-          for (const QJsonValue &item : val.toArray()) {
-              result << item.toString();
-          }
-      }
-      return result;
-  };
-
-  // Lecture du fichier ressource de tarification
-  QString pricingJsonStr = readTextFile(QStringLiteral(":/text/pricing.json"));
-  if (pricingJsonStr.isEmpty()) {
-      pricingJsonStr = readTextFile(QStringLiteral(":/text/res/pricing.json"));
-  }
-
-  QJsonDocument doc = QJsonDocument::fromJson(pricingJsonStr.toUtf8());
-  QJsonObject rootObj = doc.isObject() ? doc.object() : QJsonObject();
-  QJsonArray tiersArray = rootObj.value(QStringLiteral("tiers")).toArray();
-
-  QString currentEdition = QStringLiteral("store_edition");
-
-  QString titleText = resolveI18nString(rootObj.value(QStringLiteral("title")), QStringLiteral("Grille Tarifaire"));
-  QString disclaimerText = resolveI18nString(rootObj.value(QStringLiteral("disclaimer")));
-
-  QString html = QStringLiteral(
-      "<div style='padding: 10px; font-family: sans-serif; color: %1;'>"
-      "  <div style='text-align: center; margin-bottom: 16px;'>"
-      "    <h3 style='color: %2; margin-bottom: 4px;'>%3</h3>"
-      "    <p style='color: %4; font-size: 12px; margin: 0;'>%5</p>"
-      "  </div>"
-  ).arg(colors.textColor, colors.headingColor, titleText, colors.textMuted, disclaimerText);
-
-  for (const QJsonValue &val : tiersArray) {
-      QJsonObject tier = val.toObject();
-      QString id = tier.value(QStringLiteral("id")).toString();
-      QString name = resolveI18nString(tier.value(QStringLiteral("name")));
-      QString price = resolveI18nString(tier.value(QStringLiteral("price")));
-      QString period = resolveI18nString(tier.value(QStringLiteral("period")));
-      QString badge = resolveI18nString(tier.value(QStringLiteral("badge")));
-      QString badgeColor = tier.value(QStringLiteral("badge_color")).toString(QStringLiteral("#3b82f6"));
-      QString target = resolveI18nString(tier.value(QStringLiteral("target")));
-      QStringList features = resolveI18nList(tier.value(QStringLiteral("features")));
-
-      bool isActive = (id == currentEdition);
-      QString borderStyle = isActive ? QStringLiteral("2px solid #3b82f6") : QStringLiteral("1px solid %1").arg(colors.cardBorder);
-
-      QString activeTag = isActive ? QStringLiteral(" <span style='background: #10b981; color: #ffffff; border-radius: 4px; padding: 2px 8px; font-size: 10px; font-weight: bold;'>%1</span>").arg(tr("KEY_PRICING_ACTIVE_EDITION")) : QString();
-
-      html += QString(
-          "  <div style='background: %1; border: %2; border-radius: 8px; padding: 14px; margin-bottom: 14px;'>"
-          "    <div style='display: flex; align-items: center; margin-bottom: 8px;'>"
-          "      <span style='font-size: 16px; font-weight: bold; color: %3;'>%4</span>"
-          "      <span style='background: %5; color: #ffffff; border-radius: 4px; padding: 2px 8px; font-size: 10px; font-weight: bold; margin-left: 8px;'>%6</span>"
-          "      %7"
-          "    </div>"
-          "    <div style='margin-bottom: 8px;'>"
-          "      <span style='font-size: 22px; font-weight: bold; color: %3;'>%8</span>"
-          "      <span style='color: %9; font-size: 12px;'> / %10</span>"
-          "    </div>"
-          "    <p style='color: %9; font-size: 12px; margin: 0 0 10px 0;'><b>%11</b> %12</p>"
-          "    <ul style='margin: 0; padding-left: 18px; font-size: 12px; color: %13;'>"
-      ).arg(colors.cardBg, borderStyle, colors.textColor, name, badgeColor, badge, activeTag, price, colors.textMuted, period, tr("KEY_PRICING_TARGET_LABEL"), target, colors.textColor);
-
-      for (const QString &feat : features) {
-          html += QStringLiteral("<li style='margin-bottom: 3px;'>%1</li>").arg(feat);
-      }
-
-      html += QStringLiteral("    </ul>\n  <hr>\n  </div>\n");
-  }
-
-  html += QStringLiteral("</div>");
-  pricingText->setHtml(html);
 }
 
 void AboutDialog::loadPluginsInfo()

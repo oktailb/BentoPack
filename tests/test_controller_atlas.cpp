@@ -545,10 +545,7 @@ void TestControllerAtlas::testI18nKeyTranslations()
         QCOMPARE(QCoreApplication::translate("MainWindow", "KEY_CTX_ADD_TO_ANIM"), QStringLiteral("Ajouter à l'animation"));
         QCOMPARE(QCoreApplication::translate("MainWindow", "KEY_CTX_SELECT_ALL"), QStringLiteral("Tout sélectionner"));
         QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_DIALOG_ABOUT_TITLE"), QStringLiteral("À propos"));
-        QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_DIALOG_ABOUT_PRICING"), QStringLiteral("Tarifs & Licences"));
         QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_DIALOG_ABOUT_PLUGINS"), QStringLiteral("Plugins & Statut"));
-        QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_PRICING_ACTIVE_EDITION"), QStringLiteral("[ÉDITION ACTIVE]"));
-        QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_PRICING_TARGET_LABEL"), QStringLiteral("Pour qui :"));
         QCOMPARE(QCoreApplication::translate("SettingsDialog", "KEY_SETTINGS_TITLE"), QStringLiteral("Préférences"));
         QCOMPARE(QCoreApplication::translate("TimelineFilmstripWidget", "KEY_TIMELINE_ADD_SELECTION"), QStringLiteral("+ Ajouter la sélection"));
         QCOMPARE(QCoreApplication::translate("GitHistoryDock", "KEY_GIT_BTN_RESTORE"), QStringLiteral("Restaurer cette révision"));
@@ -610,10 +607,7 @@ void TestControllerAtlas::testI18nKeyTranslations()
         QCOMPARE(QCoreApplication::translate("MainWindow", "KEY_CTX_ADD_TO_ANIM"), QStringLiteral("Add to Animation"));
         QCOMPARE(QCoreApplication::translate("MainWindow", "KEY_CTX_SELECT_ALL"), QStringLiteral("Select All"));
         QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_DIALOG_ABOUT_TITLE"), QStringLiteral("About"));
-        QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_DIALOG_ABOUT_PRICING"), QStringLiteral("Pricing & Licensing"));
         QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_DIALOG_ABOUT_PLUGINS"), QStringLiteral("Plugins & Status"));
-        QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_PRICING_ACTIVE_EDITION"), QStringLiteral("[ACTIVE EDITION]"));
-        QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_PRICING_TARGET_LABEL"), QStringLiteral("Target:"));
         QCOMPARE(QCoreApplication::translate("SettingsDialog", "KEY_SETTINGS_TITLE"), QStringLiteral("Preferences"));
         QCOMPARE(QCoreApplication::translate("TimelineFilmstripWidget", "KEY_TIMELINE_ADD_SELECTION"), QStringLiteral("+ Add Selection"));
         QCOMPARE(QCoreApplication::translate("GitHistoryDock", "KEY_GIT_BTN_RESTORE"), QStringLiteral("Restore this revision"));
@@ -676,10 +670,7 @@ void TestControllerAtlas::testI18nKeyTranslations()
         QCOMPARE(QCoreApplication::translate("MainWindow", "KEY_CTX_ADD_TO_ANIM"), QStringLiteral("アニメーションに追加"));
         QCOMPARE(QCoreApplication::translate("MainWindow", "KEY_CTX_SELECT_ALL"), QStringLiteral("すべて選択"));
         QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_DIALOG_ABOUT_TITLE"), QStringLiteral("情報"));
-        QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_DIALOG_ABOUT_PRICING"), QStringLiteral("価格とライセンス"));
         QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_DIALOG_ABOUT_PLUGINS"), QStringLiteral("プラグインと状態"));
-        QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_PRICING_ACTIVE_EDITION"), QStringLiteral("[有効なエディション]"));
-        QCOMPARE(QCoreApplication::translate("AboutDialog", "KEY_PRICING_TARGET_LABEL"), QStringLiteral("対象:"));
         QCOMPARE(QCoreApplication::translate("SettingsDialog", "KEY_SETTINGS_TITLE"), QStringLiteral("設定"));
         QCOMPARE(QCoreApplication::translate("TimelineFilmstripWidget", "KEY_TIMELINE_ADD_SELECTION"), QStringLiteral("+ 選択を追加"));
         QCOMPARE(QCoreApplication::translate("GitHistoryDock", "KEY_GIT_BTN_RESTORE"), QStringLiteral("このリビジョンを復元"));

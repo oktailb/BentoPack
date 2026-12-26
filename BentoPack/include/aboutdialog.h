@@ -42,7 +42,6 @@ protected:
 private:
   void setupUI();
   void loadApplicationInfo();
-  void loadPricing();
   void loadPluginsInfo();
   void loadCredits();
   void loadLicense();
@@ -64,7 +63,6 @@ private:
 
   QTabWidget *tabWidget;
   QTextEdit *aboutText;
-  QTextEdit *pricingText;
   QTextEdit *pluginsText;
   QTextEdit *creditsText;
   QTextEdit *licenseText;

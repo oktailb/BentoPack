@@ -68,7 +68,7 @@ private slots:
     void testFilterAutoDetectBoxes();
     void testAtlasPackingFilterInteractive();
     void testSpriteDetectionFilterInteractive();
-    void testAboutDialogDarkModeAndPricing();
+    void testAboutDialogDarkMode();
 };
 
 void TestFilters::initTestCase()
@@ -1177,7 +1177,7 @@ void TestFilters::testSpriteDetectionFilterInteractive()
     QCOMPARE(doc.boxes().size(), 2);
 }
 
-void TestFilters::testAboutDialogDarkModeAndPricing()
+void TestFilters::testAboutDialogDarkMode()
 {
     // Test instantiation with a dark palette (simulating dark theme)
     QPalette origPalette = qApp->palette();
@@ -1196,27 +1196,17 @@ void TestFilters::testAboutDialogDarkModeAndPricing()
 
     QTabWidget *tabs = dlg.findChild<QTabWidget*>();
     QVERIFY(tabs != nullptr);
-    QCOMPARE(tabs->count(), 5);
+    QCOMPARE(tabs->count(), 4);
 
     // Verify Tab names
     QStringList tabNames;
     for (int i = 0; i < tabs->count(); ++i) {
         tabNames << tabs->tabText(i);
     }
-    QVERIFY(tabNames.contains(QStringLiteral("KEY_DIALOG_ABOUT_PRICING")) || tabNames.contains(QStringLiteral("Tarifs && Licences")));
     QVERIFY(tabNames.contains(QStringLiteral("KEY_DIALOG_ABOUT_PLUGINS")) || tabNames.contains(QStringLiteral("Plugins && Statut")));
 
-    // Verify pricing content
-    tabs->setCurrentIndex(1); // Tarifs & Licences
-    QTextEdit *pricingEditor = qobject_cast<QTextEdit*>(tabs->currentWidget());
-    QVERIFY(pricingEditor != nullptr);
-    QString pricingHtml = pricingEditor->toHtml();
-    QVERIFY(pricingHtml.contains("Open Source") || pricingHtml.contains("Apache"));
-    QVERIFY(pricingHtml.contains("0"));
-    QVERIFY(pricingHtml.contains("19"));
-
     // Verify plugins info
-    tabs->setCurrentIndex(2); // Plugins & Statut
+    tabs->setCurrentIndex(1); // Plugins & Statut
     QTextEdit *pluginsEditor = qobject_cast<QTextEdit*>(tabs->currentWidget());
     QVERIFY(pluginsEditor != nullptr);
     QString pluginsHtml = pluginsEditor->toHtml();
@@ -1232,22 +1222,15 @@ void TestFilters::testAboutDialogDarkModeAndPricing()
     QVERIFY(!imgDark.isNull());
     QVERIFY(imgDark.width() > 0 && imgDark.height() > 0);
 
-    // Grab pricing tab
-    tabs->setCurrentIndex(1);
-    QImage imgPricing(dlg.size(), QImage::Format_ARGB32_Premultiplied);
-    imgPricing.fill(Qt::transparent);
-    dlg.render(&imgPricing);
-    QVERIFY(!imgPricing.isNull());
-
     // Grab plugins tab
-    tabs->setCurrentIndex(2);
+    tabs->setCurrentIndex(1);
     QImage imgPlugins(dlg.size(), QImage::Format_ARGB32_Premultiplied);
     imgPlugins.fill(Qt::transparent);
     dlg.render(&imgPlugins);
     QVERIFY(!imgPlugins.isNull());
 
     // Verify Licence tab contains Apache 2.0
-    tabs->setCurrentIndex(4); // Licence
+    tabs->setCurrentIndex(3); // Licence
     QTextEdit *licenseEditor = qobject_cast<QTextEdit*>(tabs->currentWidget());
     QVERIFY(licenseEditor != nullptr);
     QString licenseHtml = licenseEditor->toHtml();
@@ -1258,48 +1241,6 @@ void TestFilters::testAboutDialogDarkModeAndPricing()
     imgLicense.fill(Qt::transparent);
     dlg.render(&imgLicense);
     QVERIFY(!imgLicense.isNull());
-
-    // Test dynamic multilingual pricing loading in French
-    LocalizationManager::instance().setLanguage(QStringLiteral("fr_FR"));
-    AboutDialog dlgFr;
-    QTabWidget *tabsFr = dlgFr.findChild<QTabWidget*>();
-    QVERIFY(tabsFr != nullptr);
-    tabsFr->setCurrentIndex(1);
-    QTextEdit *pricingFr = qobject_cast<QTextEdit*>(tabsFr->currentWidget());
-    QVERIFY(pricingFr != nullptr);
-    QString htmlFr = pricingFr->toHtml();
-    QVERIFY(htmlFr.contains("0 €"));
-    QVERIFY(htmlFr.contains("19 €"));
-    QVERIFY(htmlFr.contains("Gratuit") || htmlFr.contains("Apache"));
-    QVERIFY(htmlFr.contains("Pour qui :"));
-
-    // Test dynamic multilingual pricing loading in English
-    LocalizationManager::instance().setLanguage(QStringLiteral("en_US"));
-    AboutDialog dlgEn;
-    QTabWidget *tabsEn = dlgEn.findChild<QTabWidget*>();
-    QVERIFY(tabsEn != nullptr);
-    tabsEn->setCurrentIndex(1);
-    QTextEdit *pricingEn = qobject_cast<QTextEdit*>(tabsEn->currentWidget());
-    QVERIFY(pricingEn != nullptr);
-    QString htmlEn = pricingEn->toHtml();
-    QVERIFY(htmlEn.contains("$0"));
-    QVERIFY(htmlEn.contains("$19"));
-    QVERIFY(htmlEn.contains("Free") || htmlEn.contains("Apache"));
-    QVERIFY(htmlEn.contains("Target:"));
-
-    // Test dynamic multilingual pricing loading in Japanese
-    LocalizationManager::instance().setLanguage(QStringLiteral("ja_JP"));
-    AboutDialog dlgJa;
-    QTabWidget *tabsJa = dlgJa.findChild<QTabWidget*>();
-    QVERIFY(tabsJa != nullptr);
-    tabsJa->setCurrentIndex(1);
-    QTextEdit *pricingJa = qobject_cast<QTextEdit*>(tabsJa->currentWidget());
-    QVERIFY(pricingJa != nullptr);
-    QString htmlJa = pricingJa->toHtml();
-    QVERIFY(htmlJa.contains("0 円"));
-    QVERIFY(htmlJa.contains("1 980 円") || htmlJa.contains("1,980 円") || htmlJa.contains("1980"));
-    QVERIFY(htmlJa.contains("無料") || htmlJa.contains("Apache"));
-    QVERIFY(htmlJa.contains("対象:"));
 
     qApp->setPalette(origPalette);
 }
