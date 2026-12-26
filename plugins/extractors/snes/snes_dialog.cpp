@@ -182,10 +182,11 @@ void SnesDialog::setupUi()
     auto *emuGroup = new QGroupBox(tr("🚀 Capture en Direct via Émulateur"), tabSavestate);
     auto *emuLayout = new QVBoxLayout(emuGroup);
 
-    auto *emuHelpLbl = new QLabel(tr("Lancez le jeu dans Snes9x, ZSNES ou Mesen, jouez jusqu'à la scène souhaitée, puis appuyez sur <b>F1</b> (sauvegarde rapide). BentoPack détecte immédiatement le fichier et charge la VRAM et la CGRAM décompressées !"), emuGroup);
-    emuHelpLbl->setWordWrap(true);
-    emuHelpLbl->setStyleSheet(QStringLiteral("color: #aaa; font-size: 11px;"));
-    emuLayout->addWidget(emuHelpLbl);
+    m_emulatorHelpLabel = new QLabel(emuGroup);
+    m_emulatorHelpLabel->setWordWrap(true);
+    m_emulatorHelpLabel->setStyleSheet(QStringLiteral("color: #aaa; font-size: 11px;"));
+    emuLayout->addWidget(m_emulatorHelpLabel);
+    updateEmulatorHelpText();
 
     auto *emuBtnRow = new QHBoxLayout();
     m_launchEmulatorBtn = new QPushButton(tr("🚀 Lancer l'Émulateur"), emuGroup);
@@ -988,18 +989,123 @@ void SnesDialog::loadEmulatorSettings()
     m_emulatorPath = settings.value(QStringLiteral("SnesPlugin/emulatorPath")).toString();
     m_snapshotsDir = settings.value(QStringLiteral("SnesPlugin/snapshotsDir")).toString();
 
-    // Auto-detect snapshots directory if empty and emulatorPath is set
-    if (m_snapshotsDir.isEmpty() && !m_emulatorPath.isEmpty()) {
-        QFileInfo emuInfo(m_emulatorPath);
-        QDir emuDir = emuInfo.dir();
-        if (emuDir.exists(QStringLiteral("Saves"))) {
-            m_snapshotsDir = emuDir.filePath(QStringLiteral("Saves"));
-        } else if (emuDir.exists(QStringLiteral("Screenshots"))) {
-            m_snapshotsDir = emuDir.filePath(QStringLiteral("Screenshots"));
-        } else {
-            m_snapshotsDir = emuDir.absolutePath();
+    // Auto-detect snapshots directory if empty or previously stuck on a read-only system bin dir
+    auto isSystemBinDir = [](const QString &path) {
+        const QString clean = QDir::cleanPath(path);
+        return clean == QLatin1String("/usr/bin")
+            || clean == QLatin1String("/bin")
+            || clean == QLatin1String("/usr/local/bin")
+            || clean == QLatin1String("/Applications");
+    };
+    if ((m_snapshotsDir.isEmpty() || isSystemBinDir(m_snapshotsDir)) && !m_emulatorPath.isEmpty()) {
+        m_snapshotsDir = detectSnapshotsDir(m_emulatorPath);
+    }
+}
+
+QString SnesDialog::detectSnapshotsDir(const QString &emulatorPath) const
+{
+    const QFileInfo emuInfo(emulatorPath);
+    const QDir emuDir = emuInfo.dir();
+    const QString exeName = emuInfo.fileName().toLower();
+    const QString home = QDir::homePath();
+
+    // 1. Portable folders next to the emulator executable
+    for (const QString &sub : { QStringLiteral("Saves"), QStringLiteral("SaveStates"), QStringLiteral("Screenshots") }) {
+        if (emuDir.exists(sub)) {
+            return emuDir.filePath(sub);
         }
     }
+
+    // 2. Well-known per-emulator user directories
+    QStringList candidates;
+    if (exeName.contains(QLatin1String("zsnes"))) {
+        candidates << home + QStringLiteral("/.zsnes");
+    } else if (exeName.contains(QLatin1String("snes9x"))) {
+        candidates << home + QStringLiteral("/.snes9x/sram")
+                   << home + QStringLiteral("/.snes9x/saves")
+                   << home + QStringLiteral("/.snes9x")
+                   << home + QStringLiteral("/.config/snes9x/saves")
+                   << home + QStringLiteral("/.local/share/snes9x/saves")
+                   << home + QStringLiteral("/Documents/Snes9x/Saves");
+    } else if (exeName.contains(QLatin1String("mesen"))) {
+        candidates << home + QStringLiteral("/.config/Mesen2/SaveStates")
+                   << home + QStringLiteral("/.config/Mesen/SaveStates")
+                   << home + QStringLiteral("/Documents/Mesen2/SaveStates")
+                   << home + QStringLiteral("/Documents/Mesen/SaveStates");
+    } else if (exeName.contains(QLatin1String("retroarch"))) {
+        candidates << home + QStringLiteral("/.config/retroarch/states")
+                   << home + QStringLiteral("/Library/Application Support/RetroArch/states");
+    } else if (exeName.contains(QLatin1String("bsnes")) || exeName.contains(QLatin1String("ares"))) {
+        candidates << home + QStringLiteral("/.local/share/bsnes/Saves")
+                   << home + QStringLiteral("/.config/bsnes/Saves")
+                   << home + QStringLiteral("/.local/share/ares/Saves");
+    }
+
+    for (const QString &cand : candidates) {
+        if (QDir(cand).exists()) {
+            return cand;
+        }
+    }
+
+    // 3. Avoid read-only system binary directories (e.g. /usr/bin)
+    const QString emuDirPath = QDir::cleanPath(emuDir.absolutePath());
+    if (emuDirPath != QLatin1String("/usr/bin")
+        && emuDirPath != QLatin1String("/bin")
+        && emuDirPath != QLatin1String("/usr/local/bin")
+        && emuDirPath != QLatin1String("/Applications")
+        && QFileInfo(emuDirPath).isWritable()) {
+        return emuDirPath;
+    }
+
+    // 4. Fallback to the ROM's parent directory (or home directory)
+    if (!m_filePath.isEmpty()) {
+        const QString romDir = QFileInfo(m_filePath).absolutePath();
+        if (QDir(romDir).exists()) {
+            return romDir;
+        }
+    }
+    return home;
+}
+
+QString SnesDialog::emulatorQuickSaveHint() const
+{
+    const QString exeName = QFileInfo(m_emulatorPath).fileName().toLower();
+    if (exeName.contains(QLatin1String("zsnes"))) {
+        return QStringLiteral("F2");
+    }
+    if (exeName.contains(QLatin1String("snes9x"))) {
+        return QStringLiteral("Shift+F1 / F1");
+    }
+    if (exeName.contains(QLatin1String("mesen"))) {
+        return QStringLiteral("F1");
+    }
+    if (exeName.contains(QLatin1String("retroarch"))) {
+        return QStringLiteral("F2");
+    }
+    return QString();
+}
+
+void SnesDialog::updateEmulatorHelpText()
+{
+    if (!m_emulatorHelpLabel) {
+        return;
+    }
+    const QString exeName = QFileInfo(m_emulatorPath).fileName().toLower();
+    QString text;
+    if (exeName.contains(QLatin1String("zsnes"))) {
+        text = tr("<b>ZSNES:</b> Press <b>F2</b> to save state (<b>F3</b> selects slot, <b>F4</b> loads). States (.zst / .zs1–.zs9) are saved in <i>~/.zsnes</i> or next to the ROM.");
+    } else if (exeName.contains(QLatin1String("snes9x"))) {
+        text = tr("<b>Snes9x:</b> Press <b>Shift+F1</b> (or <b>F1</b> / Save State menu) to capture. States (.000 / .s96) are saved in <i>Saves/</i> or <i>~/.snes9x</i>.");
+    } else if (exeName.contains(QLatin1String("mesen"))) {
+        text = tr("<b>Mesen:</b> Press <b>F1</b> (or Save State menu) to capture. States (.mst) are saved in <i>SaveStates/</i>.");
+    } else if (exeName.contains(QLatin1String("retroarch"))) {
+        text = tr("<b>RetroArch:</b> Press <b>F2</b> (or Quick Menu → Save State) to capture. States are saved in <i>states/</i>.");
+    } else if (exeName.contains(QLatin1String("bsnes")) || exeName.contains(QLatin1String("ares"))) {
+        text = tr("<b>bsnes / ares:</b> Use the Save State hotkey or menu to save a snapshot into your configured snapshots folder.");
+    } else {
+        text = tr("Launch your emulator, play to the desired scene, and trigger its quick-save / save-state shortcut. BentoPack watches the snapshots folder and the ROM folder for newly created savestates (.000, .s96, .zst, .mst).");
+    }
+    m_emulatorHelpLabel->setText(text);
 }
 
 void SnesDialog::saveEmulatorSettings()
@@ -1032,17 +1138,13 @@ void SnesDialog::onConfigEmulatorClicked()
 
     m_emulatorPath = exePath;
 
-    // Auto-suggest snapshots dir
+    // Auto-suggest snapshots dir (avoiding read-only system dirs like /usr/bin)
     QFileInfo emuInfo(m_emulatorPath);
-    QDir emuDir = emuInfo.dir();
-    if (emuDir.exists(QStringLiteral("Saves"))) {
-        m_snapshotsDir = emuDir.filePath(QStringLiteral("Saves"));
-    } else {
-        m_snapshotsDir = emuDir.absolutePath();
-    }
+    m_snapshotsDir = detectSnapshotsDir(m_emulatorPath);
 
     saveEmulatorSettings();
     armSnapshotWatcher();
+    updateEmulatorHelpText();
 
     if (m_emulatorStatusLabel) {
         m_emulatorStatusLabel->setText(tr("Configuré : %1 (Dossier : %2)")
@@ -1097,7 +1199,18 @@ void SnesDialog::onLaunchEmulatorClicked()
 
     m_emulatorProcess->setProgram(emuInfo.absoluteFilePath());
     m_emulatorProcess->setArguments(args);
-    m_emulatorProcess->setWorkingDirectory(emuInfo.absolutePath());
+    // Avoid launching system emulators (e.g. /usr/bin/zsnes) with a read-only working directory
+    QString workDir = emuInfo.absolutePath();
+    if (!QFileInfo(workDir).isWritable()) {
+        if (!m_snapshotsDir.isEmpty() && QFileInfo(m_snapshotsDir).isWritable()) {
+            workDir = m_snapshotsDir;
+        } else if (!m_filePath.isEmpty() && QDir(QFileInfo(m_filePath).absolutePath()).exists()) {
+            workDir = QFileInfo(m_filePath).absolutePath();
+        } else {
+            workDir = QDir::homePath();
+        }
+    }
+    m_emulatorProcess->setWorkingDirectory(workDir);
     m_emulatorProcess->start();
 
     if (!m_emulatorProcess->waitForStarted(3000)) {
@@ -1111,7 +1224,12 @@ void SnesDialog::onLaunchEmulatorClicked()
     armSnapshotWatcher();
 
     if (m_emulatorStatusLabel) {
-        m_emulatorStatusLabel->setText(tr("🟢 Émulateur en cours d'exécution.\nDans le jeu, appuyez sur <b>F1</b> (quick save) pour capturer instantanément !"));
+        const QString keyHint = emulatorQuickSaveHint();
+        if (!keyHint.isEmpty()) {
+            m_emulatorStatusLabel->setText(tr("🟢 Emulator running. Save state with <b>%1</b> to capture automatically!").arg(keyHint));
+        } else {
+            m_emulatorStatusLabel->setText(tr("🟢 Emulator running. Trigger your emulator's save-state action to capture automatically!"));
+        }
         m_emulatorStatusLabel->setStyleSheet(QStringLiteral("font-size: 11px; color: #64b5f6; font-weight: bold;"));
     }
 }
@@ -1127,7 +1245,17 @@ void SnesDialog::onEmulatorFinished(int exitCode)
 
 void SnesDialog::armSnapshotWatcher()
 {
-    if (m_snapshotsDir.isEmpty() || !QDir(m_snapshotsDir).exists()) {
+    QStringList dirsToWatch;
+    if (!m_snapshotsDir.isEmpty() && QDir(m_snapshotsDir).exists()) {
+        dirsToWatch << QDir::cleanPath(QFileInfo(m_snapshotsDir).absoluteFilePath());
+    }
+    if (!m_filePath.isEmpty()) {
+        const QString romDir = QDir::cleanPath(QFileInfo(m_filePath).absolutePath());
+        if (QDir(romDir).exists() && !dirsToWatch.contains(romDir)) {
+            dirsToWatch << romDir;
+        }
+    }
+    if (dirsToWatch.isEmpty()) {
         return;
     }
     if (!m_snapshotWatcher) {
@@ -1135,13 +1263,11 @@ void SnesDialog::armSnapshotWatcher()
         connect(m_snapshotWatcher, &QFileSystemWatcher::directoryChanged,
                 this, &SnesDialog::onSnapshotDirectoryChanged);
     }
-    const QStringList paths = m_snapshotWatcher->directories();
-    if (!paths.contains(m_snapshotsDir)) {
-        if (!paths.isEmpty()) {
-            m_snapshotWatcher->removePaths(paths);
-        }
-        m_snapshotWatcher->addPath(m_snapshotsDir);
+    const QStringList existing = m_snapshotWatcher->directories();
+    if (!existing.isEmpty()) {
+        m_snapshotWatcher->removePaths(existing);
     }
+    m_snapshotWatcher->addPaths(dirsToWatch);
 }
 
 void SnesDialog::onSnapshotDirectoryChanged(const QString &path)
@@ -1149,7 +1275,8 @@ void SnesDialog::onSnapshotDirectoryChanged(const QString &path)
     QDir dir(path);
     QStringList filters;
     filters << QStringLiteral("*.000") << QStringLiteral("*.001") << QStringLiteral("*.002")
-            << QStringLiteral("*.s96") << QStringLiteral("*.zst") << QStringLiteral("*.mst");
+            << QStringLiteral("*.s96") << QStringLiteral("*.zst") << QStringLiteral("*.zs[0-9]")
+            << QStringLiteral("*.mst");
     dir.setNameFilters(filters);
     dir.setSorting(QDir::Time);
 

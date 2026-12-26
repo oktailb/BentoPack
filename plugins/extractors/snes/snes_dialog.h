@@ -83,6 +83,9 @@ private:
     void loadEmulatorSettings();
     void saveEmulatorSettings();
     void armSnapshotWatcher();
+    QString detectSnapshotsDir(const QString &emulatorPath) const;
+    QString emulatorQuickSaveHint() const;
+    void updateEmulatorHelpText();
 
     QString            m_filePath;
     QByteArray         m_fileData;
@@ -107,6 +110,7 @@ private:
     QLabel            *m_savestateInfoLabel = nullptr;
     QPushButton       *m_launchEmulatorBtn = nullptr;
     QPushButton       *m_configEmulatorBtn = nullptr;
+    QLabel            *m_emulatorHelpLabel = nullptr;
     QLabel            *m_emulatorStatusLabel = nullptr;
     QString            m_emulatorPath;
     QString            m_snapshotsDir;
