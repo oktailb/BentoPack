@@ -22,6 +22,8 @@
 #include <QImage>
 #include <QVector>
 #include <QColor>
+#include <QHash>
+#include <QStringList>
 #include "extractor/retrotiledecoder.h"
 #include "snessavestateloader.h"
 #include "snespreset.h"
@@ -72,6 +74,9 @@ private slots:
     void onConfigEmulatorClicked();
     void onLoadSavestateClicked();
     void onSnapshotDirectoryChanged(const QString &path);
+    void onSnapshotFileChanged(const QString &path);
+    void pollSnapshotDirectories();
+    void tryLoadPendingSnapshot();
     void onEmulatorFinished(int exitCode);
 
 private:
@@ -83,6 +88,10 @@ private:
     void loadEmulatorSettings();
     void saveEmulatorSettings();
     void armSnapshotWatcher();
+    void syncWatchedSnapshotFiles();
+    void scanSnapshotDirectory(const QString &dirPath);
+    void scheduleSnapshotLoad(const QString &filePath);
+    QStringList watchedSnapshotDirs() const;
     QString detectSnapshotsDir(const QString &emulatorPath) const;
     QString emulatorQuickSaveHint() const;
     void updateEmulatorHelpText();
@@ -116,6 +125,12 @@ private:
     QString            m_snapshotsDir;
     class QProcess    *m_emulatorProcess = nullptr;
     class QFileSystemWatcher *m_snapshotWatcher = nullptr;
+    class QTimer      *m_snapshotPollTimer = nullptr;
+    class QTimer      *m_snapshotDebounceTimer = nullptr;
+    QStringList        m_watchedSnapshotDirs;
+    QHash<QString, qint64> m_knownSnapshotMtimes;
+    QString            m_pendingSnapshotPath;
+    int                m_pendingSnapshotRetries = 0;
 
     // Tab 2: Heuristic & Compression Bank Scanner
     QListWidget       *m_banksList = nullptr;

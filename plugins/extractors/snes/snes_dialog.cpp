@@ -42,6 +42,8 @@
 #include <QFileInfo>
 #include <QDir>
 #include <QStandardPaths>
+#include <QTimer>
+#include <QTextStream>
 
 SnesDialog::SnesDialog(const QString &filePath, const QByteArray &fileData, QWidget *parent)
     : QDialog(parent)
@@ -1003,6 +1005,50 @@ void SnesDialog::loadEmulatorSettings()
     }
 }
 
+namespace {
+
+QStringList snapshotNameFilters()
+{
+    return {
+        QStringLiteral("*.00[0-9]"),
+        QStringLiteral("*.s96"),
+        QStringLiteral("*.zst"),
+        QStringLiteral("*.zs[0-9]"),
+        QStringLiteral("*.mst")
+    };
+}
+
+QString readZsnesSStatePath(const QStringList &zsnesConfigDirs)
+{
+    for (const QString &dirPath : zsnesConfigDirs) {
+        const QString cfgPath = QDir(dirPath).filePath(QStringLiteral("zsnesl.cfg"));
+        QFile cfg(cfgPath);
+        if (!cfg.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            continue;
+        }
+        QTextStream in(&cfg);
+        while (!in.atEnd()) {
+            const QString line = in.readLine().trimmed();
+            if (line.isEmpty() || line.startsWith(QLatin1Char(';')) || line.startsWith(QLatin1Char('#'))) {
+                continue;
+            }
+            if (line.startsWith(QLatin1String("SStatePath="), Qt::CaseInsensitive)) {
+                QString value = line.mid(QStringLiteral("SStatePath=").size()).trimmed();
+                if (value.size() >= 2 && value.startsWith(QLatin1Char('"')) && value.endsWith(QLatin1Char('"'))) {
+                    value = value.mid(1, value.size() - 2).trimmed();
+                }
+                if (!value.isEmpty() && QDir(value).exists()) {
+                    return QDir::cleanPath(value);
+                }
+                return QString();
+            }
+        }
+    }
+    return QString();
+}
+
+} // namespace
+
 QString SnesDialog::detectSnapshotsDir(const QString &emulatorPath) const
 {
     const QFileInfo emuInfo(emulatorPath);
@@ -1022,11 +1068,17 @@ QString SnesDialog::detectSnapshotsDir(const QString &emulatorPath) const
     const QString dataBase = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
     QStringList candidates;
     if (exeName.contains(QLatin1String("zsnes"))) {
+        QStringList zsnesDirs;
         if (!configBase.isEmpty()) {
-            candidates << configBase + QStringLiteral("/zsnes");
+            zsnesDirs << configBase + QStringLiteral("/zsnes");
         }
-        candidates << home + QStringLiteral("/.config/zsnes")
-                   << home + QStringLiteral("/.zsnes");
+        zsnesDirs << home + QStringLiteral("/.config/zsnes")
+                  << home + QStringLiteral("/.zsnes");
+        const QString customStateDir = readZsnesSStatePath(zsnesDirs);
+        if (!customStateDir.isEmpty()) {
+            return customStateDir;
+        }
+        candidates << zsnesDirs;
     } else if (exeName.contains(QLatin1String("snes9x"))) {
         candidates << home + QStringLiteral("/.snes9x/sram")
                    << home + QStringLiteral("/.snes9x/saves")
@@ -1270,57 +1322,237 @@ void SnesDialog::onEmulatorFinished(int exitCode)
     }
 }
 
-void SnesDialog::armSnapshotWatcher()
+QStringList SnesDialog::watchedSnapshotDirs() const
 {
     QStringList dirsToWatch;
-    if (!m_snapshotsDir.isEmpty() && QDir(m_snapshotsDir).exists()) {
-        dirsToWatch << QDir::cleanPath(QFileInfo(m_snapshotsDir).absoluteFilePath());
+    auto addDir = [&dirsToWatch](const QString &dirPath) {
+        if (dirPath.isEmpty() || !QDir(dirPath).exists()) {
+            return;
+        }
+        const QString clean = QDir::cleanPath(QFileInfo(dirPath).absoluteFilePath());
+        if (!dirsToWatch.contains(clean)) {
+            dirsToWatch << clean;
+        }
+    };
+
+    addDir(m_snapshotsDir);
+    if (!m_emulatorPath.isEmpty()) {
+        // Also monitor the emulator's auto-detected folder (e.g. ~/.config/zsnes)
+        // in case QSettings retained an older fallback directory.
+        addDir(detectSnapshotsDir(m_emulatorPath));
     }
     if (!m_filePath.isEmpty()) {
-        const QString romDir = QDir::cleanPath(QFileInfo(m_filePath).absolutePath());
-        if (QDir(romDir).exists() && !dirsToWatch.contains(romDir)) {
-            dirsToWatch << romDir;
-        }
+        addDir(QFileInfo(m_filePath).absolutePath());
     }
-    if (dirsToWatch.isEmpty()) {
+    return dirsToWatch;
+}
+
+void SnesDialog::armSnapshotWatcher()
+{
+    m_watchedSnapshotDirs = watchedSnapshotDirs();
+    if (m_watchedSnapshotDirs.isEmpty()) {
         return;
     }
+
     if (!m_snapshotWatcher) {
         m_snapshotWatcher = new QFileSystemWatcher(this);
         connect(m_snapshotWatcher, &QFileSystemWatcher::directoryChanged,
                 this, &SnesDialog::onSnapshotDirectoryChanged);
+        connect(m_snapshotWatcher, &QFileSystemWatcher::fileChanged,
+                this, &SnesDialog::onSnapshotFileChanged);
     }
-    const QStringList existing = m_snapshotWatcher->directories();
-    if (!existing.isEmpty()) {
-        m_snapshotWatcher->removePaths(existing);
+
+    if (!m_snapshotDebounceTimer) {
+        m_snapshotDebounceTimer = new QTimer(this);
+        m_snapshotDebounceTimer->setSingleShot(true);
+        connect(m_snapshotDebounceTimer, &QTimer::timeout,
+                this, &SnesDialog::tryLoadPendingSnapshot);
     }
-    m_snapshotWatcher->addPaths(dirsToWatch);
+
+    if (!m_snapshotPollTimer) {
+        m_snapshotPollTimer = new QTimer(this);
+        m_snapshotPollTimer->setInterval(500);
+        connect(m_snapshotPollTimer, &QTimer::timeout,
+                this, &SnesDialog::pollSnapshotDirectories);
+    }
+
+    const QStringList existingDirs = m_snapshotWatcher->directories();
+    if (!existingDirs.isEmpty()) {
+        m_snapshotWatcher->removePaths(existingDirs);
+    }
+    m_snapshotWatcher->addPaths(m_watchedSnapshotDirs);
+
+    // Record baseline timestamps so pre-existing savestates do not hijack the current view
+    // when the dialog opens; subsequent creates and in-place overwrites trigger auto-load.
+    m_knownSnapshotMtimes.clear();
+    const QStringList filters = snapshotNameFilters();
+    for (const QString &dirPath : m_watchedSnapshotDirs) {
+        QDir dir(dirPath);
+        dir.setNameFilters(filters);
+        const QFileInfoList entries = dir.entryInfoList(QDir::Files);
+        for (const QFileInfo &info : entries) {
+            m_knownSnapshotMtimes.insert(QDir::cleanPath(info.absoluteFilePath()),
+                                         info.lastModified().toMSecsSinceEpoch());
+        }
+    }
+
+    syncWatchedSnapshotFiles();
+    if (!m_snapshotPollTimer->isActive()) {
+        m_snapshotPollTimer->start();
+    }
+}
+
+void SnesDialog::syncWatchedSnapshotFiles()
+{
+    if (!m_snapshotWatcher) {
+        return;
+    }
+    QStringList targetFiles;
+    const QStringList filters = snapshotNameFilters();
+    for (const QString &dirPath : m_watchedSnapshotDirs) {
+        QDir dir(dirPath);
+        dir.setNameFilters(filters);
+        const QFileInfoList entries = dir.entryInfoList(QDir::Files);
+        for (const QFileInfo &info : entries) {
+            const QString filePath = QDir::cleanPath(info.absoluteFilePath());
+            if (!targetFiles.contains(filePath)) {
+                targetFiles << filePath;
+            }
+        }
+    }
+
+    const QStringList existingFiles = m_snapshotWatcher->files();
+    if (!existingFiles.isEmpty()) {
+        QStringList toRemove;
+        for (const QString &f : existingFiles) {
+            if (!targetFiles.contains(f)) {
+                toRemove << f;
+            }
+        }
+        if (!toRemove.isEmpty()) {
+            m_snapshotWatcher->removePaths(toRemove);
+        }
+    }
+
+    const QStringList currentlyWatched = m_snapshotWatcher->files();
+    QStringList toAdd;
+    for (const QString &f : targetFiles) {
+        if (!currentlyWatched.contains(f)) {
+            toAdd << f;
+        }
+    }
+    if (!toAdd.isEmpty()) {
+        m_snapshotWatcher->addPaths(toAdd);
+    }
 }
 
 void SnesDialog::onSnapshotDirectoryChanged(const QString &path)
 {
-    QDir dir(path);
-    QStringList filters;
-    filters << QStringLiteral("*.000") << QStringLiteral("*.001") << QStringLiteral("*.002")
-            << QStringLiteral("*.s96") << QStringLiteral("*.zst") << QStringLiteral("*.zs[0-9]")
-            << QStringLiteral("*.mst");
-    dir.setNameFilters(filters);
+    syncWatchedSnapshotFiles();
+    scanSnapshotDirectory(path);
+}
+
+void SnesDialog::onSnapshotFileChanged(const QString &path)
+{
+    const QString cleanPath = QDir::cleanPath(QFileInfo(path).absoluteFilePath());
+    if (m_snapshotWatcher && QFileInfo::exists(cleanPath) && !m_snapshotWatcher->files().contains(cleanPath)) {
+        // Qt drops files replaced via atomic rename; re-watch them immediately.
+        m_snapshotWatcher->addPath(cleanPath);
+    }
+    if (QFileInfo::exists(cleanPath)) {
+        scheduleSnapshotLoad(cleanPath);
+    }
+}
+
+void SnesDialog::pollSnapshotDirectories()
+{
+    syncWatchedSnapshotFiles();
+    for (const QString &dirPath : m_watchedSnapshotDirs) {
+        scanSnapshotDirectory(dirPath);
+    }
+}
+
+void SnesDialog::scanSnapshotDirectory(const QString &dirPath)
+{
+    QDir dir(dirPath);
+    dir.setNameFilters(snapshotNameFilters());
     dir.setSorting(QDir::Time);
 
-    QFileInfoList list = dir.entryInfoList();
-    if (list.isEmpty()) return;
-
-    // Check the most recently modified snapshot file (within last 35 seconds)
-    QFileInfo mostRecent = list.first();
-    qint64 ageSec = mostRecent.lastModified().secsTo(QDateTime::currentDateTime());
-    if (ageSec > 35) {
-        return; // Stale file
-    }
-
-    SnesSavestateData ss = SnesSavestateLoader::load(mostRecent.absoluteFilePath());
-    if (ss.vram.isEmpty()) {
+    const QFileInfoList list = dir.entryInfoList(QDir::Files);
+    if (list.isEmpty()) {
         return;
     }
+
+    const QFileInfo mostRecent = list.first();
+    const QString absPath = QDir::cleanPath(mostRecent.absoluteFilePath());
+    const qint64 mtimeMs = mostRecent.lastModified().toMSecsSinceEpoch();
+    const qint64 prevMtimeMs = m_knownSnapshotMtimes.value(absPath, -1);
+
+    if (prevMtimeMs >= 0 && mtimeMs <= prevMtimeMs) {
+        return; // Unchanged file already seen
+    }
+    if (prevMtimeMs < 0 && mostRecent.lastModified().secsTo(QDateTime::currentDateTime()) > 35) {
+        m_knownSnapshotMtimes.insert(absPath, mtimeMs);
+        return; // Pre-existing stale file
+    }
+    if (absPath == m_pendingSnapshotPath && m_snapshotDebounceTimer && m_snapshotDebounceTimer->isActive()) {
+        return; // Already queued/retrying
+    }
+
+    scheduleSnapshotLoad(absPath);
+}
+
+void SnesDialog::scheduleSnapshotLoad(const QString &filePath)
+{
+    if (!m_snapshotDebounceTimer) {
+        return;
+    }
+    const QString cleanPath = QDir::cleanPath(QFileInfo(filePath).absoluteFilePath());
+    if (cleanPath != m_pendingSnapshotPath || !m_snapshotDebounceTimer->isActive()) {
+        m_pendingSnapshotRetries = 5;
+    }
+    m_pendingSnapshotPath = cleanPath;
+    m_snapshotDebounceTimer->start(150);
+}
+
+void SnesDialog::tryLoadPendingSnapshot()
+{
+    if (m_pendingSnapshotPath.isEmpty()) {
+        return;
+    }
+
+    const QFileInfo info(m_pendingSnapshotPath);
+    if (!info.exists() || info.size() == 0) {
+        if (m_pendingSnapshotRetries > 0) {
+            --m_pendingSnapshotRetries;
+            m_snapshotDebounceTimer->start(200);
+        } else {
+            m_pendingSnapshotPath.clear();
+        }
+        return;
+    }
+
+    SnesSavestateData ss = SnesSavestateLoader::load(m_pendingSnapshotPath);
+    if (ss.vram.isEmpty()) {
+        if (m_pendingSnapshotRetries > 0) {
+            --m_pendingSnapshotRetries;
+            m_snapshotDebounceTimer->start(200);
+        } else {
+            // Avoid polling/retrying the same invalid file until its timestamp changes again.
+            m_knownSnapshotMtimes.insert(m_pendingSnapshotPath, info.lastModified().toMSecsSinceEpoch());
+            m_pendingSnapshotPath.clear();
+        }
+        return;
+    }
+
+    m_knownSnapshotMtimes.insert(m_pendingSnapshotPath, info.lastModified().toMSecsSinceEpoch());
+    if (m_snapshotWatcher && !m_snapshotWatcher->files().contains(m_pendingSnapshotPath)) {
+        m_snapshotWatcher->addPath(m_pendingSnapshotPath);
+    }
+
+    const QString loadedFileName = info.fileName();
+    m_pendingSnapshotPath.clear();
+    m_pendingSnapshotRetries = 0;
 
     m_savestate = ss;
     m_isSavestate = true;
@@ -1331,7 +1563,7 @@ void SnesDialog::onSnapshotDirectoryChanged(const QString &path)
             .arg(m_savestate.emulatorName)
             .arg(m_savestate.vram.size() / 1024)
             .arg(m_savestate.cgram.size() / 32)
-            .arg(mostRecent.fileName()));
+            .arg(loadedFileName));
     }
 
     if (m_savestatePaletteCombo) {
@@ -1344,7 +1576,7 @@ void SnesDialog::onSnapshotDirectoryChanged(const QString &path)
     }
 
     if (m_emulatorStatusLabel) {
-        m_emulatorStatusLabel->setText(tr("✅ Snapshot capturé avec succès (%1) ! VRAM chargée.").arg(mostRecent.fileName()));
+        m_emulatorStatusLabel->setText(tr("✅ Snapshot capturé avec succès (%1) ! VRAM chargée.").arg(loadedFileName));
         m_emulatorStatusLabel->setStyleSheet(QStringLiteral("font-size: 11px; color: #00e676; font-weight: bold;"));
     }
 
