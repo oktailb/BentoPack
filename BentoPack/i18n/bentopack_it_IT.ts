@@ -6762,10 +6762,6 @@ Fichier : %4</source>
 File: %4</translation>
     </message>
     <message>
-        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.zsnes&lt;/i&gt; or next to the ROM.</source>
-        <translation>&lt;b&gt;ZSNES:&lt;/b&gt; Premi &lt;b&gt;F2&lt;/b&gt; per salvare lo stato (&lt;b&gt;F3&lt;/b&gt; seleziona lo slot, &lt;b&gt;F4&lt;/b&gt; carica). Gli stati (.zst / .zs1–.zs9) sono salvati in &lt;i&gt;~/.zsnes&lt;/i&gt; o accanto alla ROM.</translation>
-    </message>
-    <message>
         <source>&lt;b&gt;Snes9x:&lt;/b&gt; Press &lt;b&gt;Shift+F1&lt;/b&gt; (or &lt;b&gt;F1&lt;/b&gt; / Save State menu) to capture. States (.000 / .s96) are saved in &lt;i&gt;Saves/&lt;/i&gt; or &lt;i&gt;~/.snes9x&lt;/i&gt;.</source>
         <translation>&lt;b&gt;Snes9x:&lt;/b&gt; Premi &lt;b&gt;Shift+F1&lt;/b&gt; (o &lt;b&gt;F1&lt;/b&gt; / menu Save State) per acquisire. Gli stati (.000 / .s96) sono salvati in &lt;i&gt;Saves/&lt;/i&gt; o &lt;i&gt;~/.snes9x&lt;/i&gt;.</translation>
     </message>
@@ -6800,6 +6796,10 @@ File: %4</translation>
     <message>
         <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
         <translation>Eseguibili (*.exe);;Tutti i file (*.*)</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.config/zsnes&lt;/i&gt;, &lt;i&gt;~/.zsnes&lt;/i&gt;, or next to the ROM.</source>
+        <translation>&lt;b&gt;ZSNES:&lt;/b&gt; Premi &lt;b&gt;F2&lt;/b&gt; per salvare lo stato (&lt;b&gt;F3&lt;/b&gt; seleziona lo slot, &lt;b&gt;F4&lt;/b&gt; carica). Gli stati (.zst / .zs1–.zs9) sono salvati in &lt;i&gt;~/.config/zsnes&lt;/i&gt;, &lt;i&gt;~/.zsnes&lt;/i&gt; o accanto alla ROM.</translation>
     </message>
     <message>
         <source>Configuré : %1 (Dossier : %2)</source>

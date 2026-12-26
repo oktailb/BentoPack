@@ -6764,10 +6764,6 @@ Fichier : %4</source>
 Файл: %4</translation>
     </message>
     <message>
-        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.zsnes&lt;/i&gt; or next to the ROM.</source>
-        <translation>&lt;b&gt;ZSNES:&lt;/b&gt; Нажмите &lt;b&gt;F2&lt;/b&gt; для сохранения состояния (&lt;b&gt;F3&lt;/b&gt; — слот, &lt;b&gt;F4&lt;/b&gt; — загрузка). Файлы (.zst / .zs1–.zs9) сохраняются в &lt;i&gt;~/.zsnes&lt;/i&gt; или рядом с ROM.</translation>
-    </message>
-    <message>
         <source>&lt;b&gt;Snes9x:&lt;/b&gt; Press &lt;b&gt;Shift+F1&lt;/b&gt; (or &lt;b&gt;F1&lt;/b&gt; / Save State menu) to capture. States (.000 / .s96) are saved in &lt;i&gt;Saves/&lt;/i&gt; or &lt;i&gt;~/.snes9x&lt;/i&gt;.</source>
         <translation>&lt;b&gt;Snes9x:&lt;/b&gt; Нажмите &lt;b&gt;Shift+F1&lt;/b&gt; (или &lt;b&gt;F1&lt;/b&gt; / меню Save State) для захвата. Файлы (.000 / .s96) сохраняются в &lt;i&gt;Saves/&lt;/i&gt; или &lt;i&gt;~/.snes9x&lt;/i&gt;.</translation>
     </message>
@@ -6802,6 +6798,10 @@ Fichier : %4</source>
     <message>
         <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
         <translation>Исполняемые файлы (*.exe);;Все файлы (*.*)</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.config/zsnes&lt;/i&gt;, &lt;i&gt;~/.zsnes&lt;/i&gt;, or next to the ROM.</source>
+        <translation>&lt;b&gt;ZSNES:&lt;/b&gt; Нажмите &lt;b&gt;F2&lt;/b&gt; для сохранения состояния (&lt;b&gt;F3&lt;/b&gt; — слот, &lt;b&gt;F4&lt;/b&gt; — загрузка). Файлы (.zst / .zs1–.zs9) сохраняются в &lt;i&gt;~/.config/zsnes&lt;/i&gt;, &lt;i&gt;~/.zsnes&lt;/i&gt; или рядом с ROM.</translation>
     </message>
     <message>
         <source>Configuré : %1 (Dossier : %2)</source>

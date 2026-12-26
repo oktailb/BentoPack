@@ -6760,10 +6760,6 @@ Fichier : %4</source>
 文件：%4</translation>
     </message>
     <message>
-        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.zsnes&lt;/i&gt; or next to the ROM.</source>
-        <translation>&lt;b&gt;ZSNES：&lt;/b&gt;按 &lt;b&gt;F2&lt;/b&gt; 即时存档（&lt;b&gt;F3&lt;/b&gt; 选择槽位，&lt;b&gt;F4&lt;/b&gt; 读档）。存档（.zst / .zs1–.zs9）保存在 &lt;i&gt;~/.zsnes&lt;/i&gt; 或 ROM 同目录。</translation>
-    </message>
-    <message>
         <source>&lt;b&gt;Snes9x:&lt;/b&gt; Press &lt;b&gt;Shift+F1&lt;/b&gt; (or &lt;b&gt;F1&lt;/b&gt; / Save State menu) to capture. States (.000 / .s96) are saved in &lt;i&gt;Saves/&lt;/i&gt; or &lt;i&gt;~/.snes9x&lt;/i&gt;.</source>
         <translation>&lt;b&gt;Snes9x：&lt;/b&gt;按 &lt;b&gt;Shift+F1&lt;/b&gt;（或 &lt;b&gt;F1&lt;/b&gt; / Save State 菜单）捕获。存档（.000 / .s96）保存在 &lt;i&gt;Saves/&lt;/i&gt; 或 &lt;i&gt;~/.snes9x&lt;/i&gt;。</translation>
     </message>
@@ -6798,6 +6794,10 @@ Fichier : %4</source>
     <message>
         <source>Exécutables (*.exe);;Tous les fichiers (*.*)</source>
         <translation>可执行文件 (*.exe);;所有文件 (*.*)</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;ZSNES:&lt;/b&gt; Press &lt;b&gt;F2&lt;/b&gt; to save state (&lt;b&gt;F3&lt;/b&gt; selects slot, &lt;b&gt;F4&lt;/b&gt; loads). States (.zst / .zs1–.zs9) are saved in &lt;i&gt;~/.config/zsnes&lt;/i&gt;, &lt;i&gt;~/.zsnes&lt;/i&gt;, or next to the ROM.</source>
+        <translation>&lt;b&gt;ZSNES：&lt;/b&gt;按 &lt;b&gt;F2&lt;/b&gt; 即时存档（&lt;b&gt;F3&lt;/b&gt; 选择槽位，&lt;b&gt;F4&lt;/b&gt; 读档）。存档（.zst / .zs1–.zs9）保存在 &lt;i&gt;~/.config/zsnes&lt;/i&gt;、&lt;i&gt;~/.zsnes&lt;/i&gt; 或 ROM 同目录。</translation>
     </message>
     <message>
         <source>Configuré : %1 (Dossier : %2)</source>
