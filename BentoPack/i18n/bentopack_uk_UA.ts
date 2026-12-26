@@ -8,20 +8,8 @@
         <translation>Про програму</translation>
     </message>
     <message>
-        <source>KEY_DIALOG_ABOUT_PRICING</source>
-        <translation>Ціни та ліцензування</translation>
-    </message>
-    <message>
         <source>KEY_DIALOG_ABOUT_PLUGINS</source>
         <translation>Плагіни та статус</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_ACTIVE_EDITION</source>
-        <translation>[АКТИВНА РЕДАКЦІЯ]</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_TARGET_LABEL</source>
-        <translation>Цільова аудиторія:</translation>
     </message>
     <message>
         <source>KEY_PLUGINS_SECTION_TITLE</source>

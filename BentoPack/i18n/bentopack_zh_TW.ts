@@ -8,20 +8,8 @@
         <translation>關於</translation>
     </message>
     <message>
-        <source>KEY_DIALOG_ABOUT_PRICING</source>
-        <translation>定價與許可</translation>
-    </message>
-    <message>
         <source>KEY_DIALOG_ABOUT_PLUGINS</source>
         <translation>外掛模組與狀態</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_ACTIVE_EDITION</source>
-        <translation>[當前版本]</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_TARGET_LABEL</source>
-        <translation>目標受眾：</translation>
     </message>
     <message>
         <source>KEY_PLUGINS_SECTION_TITLE</source>

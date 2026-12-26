@@ -8,20 +8,8 @@
         <translation>Giới thiệu</translation>
     </message>
     <message>
-        <source>KEY_DIALOG_ABOUT_PRICING</source>
-        <translation>Bảng giá &amp; Giấy phép</translation>
-    </message>
-    <message>
         <source>KEY_DIALOG_ABOUT_PLUGINS</source>
         <translation>Plugin &amp; Trạng thái</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_ACTIVE_EDITION</source>
-        <translation>[PHIÊN BẢN HIỆN TẠI]</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_TARGET_LABEL</source>
-        <translation>Dành cho:</translation>
     </message>
     <message>
         <source>KEY_PLUGINS_SECTION_TITLE</source>

@@ -8,20 +8,8 @@
         <translation>O programie</translation>
     </message>
     <message>
-        <source>KEY_DIALOG_ABOUT_PRICING</source>
-        <translation>Cennik i licencja</translation>
-    </message>
-    <message>
         <source>KEY_DIALOG_ABOUT_PLUGINS</source>
         <translation>Wtyczki i technologie</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_ACTIVE_EDITION</source>
-        <translation>[AKTYWNA EDYCJA]</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_TARGET_LABEL</source>
-        <translation>Przeznaczenie:</translation>
     </message>
     <message>
         <source>KEY_PLUGINS_SECTION_TITLE</source>

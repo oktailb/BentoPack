@@ -8,20 +8,8 @@
         <translation>Informazioni su</translation>
     </message>
     <message>
-        <source>KEY_DIALOG_ABOUT_PRICING</source>
-        <translation>Prezzi e licenze</translation>
-    </message>
-    <message>
         <source>KEY_DIALOG_ABOUT_PLUGINS</source>
         <translation>Plugin e stato</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_ACTIVE_EDITION</source>
-        <translation>[EDIZIONE ATTIVA]</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_TARGET_LABEL</source>
-        <translation>Destinatari:</translation>
     </message>
     <message>
         <source>KEY_PLUGINS_SECTION_TITLE</source>

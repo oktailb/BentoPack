@@ -8,20 +8,8 @@
         <translation>Über</translation>
     </message>
     <message>
-        <source>KEY_DIALOG_ABOUT_PRICING</source>
-        <translation>Preise &amp; Lizenzen</translation>
-    </message>
-    <message>
         <source>KEY_DIALOG_ABOUT_PLUGINS</source>
         <translation>Plugins &amp; Status</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_ACTIVE_EDITION</source>
-        <translation>[AKTIVE EDITION]</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_TARGET_LABEL</source>
-        <translation>Zielgruppe:</translation>
     </message>
     <message>
         <source>KEY_PLUGINS_SECTION_TITLE</source>

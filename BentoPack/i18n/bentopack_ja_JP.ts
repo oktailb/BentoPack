@@ -8,20 +8,8 @@
         <translation>情報</translation>
     </message>
     <message>
-        <source>KEY_DIALOG_ABOUT_PRICING</source>
-        <translation>価格とライセンス</translation>
-    </message>
-    <message>
         <source>KEY_DIALOG_ABOUT_PLUGINS</source>
         <translation>プラグインと状態</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_ACTIVE_EDITION</source>
-        <translation>[有効なエディション]</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_TARGET_LABEL</source>
-        <translation>対象:</translation>
     </message>
     <message>
         <source>KEY_PLUGINS_SECTION_TITLE</source>

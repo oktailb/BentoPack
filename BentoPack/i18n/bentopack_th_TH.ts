@@ -8,20 +8,8 @@
         <translation>เกี่ยวกับ</translation>
     </message>
     <message>
-        <source>KEY_DIALOG_ABOUT_PRICING</source>
-        <translation>ราคาและใบอนุญาต</translation>
-    </message>
-    <message>
         <source>KEY_DIALOG_ABOUT_PLUGINS</source>
         <translation>ปลั๊กอินและสถานะ</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_ACTIVE_EDITION</source>
-        <translation>[เวอร์ชันที่ใช้งานอยู่]</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_TARGET_LABEL</source>
-        <translation>สำหรับ:</translation>
     </message>
     <message>
         <source>KEY_PLUGINS_SECTION_TITLE</source>

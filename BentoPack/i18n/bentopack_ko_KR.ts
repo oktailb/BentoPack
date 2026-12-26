@@ -8,20 +8,8 @@
         <translation>정보</translation>
     </message>
     <message>
-        <source>KEY_DIALOG_ABOUT_PRICING</source>
-        <translation>가격 및 라이선스</translation>
-    </message>
-    <message>
         <source>KEY_DIALOG_ABOUT_PLUGINS</source>
         <translation>플러그인 및 상태</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_ACTIVE_EDITION</source>
-        <translation>[활성 에디션]</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_TARGET_LABEL</source>
-        <translation>대상:</translation>
     </message>
     <message>
         <source>KEY_PLUGINS_SECTION_TITLE</source>

@@ -8,20 +8,8 @@
         <translation>Tentang</translation>
     </message>
     <message>
-        <source>KEY_DIALOG_ABOUT_PRICING</source>
-        <translation>Harga &amp; Lisensi</translation>
-    </message>
-    <message>
         <source>KEY_DIALOG_ABOUT_PLUGINS</source>
         <translation>Plugin &amp; Status</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_ACTIVE_EDITION</source>
-        <translation>[EDISI AKTIF]</translation>
-    </message>
-    <message>
-        <source>KEY_PRICING_TARGET_LABEL</source>
-        <translation>Target:</translation>
     </message>
     <message>
         <source>KEY_PLUGINS_SECTION_TITLE</source>
