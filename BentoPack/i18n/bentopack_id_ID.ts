@@ -6470,16 +6470,8 @@ Jalankan emulator di bawah untuk tangkapan langsung, atau muat file snapshot (.0
         <translation>⚡ Savestate / Emulator</translation>
     </message>
     <message>
-        <source>Automated entropy analysis, 4bpp bitplane correlation &amp; compression signatures (Nintendo LC-LZ2, LZSS, RLE):</source>
-        <translation>Analisis entropi otomatis, korelasi bitplane 4bpp &amp; tanda tangan kompresi (Nintendo LC-LZ2, LZSS, RLE):</translation>
-    </message>
-    <message>
         <source>(No distinct banks detected - use Manual ROM or Presets)</source>
         <translation>(Tidak ada bank yang terdeteksi jelas - gunakan ROM Manual atau Preset)</translation>
-    </message>
-    <message>
-        <source>🔍 Heuristiques (%1)</source>
-        <translation>🔍 Heuristik (%1)</translation>
     </message>
     <message>
         <source>512B Header</source>
@@ -6502,8 +6494,20 @@ Jalankan emulator di bawah untuk tangkapan langsung, atau muat file snapshot (.0
         <translation>💾 ROM Manual</translation>
     </message>
     <message>
-        <source>Select Classic Game Preset:</source>
-        <translation>Pilih Preset Game Klasik:</translation>
+        <source>Experimental (uncompressed/raw tiles only). Most commercial games use custom compression; use Savestate / VRAM capture for reliable results.</source>
+        <translation>Eksperimental (hanya ubin tanpa kompresi/mentah). Sebagian besar game komersial memakai kompresi khusus; gunakan tangkapan Savestate / VRAM untuk hasil yang andal.</translation>
+    </message>
+    <message>
+        <source>🔍 Raw Scan (Exp. %1)</source>
+        <translation>🔍 Pindai Mentah (Exp. %1)</translation>
+    </message>
+    <message>
+        <source>External Preset File (.stk / .json):</source>
+        <translation>File Preset Eksternal (.stk / .json):</translation>
+    </message>
+    <message>
+        <source>No built-in game presets are bundled. Load a custom .stk or .json preset file below.</source>
+        <translation>Tidak ada preset game bawaan yang disertakan. Muat file preset khusus .stk atau .json di bawah.</translation>
     </message>
     <message>
         <source>📂 Load Custom Preset File (.stk / .json)...</source>

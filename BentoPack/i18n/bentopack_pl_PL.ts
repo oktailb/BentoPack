@@ -6474,16 +6474,8 @@ Uruchom emulator poniżej, aby przechwytywać na żywo, lub wczytaj plik zrzutu 
         <translation>⚡ Savestate / Emulator</translation>
     </message>
     <message>
-        <source>Automated entropy analysis, 4bpp bitplane correlation &amp; compression signatures (Nintendo LC-LZ2, LZSS, RLE):</source>
-        <translation>Automatyczna analiza entropii, korelacja planów 4bpp i sygnatury kompresji (Nintendo LC-LZ2, LZSS, RLE):</translation>
-    </message>
-    <message>
         <source>(No distinct banks detected - use Manual ROM or Presets)</source>
         <translation>(Nie wykryto wyraźnych banków — użyj Ręczny ROM lub Presetów)</translation>
-    </message>
-    <message>
-        <source>🔍 Heuristiques (%1)</source>
-        <translation>🔍 Heurystyki (%1)</translation>
     </message>
     <message>
         <source>512B Header</source>
@@ -6506,8 +6498,20 @@ Uruchom emulator poniżej, aby przechwytywać na żywo, lub wczytaj plik zrzutu 
         <translation>💾 Ręczny ROM</translation>
     </message>
     <message>
-        <source>Select Classic Game Preset:</source>
-        <translation>Wybierz preset klasycznej gry:</translation>
+        <source>Experimental (uncompressed/raw tiles only). Most commercial games use custom compression; use Savestate / VRAM capture for reliable results.</source>
+        <translation>Eksperymentalne (tylko nieskompresowane/surowe kafelki). Większość komercyjnych gier używa własnej kompresji; aby uzyskać pewne wyniki, użyj przechwytywania Savestate / VRAM.</translation>
+    </message>
+    <message>
+        <source>🔍 Raw Scan (Exp. %1)</source>
+        <translation>🔍 Surowy skan (Exp. %1)</translation>
+    </message>
+    <message>
+        <source>External Preset File (.stk / .json):</source>
+        <translation>Zewnętrzny plik presetu (.stk / .json):</translation>
+    </message>
+    <message>
+        <source>No built-in game presets are bundled. Load a custom .stk or .json preset file below.</source>
+        <translation>Brak wbudowanych presetów gier. Wczytaj własny plik presetu .stk lub .json poniżej.</translation>
     </message>
     <message>
         <source>📂 Load Custom Preset File (.stk / .json)...</source>

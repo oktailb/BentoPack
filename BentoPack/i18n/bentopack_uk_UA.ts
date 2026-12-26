@@ -6474,16 +6474,8 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
         <translation>⚡ Savestate / Емулятор</translation>
     </message>
     <message>
-        <source>Automated entropy analysis, 4bpp bitplane correlation &amp; compression signatures (Nintendo LC-LZ2, LZSS, RLE):</source>
-        <translation>Автоматичний аналіз ентропії, кореляція бітпланів 4bpp і сигнатури стиснення (Nintendo LC-LZ2, LZSS, RLE):</translation>
-    </message>
-    <message>
         <source>(No distinct banks detected - use Manual ROM or Presets)</source>
         <translation>(Окремі банки не виявлено — використайте «Ручний ROM» або пресети)</translation>
-    </message>
-    <message>
-        <source>🔍 Heuristiques (%1)</source>
-        <translation>🔍 Евристики (%1)</translation>
     </message>
     <message>
         <source>512B Header</source>
@@ -6506,8 +6498,20 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
         <translation>💾 Ручний ROM</translation>
     </message>
     <message>
-        <source>Select Classic Game Preset:</source>
-        <translation>Виберіть пресет класичної гри:</translation>
+        <source>Experimental (uncompressed/raw tiles only). Most commercial games use custom compression; use Savestate / VRAM capture for reliable results.</source>
+        <translation>Експериментально (лише нестиснені/сирі тайли). Більшість комерційних ігор використовують власне стиснення; для надійного результату використовуйте захоплення Savestate / VRAM.</translation>
+    </message>
+    <message>
+        <source>🔍 Raw Scan (Exp. %1)</source>
+        <translation>🔍 Сире сканування (Експ. %1)</translation>
+    </message>
+    <message>
+        <source>External Preset File (.stk / .json):</source>
+        <translation>Зовнішній файл пресету (.stk / .json):</translation>
+    </message>
+    <message>
+        <source>No built-in game presets are bundled. Load a custom .stk or .json preset file below.</source>
+        <translation>Вбудовані пресети ігор не включені. Завантажте власний файл пресету .stk або .json нижче.</translation>
     </message>
     <message>
         <source>📂 Load Custom Preset File (.stk / .json)...</source>

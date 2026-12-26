@@ -6470,16 +6470,8 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
         <translation>⚡ 即时存档 / 模拟器</translation>
     </message>
     <message>
-        <source>Automated entropy analysis, 4bpp bitplane correlation &amp; compression signatures (Nintendo LC-LZ2, LZSS, RLE):</source>
-        <translation>自动熵分析、4bpp 位平面相关性与压缩特征检测（Nintendo LC-LZ2、LZSS、RLE）：</translation>
-    </message>
-    <message>
         <source>(No distinct banks detected - use Manual ROM or Presets)</source>
         <translation>（未检测到明显图块库 - 请使用手动 ROM 或预设）</translation>
-    </message>
-    <message>
-        <source>🔍 Heuristiques (%1)</source>
-        <translation>🔍 启发式 (%1)</translation>
     </message>
     <message>
         <source>512B Header</source>
@@ -6502,8 +6494,20 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
         <translation>💾 手动 ROM</translation>
     </message>
     <message>
-        <source>Select Classic Game Preset:</source>
-        <translation>选择经典游戏预设：</translation>
+        <source>Experimental (uncompressed/raw tiles only). Most commercial games use custom compression; use Savestate / VRAM capture for reliable results.</source>
+        <translation>实验性功能（仅限未压缩/原始图块）。大多数商业游戏使用自定义压缩；请使用即时存档 / VRAM 捕获以获得可靠结果。</translation>
+    </message>
+    <message>
+        <source>🔍 Raw Scan (Exp. %1)</source>
+        <translation>🔍 原始扫描 (实验 %1)</translation>
+    </message>
+    <message>
+        <source>External Preset File (.stk / .json):</source>
+        <translation>外部预设文件 (.stk / .json)：</translation>
+    </message>
+    <message>
+        <source>No built-in game presets are bundled. Load a custom .stk or .json preset file below.</source>
+        <translation>未内置游戏预设。请在下方加载自定义的 .stk 或 .json 预设文件。</translation>
     </message>
     <message>
         <source>📂 Load Custom Preset File (.stk / .json)...</source>

@@ -6470,16 +6470,8 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
         <translation>⚡ 세이브스테이트 / 에뮬레이터</translation>
     </message>
     <message>
-        <source>Automated entropy analysis, 4bpp bitplane correlation &amp; compression signatures (Nintendo LC-LZ2, LZSS, RLE):</source>
-        <translation>자동 엔트로피 분석, 4bpp 비트플레인 상관관계 및 압축 시그니처 (Nintendo LC-LZ2, LZSS, RLE):</translation>
-    </message>
-    <message>
         <source>(No distinct banks detected - use Manual ROM or Presets)</source>
         <translation>(뚜렷한 뱅크가 감지되지 않음 - 수동 ROM 또는 프리셋 사용)</translation>
-    </message>
-    <message>
-        <source>🔍 Heuristiques (%1)</source>
-        <translation>🔍 휴리스틱 (%1)</translation>
     </message>
     <message>
         <source>512B Header</source>
@@ -6502,8 +6494,20 @@ Lancez l&apos;émulateur ci-dessous pour capturer en direct, ou chargez un fichi
         <translation>💾 수동 ROM</translation>
     </message>
     <message>
-        <source>Select Classic Game Preset:</source>
-        <translation>클래식 게임 프리셋 선택:</translation>
+        <source>Experimental (uncompressed/raw tiles only). Most commercial games use custom compression; use Savestate / VRAM capture for reliable results.</source>
+        <translation>실험적 기능 (비압축/원시 타일 전용). 대부분의 상용 게임은 자체 압축을 사용하므로 안정적인 결과를 위해 세이브스테이트 / VRAM 캡처를 사용하세요.</translation>
+    </message>
+    <message>
+        <source>🔍 Raw Scan (Exp. %1)</source>
+        <translation>🔍 원시 스캔 (실험 %1)</translation>
+    </message>
+    <message>
+        <source>External Preset File (.stk / .json):</source>
+        <translation>외부 프리셋 파일 (.stk / .json):</translation>
+    </message>
+    <message>
+        <source>No built-in game presets are bundled. Load a custom .stk or .json preset file below.</source>
+        <translation>내장 게임 프리셋이 포함되어 있지 않습니다. 아래에서 사용자 지정 .stk 또는 .json 프리셋 파일을 불러오세요.</translation>
     </message>
     <message>
         <source>📂 Load Custom Preset File (.stk / .json)...</source>

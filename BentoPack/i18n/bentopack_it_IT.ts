@@ -6472,16 +6472,8 @@ Avvia l&apos;emulatore qui sotto per acquisire dal vivo oppure carica uno snapsh
         <translation>⚡ Savestate / Emulatore</translation>
     </message>
     <message>
-        <source>Automated entropy analysis, 4bpp bitplane correlation &amp; compression signatures (Nintendo LC-LZ2, LZSS, RLE):</source>
-        <translation>Analisi automatica dell&apos;entropia, correlazione bitplane 4bpp e firme di compressione (Nintendo LC-LZ2, LZSS, RLE):</translation>
-    </message>
-    <message>
         <source>(No distinct banks detected - use Manual ROM or Presets)</source>
         <translation>(Nessun banco distinto rilevato - usa ROM manuale o preset)</translation>
-    </message>
-    <message>
-        <source>🔍 Heuristiques (%1)</source>
-        <translation>🔍 Euristiche (%1)</translation>
     </message>
     <message>
         <source>512B Header</source>
@@ -6504,8 +6496,20 @@ Avvia l&apos;emulatore qui sotto per acquisire dal vivo oppure carica uno snapsh
         <translation>💾 ROM manuale</translation>
     </message>
     <message>
-        <source>Select Classic Game Preset:</source>
-        <translation>Seleziona preset di gioco classico:</translation>
+        <source>Experimental (uncompressed/raw tiles only). Most commercial games use custom compression; use Savestate / VRAM capture for reliable results.</source>
+        <translation>Sperimentale (solo tile non compressi/grezzi). La maggior parte dei giochi commerciali usa una compressione personalizzata; usa l'acquisizione Savestate / VRAM per risultati affidabili.</translation>
+    </message>
+    <message>
+        <source>🔍 Raw Scan (Exp. %1)</source>
+        <translation>🔍 Scansione grezza (Exp. %1)</translation>
+    </message>
+    <message>
+        <source>External Preset File (.stk / .json):</source>
+        <translation>File preset esterno (.stk / .json):</translation>
+    </message>
+    <message>
+        <source>No built-in game presets are bundled. Load a custom .stk or .json preset file below.</source>
+        <translation>Nessun preset di gioco integrato incluso. Carica un file preset personalizzato .stk o .json qui sotto.</translation>
     </message>
     <message>
         <source>📂 Load Custom Preset File (.stk / .json)...</source>

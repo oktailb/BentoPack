@@ -6470,16 +6470,8 @@ Khởi chạy trình giả lập bên dưới để chụp trực tiếp hoặc 
         <translation>⚡ Savestate / Trình giả lập</translation>
     </message>
     <message>
-        <source>Automated entropy analysis, 4bpp bitplane correlation &amp; compression signatures (Nintendo LC-LZ2, LZSS, RLE):</source>
-        <translation>Phân tích entropy tự động, tương quan bitplane 4bpp &amp; chữ ký nén (Nintendo LC-LZ2, LZSS, RLE):</translation>
-    </message>
-    <message>
         <source>(No distinct banks detected - use Manual ROM or Presets)</source>
         <translation>(Không phát hiện bank rõ ràng - hãy dùng ROM thủ công hoặc Preset)</translation>
-    </message>
-    <message>
-        <source>🔍 Heuristiques (%1)</source>
-        <translation>🔍 Heuristics (%1)</translation>
     </message>
     <message>
         <source>512B Header</source>
@@ -6502,8 +6494,20 @@ Khởi chạy trình giả lập bên dưới để chụp trực tiếp hoặc 
         <translation>💾 ROM thủ công</translation>
     </message>
     <message>
-        <source>Select Classic Game Preset:</source>
-        <translation>Chọn preset trò chơi cổ điển:</translation>
+        <source>Experimental (uncompressed/raw tiles only). Most commercial games use custom compression; use Savestate / VRAM capture for reliable results.</source>
+        <translation>Thử nghiệm (chỉ dành cho ô không nén/thô). Hầu hết trò chơi thương mại dùng nén riêng; hãy dùng chụp Savestate / VRAM để có kết quả đáng tin cậy.</translation>
+    </message>
+    <message>
+        <source>🔍 Raw Scan (Exp. %1)</source>
+        <translation>🔍 Quét thô (TN %1)</translation>
+    </message>
+    <message>
+        <source>External Preset File (.stk / .json):</source>
+        <translation>Tệp preset ngoài (.stk / .json):</translation>
+    </message>
+    <message>
+        <source>No built-in game presets are bundled. Load a custom .stk or .json preset file below.</source>
+        <translation>Không tích hợp sẵn preset trò chơi. Hãy tải tệp preset tùy chỉnh .stk hoặc .json bên dưới.</translation>
     </message>
     <message>
         <source>📂 Load Custom Preset File (.stk / .json)...</source>
