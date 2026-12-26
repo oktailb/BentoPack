@@ -41,6 +41,7 @@
 #include <QDateTime>
 #include <QFileInfo>
 #include <QDir>
+#include <QStandardPaths>
 
 SnesDialog::SnesDialog(const QString &filePath, const QByteArray &fileData, QWidget *parent)
     : QDialog(parent)
@@ -1017,25 +1018,51 @@ QString SnesDialog::detectSnapshotsDir(const QString &emulatorPath) const
     }
 
     // 2. Well-known per-emulator user directories
+    const QString configBase = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
+    const QString dataBase = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
     QStringList candidates;
     if (exeName.contains(QLatin1String("zsnes"))) {
-        candidates << home + QStringLiteral("/.zsnes");
+        if (!configBase.isEmpty()) {
+            candidates << configBase + QStringLiteral("/zsnes");
+        }
+        candidates << home + QStringLiteral("/.config/zsnes")
+                   << home + QStringLiteral("/.zsnes");
     } else if (exeName.contains(QLatin1String("snes9x"))) {
         candidates << home + QStringLiteral("/.snes9x/sram")
                    << home + QStringLiteral("/.snes9x/saves")
-                   << home + QStringLiteral("/.snes9x")
-                   << home + QStringLiteral("/.config/snes9x/saves")
+                   << home + QStringLiteral("/.snes9x");
+        if (!configBase.isEmpty()) {
+            candidates << configBase + QStringLiteral("/snes9x/saves");
+        }
+        if (!dataBase.isEmpty()) {
+            candidates << dataBase + QStringLiteral("/snes9x/saves");
+        }
+        candidates << home + QStringLiteral("/.config/snes9x/saves")
                    << home + QStringLiteral("/.local/share/snes9x/saves")
                    << home + QStringLiteral("/Documents/Snes9x/Saves");
     } else if (exeName.contains(QLatin1String("mesen"))) {
+        if (!configBase.isEmpty()) {
+            candidates << configBase + QStringLiteral("/Mesen2/SaveStates")
+                       << configBase + QStringLiteral("/Mesen/SaveStates");
+        }
         candidates << home + QStringLiteral("/.config/Mesen2/SaveStates")
                    << home + QStringLiteral("/.config/Mesen/SaveStates")
                    << home + QStringLiteral("/Documents/Mesen2/SaveStates")
                    << home + QStringLiteral("/Documents/Mesen/SaveStates");
     } else if (exeName.contains(QLatin1String("retroarch"))) {
+        if (!configBase.isEmpty()) {
+            candidates << configBase + QStringLiteral("/retroarch/states");
+        }
         candidates << home + QStringLiteral("/.config/retroarch/states")
                    << home + QStringLiteral("/Library/Application Support/RetroArch/states");
     } else if (exeName.contains(QLatin1String("bsnes")) || exeName.contains(QLatin1String("ares"))) {
+        if (!dataBase.isEmpty()) {
+            candidates << dataBase + QStringLiteral("/bsnes/Saves")
+                       << dataBase + QStringLiteral("/ares/Saves");
+        }
+        if (!configBase.isEmpty()) {
+            candidates << configBase + QStringLiteral("/bsnes/Saves");
+        }
         candidates << home + QStringLiteral("/.local/share/bsnes/Saves")
                    << home + QStringLiteral("/.config/bsnes/Saves")
                    << home + QStringLiteral("/.local/share/ares/Saves");
@@ -1093,7 +1120,7 @@ void SnesDialog::updateEmulatorHelpText()
     const QString exeName = QFileInfo(m_emulatorPath).fileName().toLower();
     QString text;
     if (exeName.contains(QLatin1String("zsnes"))) {
-        text = tr("<b>ZSNES:</b> Press <b>F2</b> to save state (<b>F3</b> selects slot, <b>F4</b> loads). States (.zst / .zs1–.zs9) are saved in <i>~/.zsnes</i> or next to the ROM.");
+        text = tr("<b>ZSNES:</b> Press <b>F2</b> to save state (<b>F3</b> selects slot, <b>F4</b> loads). States (.zst / .zs1–.zs9) are saved in <i>~/.config/zsnes</i>, <i>~/.zsnes</i>, or next to the ROM.");
     } else if (exeName.contains(QLatin1String("snes9x"))) {
         text = tr("<b>Snes9x:</b> Press <b>Shift+F1</b> (or <b>F1</b> / Save State menu) to capture. States (.000 / .s96) are saved in <i>Saves/</i> or <i>~/.snes9x</i>.");
     } else if (exeName.contains(QLatin1String("mesen"))) {
