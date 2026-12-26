@@ -1011,12 +1011,22 @@ void SnesDialog::saveEmulatorSettings()
 
 void SnesDialog::onConfigEmulatorClicked()
 {
-    QString startPath = m_emulatorPath.isEmpty() ? QStringLiteral("C:/") : m_emulatorPath;
+#ifdef Q_OS_WIN
+    const QString defaultDir = QStringLiteral("C:/");
+    const QString filter = tr("Exécutables (*.exe);;Tous les fichiers (*.*)");
+#elif defined(Q_OS_MACOS)
+    const QString defaultDir = QStringLiteral("/Applications");
+    const QString filter;
+#else
+    const QString defaultDir = QStringLiteral("/usr/bin");
+    const QString filter;
+#endif
+    QString startPath = m_emulatorPath.isEmpty() ? defaultDir : m_emulatorPath;
     QString exePath = QFileDialog::getOpenFileName(
         this,
         tr("Sélectionner l'exécutable Snes9x / Mesen / ZSNES"),
         startPath,
-        tr("Exécutables (*.exe);;Tous les fichiers (*.*)"));
+        filter);
 
     if (exePath.isEmpty()) return;
 

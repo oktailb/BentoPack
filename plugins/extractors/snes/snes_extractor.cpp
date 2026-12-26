@@ -334,7 +334,17 @@ QWidget* SnesExtractor::createSettingsWidget(QWidget *parent)
     editEmu->setPlaceholderText(tr("Path to snes9x-x64.exe, mesen.exe, etc."));
     auto *btnBrowseEmu = new QPushButton(tr("Browse..."), w);
     QObject::connect(btnBrowseEmu, &QPushButton::clicked, [editEmu, w]() {
-        QString file = QFileDialog::getOpenFileName(w, tr("Select SNES Emulator"), editEmu->text(), tr("Executables (*.exe);;All Files (*.*)"));
+#ifdef Q_OS_WIN
+        const QString startDir = editEmu->text().isEmpty() ? QStringLiteral("C:/") : editEmu->text();
+        const QString exeFilter = tr("Executables (*.exe);;All Files (*.*)");
+#elif defined(Q_OS_MACOS)
+        const QString startDir = editEmu->text().isEmpty() ? QStringLiteral("/Applications") : editEmu->text();
+        const QString exeFilter;
+#else
+        const QString startDir = editEmu->text().isEmpty() ? QStringLiteral("/usr/bin") : editEmu->text();
+        const QString exeFilter;
+#endif
+        QString file = QFileDialog::getOpenFileName(w, tr("Select SNES Emulator"), startDir, exeFilter);
         if (!file.isEmpty()) {
             editEmu->setText(file);
             QSettings s(QStringLiteral("BentoPack"), QStringLiteral("BentoPack"));
